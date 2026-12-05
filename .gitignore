@@ -1,0 +1,8 @@
+# User's personal learning state (kept completely separate from upstream atlas)
+workspace/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

@@ -1,0 +1,130 @@
+{
+  "id": "literature",
+  "order": 7,
+  "category_id": "narrative-empathy",
+  "name": "文学与诗歌",
+  "name_en": "Literature & Poetry",
+  "tagline": "语言的极限密度：在墨字之间装下整个宇宙与人心幽微",
+  "entries": [
+    {
+      "id": "lit-01",
+      "title": "唐诗宋词的极高语言密度",
+      "title_en": "Tang Poetry & Song Ci",
+      "motif": "言有尽而意无穷",
+      "why_beautiful": "区区二十到五十六个汉字，在平仄对仗的严密格律下，竟能压缩进大漠孤烟的辽阔、空山新雨的禅意、人生如逆旅的旷达与幽微难言的深情——这是人类自然语言压缩率的奇迹。",
+      "figures": ["王维", "李白", "杜甫", "李商隐", "苏轼", "辛弃疾"],
+      "concepts": ["意象并置", "格律张力", "意境与留白", "托物言志"],
+      "keywords": ["Tang poetry", "Song Ci", "Wang Wei", "Su Shi"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "叶嘉莹讲唐诗宋词 / 宇文所安《盛唐诗》选读",
+          "note": "看西方汉学家和中文词学大家如何拆解一首绝句里藏着的层层转折"
+        },
+        {
+          "type": "poem",
+          "title": "细读三首：王维《鹿柴》、苏轼《定风波》、李商隐《锦瑟》",
+          "note": "不用背诵，慢慢念出声，感受声音平仄和画面留白如何共同制造回响"
+        }
+      ],
+      "discussion_prompt": "唐诗格律其实限制极多（字数、押韵、平仄、对仗），为什么在严苛约束里反而诞生了最自由的诗意？",
+      "connections": ["mus-03", "typo-02", "life-05"]
+    },
+    {
+      "id": "lit-02",
+      "title": "博尔赫斯的迷宫与无限短篇",
+      "title_en": "Jorge Luis Borges's Fictions",
+      "motif": "智力魔术",
+      "why_beautiful": "从来不写长篇，只用五到十页纸的伪考据笔记，就把无限宇宙（《巴别图书馆》）、平行时间（《小径分叉的花园》）和记忆诅咒（《博闻强记的富内斯》）编织成令数学家与哲学家同时倾倒的迷宫。",
+      "figures": ["豪尔赫·路易斯·博尔赫斯 (Jorge Luis Borges)"],
+      "concepts": ["迷宫与镜子", "时间分叉", "无限图书馆", "元小说"],
+      "keywords": ["Borges", "Ficciones", "Library of Babel", "labyrinth"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《虚构集》中的《巴别图书馆》与《小径分叉的花园》",
+          "note": "每篇不到 15 分钟读完，却能让你反复回味好几年"
+        },
+        {
+          "type": "book",
+          "title": "《阿莱夫》中的《博闻强记的富内斯》",
+          "note": "一个过目不忘、记下每片树叶纹理的人，为什么反而失去了思考能力？——关于「抽象与遗忘」最天才的寓言"
+        }
+      ],
+      "discussion_prompt": "博尔赫斯在《富内斯》里说「思考就是忘记差异，就是概括和抽象」。在信息过载和 AI 时代，这句话是不是显得更锋利了？",
+      "connections": ["math-03", "phys-05", "lit-03"]
+    },
+    {
+      "id": "lit-03",
+      "title": "卡尔维诺《看不见的城市》",
+      "title_en": "Italo Calvino's Invisible Cities",
+      "motif": "结构与想象",
+      "why_beautiful": "马可·波罗向衰老的忽必烈讲述 55 座虚构之城——悬在深渊上的蜘蛛网城、由镜子倒映的水城、地下是死者的镜像城——每一座不过两页诗意素描，合起来却是关于记忆、欲望、符号与人类文明的精密数学交响。",
+      "figures": ["伊塔洛·卡尔维诺 (Italo Calvino)"],
+      "concepts": ["组合文学", "城市隐喻", "轻盈感", "结构主义叙事"],
+      "keywords": ["Calvino", "Invisible Cities", "imagination", "structure"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《看不见的城市》任意翻开 3 座城 + 书尾最后一段对话",
+          "note": "极适合睡前每天读两座城，最后那句关于「在非地狱中寻找非地狱并给予空间」堪称文学金句"
+        },
+        {
+          "type": "book",
+          "title": "卡尔维诺《美国讲稿：给下一轮太平盛世的备忘录》",
+          "note": "总结文学与审美最珍贵的五种品质：轻、快、准、显、繁"
+        }
+      ],
+      "discussion_prompt": "卡尔维诺把「轻、快、准、显、繁」列为面向未来的五大审美美德——如果让你用来评价好产品或好文章，你最看重其中哪两个？",
+      "connections": ["lit-02", "arch-02", "des-04"]
+    },
+    {
+      "id": "lit-04",
+      "title": "《红楼梦》的繁华与大悲悯",
+      "title_en": "Dream of the Red Chamber",
+      "motif": "世情与无常",
+      "why_beautiful": "既能把一顿茄鲞、一件雀金裘、一桌行酒令写得锦绣入微，又能用「草蛇灰线，伏脉千里」的复调结构写尽盛极而衰的宿命；更罕见的是作者对书里上百个无论尊卑的灵魂，都怀着近乎平等的体察与悲悯。",
+      "figures": ["曹雪芹"],
+      "concepts": ["草蛇灰线", "真假有无", "日常物态美学", "盛衰无常与大悲悯"],
+      "keywords": ["Dream of the Red Chamber", "Cao Xueqin", "compassion", "impermanence"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "精读第一回《好了歌》与第四十回「史太君两宴大观园」",
+          "note": "一回看形而上的空幻开局，一回看人间烟火里的顶级生活美学与群像调度"
+        },
+        {
+          "type": "book",
+          "title": "白先勇《细说红楼梦》或蒋勋听书导读选段",
+          "note": "从作家和美学家视角重读，会发现当年中学课本完全错过的幽默与精妙"
+        }
+      ],
+      "discussion_prompt": "《红楼梦》最动人的地方是「明知繁华终会散场，却依然极其认真地爱着眼前一顿饭、一首诗、一个人」。这种态度和单纯的虚无主义有什么区别？",
+      "connections": ["film-01", "hist-01", "life-03"]
+    },
+    {
+      "id": "lit-05",
+      "title": "俄国文学的人性深渊",
+      "title_en": "Tolstoy & Dostoevsky: Depths of the Soul",
+      "motif": "灵魂解剖",
+      "why_beautiful": "托尔斯泰像上帝的广角镜头，同时照见拿破仑战争的宏大洪流与安德烈公爵倒在奥斯特里茨天空下的顿悟；陀思妥耶夫斯基像锋利的手术刀，直插罪疚、自由意志与信仰的复调风暴——两人合起来丈量了人类灵魂的宽度与深度。",
+      "figures": ["列夫·托尔斯泰 (Leo Tolstoy)", "费奥多尔·陀思妥耶夫斯基 (Fyodor Dostoevsky)"],
+      "concepts": ["复调小说", "历史洪流与个体微光", "自由意志与苦难", "心理现实主义"],
+      "keywords": ["Tolstoy", "Dostoevsky", "polyphony", "human nature"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "托尔斯泰中篇《伊凡·伊里奇之死》",
+          "note": "仅几万字，关于「如果我一直以为正确的人生其实全错了」的灵魂震颤"
+        },
+        {
+          "type": "book",
+          "title": "《卡拉马佐夫兄弟》中的「宗教大法官」一章",
+          "note": "不到 30 页的独立思想巅峰：人在「面包与安全」和「痛苦的自由」之间究竟会选什么？"
+        }
+      ],
+      "discussion_prompt": "「宗教大法官」拷问了一个千古难题：大多数人真正想要的是「自由」，还是「有人替自己做决定并保证安稳」？",
+      "connections": ["mus-02", "psy-04", "pol-05"]
+    }
+  ]
+}

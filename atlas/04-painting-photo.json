@@ -1,0 +1,130 @@
+{
+  "id": "painting-photo",
+  "order": 4,
+  "category_id": "visual-spatial-sound",
+  "name": "绘画与摄影",
+  "name_en": "Painting & Photography",
+  "tagline": "定格光与魂：在平面方寸间装下时间、空气与人的孤寂",
+  "entries": [
+    {
+      "id": "art-01",
+      "title": "宋代山水画",
+      "title_en": "Song Dynasty Landscape Painting",
+      "motif": "留白与远游",
+      "why_beautiful": "不追求相机式的单点逼真，而是用高远、深远、平远的三远法与大面积留白，邀请观者走进画中漫步——北宋的雄浑苍茫与南宋的一角半边，共同筑起了东方审美的巅峰。",
+      "figures": ["范宽", "郭熙", "王希孟", "马远", "夏圭"],
+      "concepts": ["散点透视与三远法", "计白当黑", "可居可游", "皴法与气韵"],
+      "keywords": ["Song painting", "Fan Kuan", "landscape", "negative space"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "高清放大赏析：范宽《溪山行旅图》与马远《寒江独钓图》",
+          "note": "把前者放大找到山脚微小的驴队，再对比后者满纸空水一叶孤舟，一瞬间读懂北宋与南宋"
+        },
+        {
+          "type": "book",
+          "title": "《早春中国》或高居翰《图说中国绘画史》宋代卷",
+          "note": "看懂宋人怎样把宇宙秩序和人生孤寂写进一座山、一棵松里"
+        }
+      ],
+      "discussion_prompt": "同样画山水，《溪山行旅图》把人画成山脚下的小黑点，西洋风景画则常把人放在中心视角——这两种人和自然的关系，哪一种更能让你静下来？",
+      "connections": ["craft-01", "arch-02", "mus-04"]
+    },
+    {
+      "id": "art-02",
+      "title": "伦勃朗与维米尔的光影",
+      "title_en": "Light of Rembrandt & Vermeer",
+      "motif": "静默之光",
+      "why_beautiful": "17 世纪荷兰黄金时代的两位大师，把油画里的光用到了极致：伦勃朗在深沉暗影里凿出人性沧桑，维米尔让一束从左窗落下的自然光，把倒牛奶、读信的平凡午后凝成永恒。",
+      "figures": ["伦勃朗 (Rembrandt van Rijn)", "约翰内斯·维米尔 (Johannes Vermeer)"],
+      "concepts": ["明暗对照法 (Chiaroscuro)", "伦勃朗光", "日常诗意", "暗箱光学猜想"],
+      "keywords": ["Rembrandt", "Vermeer", "Dutch Golden Age", "light"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "高清细节浏览：维米尔《倒牛奶的女仆》《戴珍珠耳环的少女》与伦勃朗晚年自画像",
+          "note": "拉近看维米尔画在面包皮上的白色小光点，以及伦勃朗厚涂颜料里的皱纹与眼神"
+        },
+        {
+          "type": "video",
+          "title": "阿姆斯特丹国立博物馆线上导览：Closer to Vermeer",
+          "note": "20 分钟沉浸式看懂维米尔如何用极其克制的构图让人屏息"
+        }
+      ],
+      "discussion_prompt": "维米尔一生只留下三十多幅画，画的几乎全是屋里看信、倒牛奶、弹琴的普通瞬间，为什么这种「什么也没发生」的安静反而最耐看？",
+      "connections": ["film-01", "arch-04", "life-05"]
+    },
+    {
+      "id": "art-03",
+      "title": "浮世绘与印象派的互文",
+      "title_en": "Ukiyo-e & French Impressionism",
+      "motif": "捕捉流动的瞬间",
+      "why_beautiful": "江户市井的木版画跨越重洋包裹瓷器来到巴黎，大胆的平面色块与裁切构图彻底点燃了莫奈、梵高与德加——东西方艺术在捕捉「瞬间光影与流动生命」上完成了一次惊艳共振。",
+      "figures": ["葛饰北斋 (Katsushika Hokusai)", "歌川广重 (Utagawa Hiroshige)", "克劳德·莫奈 (Claude Monet)"],
+      "concepts": ["日本主义 (Japonisme)", "外光写生", "色彩并置", "瞬间构图"],
+      "keywords": ["Ukiyo-e", "Hokusai", "Monet", "Impressionism"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "对照观看：葛饰北斋《富岳三十六景》与莫奈《鲁昂大教堂》《睡莲》系列",
+          "note": "同一个人、同一个景物，在不同天色与光线下反复画几十次——感受「画的不是物体，而是光」"
+        },
+        {
+          "type": "book",
+          "title": "《艺术的故事》（贡布里希）第 25 章：不断的革命",
+          "note": "贡布里希把印象派如何「把画布搬到户外」讲得通透无比"
+        }
+      ],
+      "discussion_prompt": "浮世绘当年在日本只是廉价的市井印刷品，却在异国土壤里催生了西方现代绘画革命——「跨文化误读与互相启发」是不是创造力最常发生的地方？",
+      "connections": ["mus-03", "film-05", "des-03"]
+    },
+    {
+      "id": "art-04",
+      "title": "布列松的决定性瞬间",
+      "title_en": "Cartier-Bresson's Decisive Moment",
+      "motif": "时间切片",
+      "why_beautiful": "拿着一台小巧的徕卡相机隐身街头，在几何构图、人物情绪与偶然动作恰好严丝合缝的那几百分之一秒按下快门——摄影第一次拥有了独立于绘画的「时间雕塑」语法。",
+      "figures": ["亨利·卡蒂埃-布列松 (Henri Cartier-Bresson)"],
+      "concepts": ["决定性瞬间", "街头抓拍", "几何直觉", "不裁切原则"],
+      "keywords": ["Cartier-Bresson", "decisive moment", "street photography", "Leica"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "赏析经典三幅：《圣拉扎尔车站后》《穆浮达街的男孩》《耶尔的楼梯》",
+          "note": "仔细看跳跃者脚尖与水面倒影之间那 1 厘米的距离——早一秒晚一秒魔法都会消失"
+        },
+        {
+          "type": "essay",
+          "title": "布列松 1952 年《决定性瞬间》自序",
+          "note": "很短一篇文字，读懂「把头脑、眼睛和心灵放在同一条准线上」的摄影哲学"
+        }
+      ],
+      "discussion_prompt": "布列松说摄影不是去「摆拍制造美」，而是「等世界自己排列出几何秩序的一瞬」。你在平时观察生活时，有没有捕捉过类似的一瞬间？",
+      "connections": ["film-03", "mus-05", "phil-05"]
+    },
+    {
+      "id": "art-05",
+      "title": "杉本博司《海景》与极简摄影",
+      "title_en": "Hiroshi Sugimoto's Seascapes",
+      "motif": "凝视永恒",
+      "why_beautiful": "用大画幅相机和极长曝光拍遍全球的海与天，画面永远精确一分为二，抹去所有船只、浪花与现代痕迹——「今天我们看到的这片海，和十万年前古人看到的毫无二致」。",
+      "figures": ["杉本博司 (Hiroshi Sugimoto)"],
+      "concepts": ["长时间曝光", "时间化石", "极简构图", "当代禅意"],
+      "keywords": ["Sugimoto", "Seascapes", "minimalist photography", "time"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "浏览杉本博司《海景 (Seascapes)》与《剧场 (Theaters)》系列",
+          "note": "《剧场》系列用整部电影的时长做一次曝光，把两小时的悲欢凝成一块发光的白银幕"
+        },
+        {
+          "type": "book",
+          "title": "《直到长出青苔》（杉本博司）",
+          "note": "短小精悍的随笔集，能读到一位当代艺术家对时间、古物与审美的冷峻洞察"
+        }
+      ],
+      "discussion_prompt": "布列松把 1/500 秒切下来，杉本博司把两小时叠成一张照片——这两种截然相反的对待时间的方式，哪一种更打动你？",
+      "connections": ["arch-03", "des-04", "film-02"]
+    }
+  ]
+}

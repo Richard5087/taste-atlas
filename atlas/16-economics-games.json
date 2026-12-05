@@ -1,0 +1,130 @@
+{
+  "id": "economics-games",
+  "order": 16,
+  "category_id": "civilization-order",
+  "name": "制度经济与博弈",
+  "name_en": "Economics & Game Theory",
+  "tagline": "协作的艺术：不用道德说教，靠精巧规则让陌生人走向诚实与共赢",
+  "entries": [
+    {
+      "id": "econ-01",
+      "title": "复式记账法的对称奇迹",
+      "title_en": "Double-Entry Bookkeeping",
+      "motif": "商业文明的平衡术",
+      "why_beautiful": "歌德称它为「人类智慧最美妙的发明之一」：1494 年卢卡·帕乔利总结的复式记账法，让每一笔交易同时落入借方与贷方，`资产 = 负债 + 所有者权益` 如物理守恒定律般时刻自校验，一举托起了现代公司、信贷与全球商业信任。",
+      "figures": ["卢卡·帕乔利 (Luca Pacioli)", "威尼斯文艺复兴商人"],
+      "concepts": ["会计恒等式", "有借必有贷，借贷必相等", "流量（利润表）与存量（资产负债表）", "自校验信任机制"],
+      "keywords": ["double-entry bookkeeping", "Luca Pacioli", "accounting", "balance sheet"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《清算：复式记账法如何塑造现代世界》（简·格里森-怀特）前两章",
+          "note": "把枯燥的会计写得像一部文艺复兴冒险史，连达·芬奇都曾帮帕乔利的书画几何插图"
+        },
+        {
+          "type": "article",
+          "title": "理解「为什么复式记账让利润和现金流能互相印证」",
+          "note": "10 分钟看懂对称平衡如何在没有监控的年代大幅降低账目差错与舞弊"
+        }
+      ],
+      "discussion_prompt": "复式记账的美在于「每一笔流入必然对应一个来源，绝不凭空出现也不凭空消失」——它其实和物理守恒定律神似。你觉得为什么越大的系统越需要这种自带校验的「对称账本」？",
+      "connections": ["phys-03", "sys-05", "hist-03"]
+    },
+    {
+      "id": "econ-02",
+      "title": "纳什均衡与博弈论",
+      "title_en": "Nash Equilibrium & Game Theory",
+      "motif": "策略互动的透明镜",
+      "why_beautiful": "在囚徒困境、胆小鬼博弈与重复博弈里，博弈论冷静地揭示了一个深刻真相：哪怕每个人都理性聪明，局部最优也常常把所有人锁死在糟糕结局里——而只要把一次性博弈变成「面向未来的重复博弈」，一报还一报 (Tit-for-Tat) 的宽容与清晰规则就能让合作自发胜出。",
+      "figures": ["约翰·纳什 (John Nash)", "约翰·冯·诺依曼 (John von Neumann)", "罗伯特·阿克塞尔罗德 (Robert Axelrod)"],
+      "concepts": ["纳什均衡", "囚徒困境", "重复博弈与合作演化", "以牙还牙 (Tit-for-Tat)"],
+      "keywords": ["game theory", "Nash equilibrium", "prisoner's dilemma", "Axelrod"],
+      "entry_points": [
+        {
+          "type": "interactive",
+          "title": "Nicky Case 互动网页《信任的进化 (The Evolution of Trust)》",
+          "note": "强烈推荐！花 20 分钟亲手玩完这个极美的互动博弈小游戏，直观体会信任如何诞生、崩溃与重建"
+        },
+        {
+          "type": "book",
+          "title": "《合作的进化》（罗伯特·阿克塞尔罗德）",
+          "note": "一场计算机策略锦标赛证明：最成功的策略竟是最简单的一条——善良、可激怒、宽容、清晰"
+        }
+      ],
+      "discussion_prompt": "《信任的进化》显示，只要存在「足够频繁的误解」或「再也不见的短期局」，合作就会迅速瓦解。在职场或产品社区里，怎么设计机制把「一锤子买卖」变成「长期重复博弈」？",
+      "connections": ["econ-03", "pol-02", "bio-05"]
+    },
+    {
+      "id": "econ-03",
+      "title": "机制设计与维克里拍卖",
+      "title_en": "Mechanism Design & Vickrey Auction",
+      "motif": "让诚实成为最优策略",
+      "why_beautiful": "被称为「逆向博弈论」的艺术：不苦口婆心劝人诚实，而是巧妙改一行规则——在维克里二价密封拍卖里，出价最高者胜出，但只需支付「第二高的出价」。就这一微调，算计出价立刻失效，每个人报出心里真实估值成了数学上的绝对最优解。",
+      "figures": ["威廉·维克里 (William Vickrey)", "罗杰·迈尔森 (Roger Myerson)", "埃尔文·罗斯 (Alvin Roth)"],
+      "concepts": ["激励相容 (Incentive Compatibility)", "二价密封拍卖", "稳定匹配（盖尔-沙普利算法）", "逆向博弈论"],
+      "keywords": ["mechanism design", "Vickrey auction", "incentive compatibility", "matching"],
+      "entry_points": [
+        {
+          "type": "article",
+          "title": "5 分钟推导：为什么「赢家付第二高价」反而让所有人都老老实实报真价？",
+          "note": "体验机制设计里最令人拍案叫绝的「四两拨千斤」数学美感（也是现代在线广告竞价的基石）"
+        },
+        {
+          "type": "book",
+          "title": "《共享经济与市场设计》（埃尔文·罗斯）选读「肾脏交换匹配」一章",
+          "note": "看诺奖经济学家如何不用金钱交易，单靠配对算法在生死线上拯救成千上万患者"
+        }
+      ],
+      "discussion_prompt": "好规则不是靠贴标语喊「请大家自觉诚实」，而是让「诚实本身变成对自己最划算的选择」。你在做产品或团队规则时，见过最漂亮的激励相容设计是什么？",
+      "connections": ["econ-02", "pol-02", "comp-04"]
+    },
+    {
+      "id": "econ-04",
+      "title": "亚当·斯密与哈耶克的「自发秩序」",
+      "title_en": "Spontaneous Order & Price Signals",
+      "motif": "分布式知识协同",
+      "why_beautiful": "世界上没有哪一个人能独自造出一支最普通的铅笔——伐木、石墨、黄铜、橡胶与海运涉及全球成千上万彼此不认识、甚至语言不通的人。哈耶克指出，价格体系就像一套人类无意间发明的「分布式信息压缩网络」，无需中央命令便协调着亿万分散在个体脑中的局部知识。",
+      "figures": ["亚当·斯密 (Adam Smith)", "弗里德里希·哈耶克 (Friedrich Hayek)", "伦纳德·里德 (Leonard Read)"],
+      "concepts": ["自发秩序 (Spontaneous Order)", "地方性知识", "价格即信息信号", "分工与交换"],
+      "keywords": ["spontaneous order", "Hayek", "Adam Smith", "I Pencil", "price system"],
+      "entry_points": [
+        {
+          "type": "essay",
+          "title": "伦纳德·里德经典短文《铅笔的故事 (I, Pencil)》(1958)",
+          "note": "仅 10 分钟读完，以一支铅笔第一人称讲述全球隐秘协作的奇迹"
+        },
+        {
+          "type": "article",
+          "title": "哈耶克 1945 年经典论文《知识在社会中的运用》核心段落",
+          "note": "看懂为什么「知识天生是分散的、动态的」这件事，至今仍是理解复杂系统的钥匙"
+        }
+      ],
+      "discussion_prompt": "一方面价格与自发秩序拥有惊人的信息协调力，另一方面市场也会面临外部性与失灵（如污染或垄断）。在你看来，哪类事情适合交给自发演化，哪类必须由公共规则兜底？",
+      "connections": ["comp-05", "sys-03", "bio-02"]
+    },
+    {
+      "id": "econ-05",
+      "title": "现代开源协作与公共品奇迹",
+      "title_en": "Open-Source Commons: Linux & Wikipedia",
+      "motif": "陌生人的大规模共创",
+      "why_beautiful": "传统经济学曾预言「没人给钱的公共品一定会因搭便车而荒废」，但互联网上百万互不相识的志愿者却凭共享许可证、透明评审与微小贡献的累加，建起了撑起全球服务器的 Linux、全人类百科 Wikipedia 和无数开源基建——改写了人类大规模协作的边界。",
+      "figures": ["理查德·斯托曼 (Richard Stallman)", "林纳斯·托瓦兹 (Linus Torvalds)", "埃莉诺·奥斯特罗姆 (Elinor Ostrom)"],
+      "concepts": ["大教堂与集市", "Copyleft 与 MIT 协议", "公共池塘资源治理", "透明协作"],
+      "keywords": ["open source", "Linux", "Wikipedia", "Elinor Ostrom", "commons"],
+      "entry_points": [
+        {
+          "type": "essay",
+          "title": "Eric S. Raymond《大教堂与集市 (The Cathedral and the Bazaar)》精选段落",
+          "note": "看懂为什么「足够多的眼睛，让所有 bug 无处遁形」的集市模式竟打败了封闭象牙塔"
+        },
+        {
+          "type": "article",
+          "title": "埃莉诺·奥斯特罗姆《公共事物的治理之道》八项原则摘要",
+          "note": "第一位女性诺贝尔经济学奖得主证明：社区不必非要在「全盘私有」和「强权管控」间二选一"
+        }
+      ],
+      "discussion_prompt": "开源世界里，很多最棒的项目都是「有人先为自己解决了一个真实痛点，再大方把成果开源给世界」。你做 Taste Atlas 开源时，最希望别的陌生人拿它玩出什么意想不到的用法？",
+      "connections": ["sys-04", "sys-03", "bio-05"]
+    }
+  ]
+}

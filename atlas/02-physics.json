@@ -1,0 +1,130 @@
+{
+  "id": "physics",
+  "order": 2,
+  "category_id": "math-physics-info",
+  "name": "物理学",
+  "name_en": "Physics",
+  "tagline": "自然法则的诗：用几行方程听见宇宙运转的韵律",
+  "entries": [
+    {
+      "id": "phys-01",
+      "title": "麦克斯韦方程组",
+      "title_en": "Maxwell's Equations",
+      "motif": "场与统一",
+      "why_beautiful": "四个高度对称的偏微分方程，把闪电、磁铁和阳光统一成同一种存在——电磁波，人类第一次在纸笔演算里「算」出了光的本质。",
+      "figures": ["詹姆斯·克拉克·麦克斯韦 (James Clerk Maxwell)", "迈克尔·法拉第 (Michael Faraday)"],
+      "concepts": ["电磁场", "位移电流", "光即电磁波", "场的实在性"],
+      "keywords": ["Maxwell equations", "electromagnetism", "light", "unification"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《费曼物理学讲义》第二卷开篇（电磁学）",
+          "note": "费曼用极富感染力的口吻，把人类百年后最值得记住的 19 世纪事件归给了麦克斯韦"
+        },
+        {
+          "type": "video",
+          "title": "3Blue1Brown：散度与旋度（电磁场的几何语言）",
+          "note": "15 分钟看懂麦克斯韦方程组里那些神秘符号背后的流体画面"
+        }
+      ],
+      "discussion_prompt": "法拉第几乎不懂高等数学却靠直觉看见了「力线」，麦克斯韦用数学为它谱曲——你觉得直觉画面和精确公式之间是什么关系？",
+      "connections": ["math-01", "phys-02", "eng-02"]
+    },
+    {
+      "id": "phys-02",
+      "title": "广义相对论与时空几何",
+      "title_en": "General Relativity & Spacetime Geometry",
+      "motif": "几何即力学",
+      "why_beautiful": "爱因斯坦把牛顿时代神秘的超距「引力」彻底消解为时空的弯曲——「物质告诉时空如何弯曲，时空告诉物质如何运动」，物理变成了纯粹的几何诗。",
+      "figures": ["阿尔伯特·爱因斯坦 (Albert Einstein)", "伯恩哈德·黎曼 (Bernhard Riemann)"],
+      "concepts": ["等效原理", "时空曲率", "测地线", "引力透镜与黑洞"],
+      "keywords": ["general relativity", "spacetime", "Einstein", "gravity"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《七堂极简物理课》（卡洛·罗韦利）第一课",
+          "note": "十页纸不到，把广义相对论写成散文诗，被公认是「最美的物理导论」"
+        },
+        {
+          "type": "film",
+          "title": "《星际穿越》（卡冈图雅黑洞与时间膨胀片段）",
+          "note": "由诺奖得主基普·索恩亲自把关方程渲染出的黑洞视觉呈现"
+        }
+      ],
+      "discussion_prompt": "原来行星绕着太阳转并不是被一根看不见的绳子拉着，而是沿着弯曲空间里「最直的路」在走——这种换个维度问题就豁然开朗的时刻，你印象最深的一次是什么？",
+      "connections": ["phys-01", "eng-02", "film-04"]
+    },
+    {
+      "id": "phys-03",
+      "title": "诺特定理",
+      "title_en": "Noether's Theorem",
+      "motif": "对称与守恒",
+      "why_beautiful": "埃米·诺特证明了一个令人屏息的对应关系：物理规律每有一种连续对称性，就必然有一条守恒定律——时间平移不变对应能量守恒，空间旋转不变对应角动量守恒。",
+      "figures": ["埃米·诺特 (Emmy Noether)"],
+      "concepts": ["连续对称性", "守恒定律", "作用量原理", "现代物理基石"],
+      "keywords": ["Noether's theorem", "symmetry", "conservation laws", "physics"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "Veritasium / Perimeter Institute 关于诺特定理的短片",
+          "note": "15 分钟看懂为什么「今天做实验和明天结果一样」直接等价于能量守恒"
+        },
+        {
+          "type": "book",
+          "title": "《对称与现代物理学》相关章节",
+          "note": "了解这位在重重性别壁垒下仍被爱因斯坦誉为「数学史上最重要女性天才」的故事"
+        }
+      ],
+      "discussion_prompt": "「凡是对称之处，必有某种东西被守恒」——如果把这句直觉借到产品或组织系统里，你在哪里见过「守恒」？",
+      "connections": ["math-02", "econ-01", "mus-01"]
+    },
+    {
+      "id": "phys-04",
+      "title": "热力学第二定律与熵",
+      "title_en": "Second Law of Thermodynamics & Entropy",
+      "motif": "时间之箭",
+      "why_beautiful": "微观力学方程大多时间可逆，唯有熵增定律给宇宙赋予了不可逆的「时间之箭」：秩序终会流散，但正是在走向热寂的途中，能量流动才孕育了恒星、生命与记忆。",
+      "figures": ["路德维希·玻尔兹曼 (Ludwig Boltzmann)", "萨迪·卡诺 (Sadi Carnot)"],
+      "concepts": ["熵增原理", "统计力学", "耗散结构", "时间不可逆性"],
+      "keywords": ["entropy", "thermodynamics", "arrow of time", "Boltzmann"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《时间的秩序》（卡洛·罗韦利）前几章",
+          "note": "极优雅地把物理上的熵增和人类对失去、怀旧的感受连在了一起"
+        },
+        {
+          "type": "article",
+          "title": "玻尔兹曼墓碑上的公式：S = k log W",
+          "note": "查一下这行刻在维也纳中央公墓石碑上的公式背后的科学史故事"
+        }
+      ],
+      "discussion_prompt": "生命、城市和一段好关系，本质上都在局部对抗熵增——意识到这一点，会让你对「维护秩序的日常努力」多一份敬意吗？",
+      "connections": ["comp-01", "bio-03", "craft-04"]
+    },
+    {
+      "id": "phys-05",
+      "title": "量子叠加与双缝干涉",
+      "title_en": "Quantum Superposition & the Double-Slit Experiment",
+      "motif": "微观诗意",
+      "why_beautiful": "单个电子或光子竟能同时穿过两条缝与自己发生干涉，而一旦试图窥探它走了哪条路，干涉条纹便瞬间消失——这是自然界最温柔也最彻底地击碎日常常识的实验。",
+      "figures": ["理查德·费曼 (Richard Feynman)", "尼尔斯·玻尔 (Niels Bohr)", "埃尔温·薛定谔 (Erwin Schrödinger)"],
+      "concepts": ["波粒二象性", "概率幅", "叠加态", "测量问题"],
+      "keywords": ["quantum mechanics", "double-slit", "superposition", "wave-particle"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《QED：光和物质的奇异性》（理查德·费曼）",
+          "note": "薄薄一百多页，没有复杂数学却把量子概率幅的小箭头讲得妙趣横生"
+        },
+        {
+          "type": "video",
+          "title": "费曼 1964 康奈尔大学《物理定律的本性》第六讲：概率与不确定性",
+          "note": "费曼称双缝实验包含了量子力学「唯一真正的奥秘」"
+        }
+      ],
+      "discussion_prompt": "微观世界在未被观测时以「多种可能性的叠加」存在，直到互动才坍缩成一个结果——这种世界观给你带来的是不安，还是一种奇妙的自由感？",
+      "connections": ["lit-02", "phil-05", "comp-01"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "focus_domains": ["politics-law"],
+  "serendipity_ratio": 0.3,
+  "bridge_ratio": 0.2,
+  "cadence": "daily",
+  "preferred_time": "09:00",
+  "depth": "5min",
+  "language": "zh-CN",
+  "notes": "主攻领域占 50%～70%，其余通过随机跨界与跨领域关联边保持惊喜感。"
+}

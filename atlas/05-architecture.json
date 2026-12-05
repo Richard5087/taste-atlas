@@ -1,0 +1,130 @@
+{
+  "id": "architecture",
+  "order": 5,
+  "category_id": "visual-spatial-sound",
+  "name": "建筑与园林",
+  "name_en": "Architecture & Gardens",
+  "tagline": "凝固的音乐与光影容器：用尺度、材质和路径重塑人的感知",
+  "entries": [
+    {
+      "id": "arch-01",
+      "title": "罗马万神殿",
+      "title_en": "The Pantheon, Rome",
+      "motif": "穹顶与天光",
+      "why_beautiful": "近两千年前建成的世界最大无钢筋混凝土穹顶，内部恰好能放进一颗直径 43.3 米的完美球体；穹顶中央 9 米宽的露天圆洞让阳光变成缓慢移动的巨型日晷，下雨时雨水静静落在大理石地面的微倾排水孔上。",
+      "figures": ["阿波罗多洛斯 (Apollodorus of Damascus，推测)", "哈德良皇帝 (Hadrian)"],
+      "concepts": ["完美球体比例", "阶梯减重混凝土", "穹顶天窗 (Oculus)", "神圣几何"],
+      "keywords": ["Pantheon", "Rome", "dome", "oculus", "proportion"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "Smarthistory：The Pantheon（8 分钟建筑史导览）",
+          "note": "看剖面图里那颗隐形的完美球体，以及罗马人怎么越往上掺越轻的火山浮石来减重"
+        },
+        {
+          "type": "article",
+          "title": "搜索「Pantheon Rome light beam」高清摄影",
+          "note": "看不同季节和时辰里，那一束实体感极强的光柱如何丈量整座神殿"
+        }
+      ],
+      "discussion_prompt": "万神殿最动人的地方不是繁复雕饰，而是「一个圆洞把整个太阳和四季请进了室内」——极致的建筑是不是本质上在设计「人与自然的接口」？",
+      "connections": ["math-02", "arch-04", "eng-05"]
+    },
+    {
+      "id": "arch-02",
+      "title": "苏州园林与空间折叠",
+      "title_en": "Classical Gardens of Suzhou",
+      "motif": "移步换景",
+      "why_beautiful": "在闹市几亩窄地里，通过曲廊、漏窗、假山、借景与欲扬先抑的动线，把一眼看穿的院子「折叠」成走不完的山水长卷——中国古人最早发明了物理世界的非线性漫游体验。",
+      "figures": ["计成（《园冶》作者）", "文震亨（《长物志》）"],
+      "concepts": ["借景", "框景与漏窗", "曲径通幽", "小中见大"],
+      "keywords": ["Suzhou gardens", "spatial folding", "borrowed scenery", "Yuan Ye"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "童寯《江南园林志》或陈从周《说园》",
+          "note": "《说园》文字极美，几十分钟就能读懂「静观与动观」「水木清华」的造园心法"
+        },
+        {
+          "type": "video",
+          "title": "纪录片《园林》或网师园/留园平面与实景对照解析",
+          "note": "注意看留园入口那段窄暗曲折的小廊，如何为豁然开朗的主庭蓄势"
+        }
+      ],
+      "discussion_prompt": "留园入口先让你走一段窄暗逼仄的走廊，再突然推开满园山水——这种「先收紧再释放」的节奏设计，在电影、音乐或软件体验里是不是也完全相通？",
+      "connections": ["art-01", "arch-03", "film-01"]
+    },
+    {
+      "id": "arch-03",
+      "title": "京都枯山水",
+      "title_en": "Japanese Karesansui Rock Gardens",
+      "motif": "一沙一世界",
+      "why_beautiful": "不用一滴水，只用白砂耙出波纹、摆上十五块青苔石，却让站在檐下的人看见大海、岛屿与云雾；更妙的是龙安寺的十五块石头，无论从哪个角度看总有一块被遮挡——提醒人「世间本无全知视角」。",
+      "figures": ["梦窗疏石 (Musō Soseki)", "重森三玲 (Mirei Shigemori)"],
+      "concepts": ["枯山水", "留白与抽象", "不完全之美", "禅宗庭园"],
+      "keywords": ["Karesansui", "Ryoan-ji", "Zen garden", "minimalism"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "京都龙安寺石庭俯视图与檐廊平视图对照",
+          "note": "先看游人视角，再看鸟瞰视角，体会那块「永远藏起来的第 15 块石头」的哲思"
+        },
+        {
+          "type": "book",
+          "title": "《阴翳礼赞》（谷崎润一郎）",
+          "note": "极薄的经典随笔，顺带理解东亚建筑里对阴影、微光与素朴材质的迷恋"
+        }
+      ],
+      "discussion_prompt": "龙安寺故意让你在任何站位都只能看到 14 块石头，把「缺一块」当成设计本身。你觉得什么时候「留缺口、不给满」反而更高级？",
+      "connections": ["art-05", "phil-05", "des-04"]
+    },
+    {
+      "id": "arch-04",
+      "title": "安藤忠雄与卒姆托的精神空间",
+      "title_en": "Sacred Spaces of Tadao Ando & Peter Zumthor",
+      "motif": "材质与光影",
+      "why_beautiful": "在现代工业材料的极简语境下，安藤忠雄在清水混凝土墙上切出一道十字光缝，卒姆托用六万块当地片岩叠出雾气氤氲的瓦尔斯温泉——去掉一切浮华装饰，让光、水、回声与体温直接对话。",
+      "figures": ["安藤忠雄 (Tadao Ando)", "彼得·卒姆托 (Peter Zumthor)"],
+      "concepts": ["清水混凝土", "光即建筑材料", "场所精神", "感官氛围 (Atmospheres)"],
+      "keywords": ["Tadao Ando", "Peter Zumthor", "Church of the Light", "Therme Vals"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《氛围 (Atmospheres)》（彼得·卒姆托）",
+          "note": "不到一百页的演讲小书，建筑师细细讲了声音、温度、材质与光线如何共同造就让人心颤的空间"
+        },
+        {
+          "type": "artwork",
+          "title": "搜索赏析：大阪「光之教堂」与瑞士「瓦尔斯温泉浴场 (Therme Vals)」",
+          "note": "感受冰冷的混凝土与石头，在光线和水汽的抚摸下如何变得异常温暖神圣"
+        }
+      ],
+      "discussion_prompt": "卒姆托说好建筑像一件乐器，人走进去能听见脚步声、闻到石材气味、感到微风和明暗变化。你记忆里「一走进去就让你安静下来」的空间是哪里？",
+      "connections": ["arch-01", "art-02", "des-02"]
+    },
+    {
+      "id": "arch-05",
+      "title": "高迪与圣家堂的有机几何",
+      "title_en": "Antoni Gaudí & Sagrada Família",
+      "motif": "自然结构",
+      "why_beautiful": "高迪说「直线属于人类，曲线属于上帝」。他把挂满沙袋的倒置悬链绳网当作模拟计算机，让重力自己画出最合理的受力曲线，把哥特教堂变成了树干分叉、彩光如林间光斑的有机森林。",
+      "figures": ["安东尼·高迪 (Antoni Gaudí)"],
+      "concepts": ["悬链线模型", "双曲抛物面", "仿生结构", "跨世纪接力建造"],
+      "keywords": ["Gaudí", "Sagrada Família", "catenary arch", "organic architecture"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "搜索：Sagrada Família 内部树冠立柱与彩窗日落光影实拍",
+          "note": "看晨光穿过冷色蓝绿彩窗、夕阳穿过暖色红橙彩窗，整座教堂随太阳变色"
+        },
+        {
+          "type": "article",
+          "title": "高迪的倒置沙袋悬链线模型（Hanging Chain Model）原理",
+          "note": "惊叹于 19 世纪末没有有限元软件时，建筑师如何借地球重力直接算出最优结构"
+        }
+      ],
+      "discussion_prompt": "高迪去世前知道圣家堂至少还要建一百年，只笑说「我的客户并不着急」。在人人追逐短期见效的时代，怎么看待这种跨代接力的长期造物？",
+      "connections": ["math-04", "eng-03", "eng-05"]
+    }
+  ]
+}

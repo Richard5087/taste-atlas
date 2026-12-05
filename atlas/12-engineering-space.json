@@ -1,0 +1,130 @@
+{
+  "id": "engineering-space",
+  "order": 12,
+  "category_id": "engineering-systems",
+  "name": "大工程与太空探索",
+  "name_en": "Grand Engineering & Space Exploration",
+  "tagline": "人类意志的具象化：在物理极限与漫长尺度下把不可能变成现实",
+  "entries": [
+    {
+      "id": "eng-01",
+      "title": "旅行者号探测器与金唱片",
+      "title_en": "Voyager Probes & the Golden Record",
+      "motif": "跨越光年的浪漫",
+      "why_beautiful": "趁 176 年一遇的四颗巨行星连珠，借引力弹弓一路甩出太阳系；离开前最后回眸拍下悬浮在阳光微尘里的「暗淡蓝点」地球，身上还带着刻有巴赫、古琴《流水》与 55 种语言问候的金唱片——即使人类消失，这份善意仍将在星际飘流十亿年。",
+      "figures": ["卡尔·萨根 (Carl Sagan)", "爱德华·斯通 (Edward Stone)", "NASA JPL 团队"],
+      "concepts": ["引力弹弓 (Gravity Assist)", "暗淡蓝点 (Pale Blue Dot)", "旅行者金唱片", "星际空间"],
+      "keywords": ["Voyager", "Pale Blue Dot", "Golden Record", "Carl Sagan"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "卡尔·萨根原声朗读《暗淡蓝点》(3 分钟)",
+          "note": "对着 60 亿公里外只有 0.12 像素的地球照片听完这段独白，是人类历史上最温柔的宇宙课"
+        },
+        {
+          "type": "film",
+          "title": "纪录片《最远的地方》(The Farthest: Voyager in Space)",
+          "note": "看白发苍苍的工程师回忆如何用比手机弱几十万倍的芯片，把一艘飞船送向永恒"
+        }
+      ],
+      "discussion_prompt": "如果让你往一张发往外星的金唱片里再多塞三样代表「人类之美」的东西（一首歌、一张图、一句话），你会放什么？",
+      "connections": ["mus-01", "mus-04", "film-04"]
+    },
+    {
+      "id": "eng-02",
+      "title": "韦伯太空望远镜",
+      "title_en": "James Webb Space Telescope (JWST)",
+      "motif": "太空中的精密折纸",
+      "why_beautiful": "为了把一面 6.5 米宽的望远镜塞进火箭整流罩，工程师把 18 块镀金铍金属六边形镜片和五层网球场大的遮阳膜像折纸一样叠起来，在 150 万公里外零下 230 度的拉格朗日点零失误自动展开，凝视 130 亿年前宇宙的第一缕星光。",
+      "figures": ["约翰·马瑟 (John Mather)", "NASA / ESA / CSA 全球数千名工程师"],
+      "concepts": ["拉格朗日点 L2", "分块折纸展开", "红外宇宙学", "单点故障容错"],
+      "keywords": ["JWST", "James Webb", "space telescope", "deep field"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "高清放大浏览：JWST 首张深场图 (SMACS 0723) 与「创生之柱」红外图",
+          "note": "深场图覆盖的天区只有你伸直手臂举起一粒沙子那么大，里面却装满了数千个被时空弯曲拉伸的远古星系"
+        },
+        {
+          "type": "video",
+          "title": "NASA 动画：JWST 29 天 344 个单点故障展开全过程",
+          "note": "看那 18 块金色六边形镜片在深空缓缓拼合，体验人类精密工程的极致心跳"
+        }
+      ],
+      "discussion_prompt": "韦伯望远镜历时二十多年、耗资百亿美元、历经 344 个一步错就全盘报废的展开环节，只为看一眼宇宙童年时的光。人类为什么要花这么大代价去满足纯粹的好奇心？",
+      "connections": ["phys-01", "phys-02", "craft-03"]
+    },
+    {
+      "id": "eng-03",
+      "title": "都江堰无坝水利工程",
+      "title_en": "Dujiangyan Irrigation System",
+      "motif": "道法自然的工程",
+      "why_beautiful": "公元前 256 年李冰父子不筑高坝硬堵岷江，而是借弯道环流规律，用「鱼嘴分水、飞沙堰溢洪排沙、宝瓶口控流」三件极简构造，让江水自己把泥沙甩走、丰水期分洪、枯水期润田——两千两百多年过去，今天仍在滋养天府之国。",
+      "figures": ["李冰及其父子", "历代蜀地岁修工匠"],
+      "concepts": ["鱼嘴 / 飞沙堰 / 宝瓶口", "深淘滩，低作堰", "弯道环流分沙", "无坝自流"],
+      "keywords": ["Dujiangyan", "Li Bing", "hydraulic engineering", "Daoism"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "动画原理演示：都江堰如何不用闸门实现「四六分水、二八排沙」",
+          "note": "5 分钟看懂弯道离心力怎么让清澈表层水进内江、浑浊底层沙石自动滚出外江，拍案叫绝"
+        },
+        {
+          "type": "article",
+          "title": "余秋雨《都江堰》（文化苦旅名篇）",
+          "note": "带着工程原理再读这篇散文，感受「顺势利导」比「硬碰硬」高出多少境界"
+        }
+      ],
+      "discussion_prompt": "高坝是「强力对抗水势」，都江堰是「借水势自己帮自己干活」。你在做系统设计或带团队时，有没有过「不硬推、而是顺势导流」的四两拨千斤时刻？",
+      "connections": ["phil-01", "craft-02", "arch-05"]
+    },
+    {
+      "id": "eng-04",
+      "title": "阿波罗登月与制导计算机",
+      "title_en": "Apollo Program & the Guidance Computer",
+      "motif": "极端约束下的容错奇迹",
+      "why_beautiful": "在仅有 72 KB 只读内存和 4 KB 运行内存的年代，玛格丽特·汉密尔顿团队为阿波罗制导计算机写出了优先调度与实时容错软件；阿波罗 11 号降落月球前三分钟雷达过载报警，正是这套优雅的降级机制保住核心着陆任务，把人类稳稳送上了月球。",
+      "figures": ["玛格丽特·汉密尔顿 (Margaret Hamilton)", "阿波罗登月工程团队"],
+      "concepts": ["软件工程诞生", "实时优先级调度", "优雅降级与容错", "磁芯绳存储器"],
+      "keywords": ["Apollo 11", "Margaret Hamilton", "AGC", "fault tolerance"],
+      "entry_points": [
+        {
+          "type": "article",
+          "title": "搜索：Apollo 11「1202 警报」与 Margaret Hamilton 站在等身代码旁的经典照片",
+          "note": "读一读着陆前几分钟休斯顿地面控制中心与计算机联手化险为夷的惊魂实录"
+        },
+        {
+          "type": "video",
+          "title": "纪录片《阿波罗 11 号》(Apollo 11, 2019)",
+          "note": "全片无现代旁白，纯用 70mm 历史胶片与真实录音还原人类离开地球的史诗九天"
+        }
+      ],
+      "discussion_prompt": "内存只有现在一张微信表情包的零头，却做到了把人送上月球再平安带回——今天算力充裕了百万倍，我们反而丢掉了哪些当年被逼出来的克制与严谨？",
+      "connections": ["comp-02", "sys-01", "des-05"]
+    },
+    {
+      "id": "eng-05",
+      "title": "大跨度桥梁与结构力学美学",
+      "title_en": "Suspension & Cable-Stayed Bridges",
+      "motif": "力量可视化",
+      "why_beautiful": "像法国米约高架桥、旧金山金门大桥与瑞士萨尔基那托贝尔桥，最好的桥梁从不需要多余雕花：索塔的受压、拉索的受拉与桥面的纤薄弧度，把看不见的重力与风力直接翻译成了凌空飞渡的优雅线条。",
+      "figures": ["罗伯特·马亚尔 (Robert Maillart)", "诺曼·福斯特 (Norman Foster)", "米歇尔·维洛热 (Michel Virlogeux)"],
+      "concepts": ["悬索与斜拉力学", "结构诚实", "风洞气动稳定", "大尺度轻盈感"],
+      "keywords": ["Millau Viaduct", "Golden Gate Bridge", "structural engineering", "bridges"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "赏析：云海之上的法国「米约高架桥 (Millau Viaduct)」与阿尔卑斯山谷里的「萨尔基那托贝尔桥」",
+          "note": "看钢铁与混凝土如何做到比山谷晨雾还要轻盈"
+        },
+        {
+          "type": "book",
+          "title": "《塔与桥：结构工程的新艺术》（大卫·比林顿）",
+          "note": "提出「结构艺术」三标准：效率、经济与优雅——三者合一才是真正的工程美"
+        }
+      ],
+      "discussion_prompt": "结构大师说「真正的优雅不是外贴的装饰，而是把受力路径表达到极致清晰」。你觉得这个原则同样适用于代码架构或产品界面吗？",
+      "connections": ["arch-01", "arch-05", "des-01"]
+    }
+  ]
+}

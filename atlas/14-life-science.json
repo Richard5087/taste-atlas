@@ -1,0 +1,130 @@
+{
+  "id": "life-science",
+  "order": 14,
+  "category_id": "life-mind",
+  "name": "生命科学",
+  "name_en": "Life Science",
+  "tagline": "自然界的终极编码：不用蓝图与设计师，却演化出最令人屏息的精巧",
+  "entries": [
+    {
+      "id": "bio-01",
+      "title": "DNA 双螺旋与生命四字母编码",
+      "title_en": "DNA Double Helix & the Genetic Code",
+      "motif": "简洁的复写机制",
+      "why_beautiful": "仅仅 A、T、C、G 四个化学字母、两条互补缠绕的长链，一拆成二便自带完美复制模板——从深海热泉的古菌到写下交响乐的人类，地球上三十八亿年的万千生命竟然读着同一本四字母密码本。",
+      "figures": ["罗莎琳德·富兰克林 (Rosalind Franklin)", "詹姆斯·沃森 (James Watson)", "弗朗西斯·克里克 (Francis Crick)"],
+      "concepts": ["碱基互补配对", "中心法则", "三联体密码子", "51 号 X 射线衍射照片"],
+      "keywords": ["DNA", "double helix", "Rosalind Franklin", "genetic code"],
+      "entry_points": [
+        {
+          "type": "article",
+          "title": "读一读 1953 年《Nature》那篇仅一页纸的 DNA 双螺旋论文",
+          "note": "结尾那句被誉为科学史上最克制又最惊艳的句子：「我们没有忽略，我们所假设的特异配对机制立刻暗示了遗传物质的一种可能复制机制。」"
+        },
+        {
+          "type": "book",
+          "title": "《基因传》（悉达多·穆克吉）前几章",
+          "note": "充满文学张力的生命史诗，也还原了富兰克林 51 号照片背后的真实贡献"
+        }
+      ],
+      "discussion_prompt": "DNA 的复制秘密竟然就藏在「双链互补」的几何结构本身里——结构直接就是功能。你觉得这种「形态即机制」的美，和我们看到的物理或设计美学是不是同一件事？",
+      "connections": ["comp-01", "ling-05", "bio-02"]
+    },
+    {
+      "id": "bio-02",
+      "title": "达尔文自然选择与生命之树",
+      "title_en": "Darwin's Natural Selection & the Tree of Life",
+      "motif": "无设计师的精妙演化",
+      "why_beautiful": "不需要任何预设目的或总工程师，只要同时满足「可遗传的微小变异 + 有限资源下的选择 + 亿万年漫长时间」，这台极简算法就自发雕琢出了鹰的眼睛、蜂鸟悬停的翅膀与人类的大脑。",
+      "figures": ["查尔斯·达尔文 (Charles Darwin)", "阿尔弗雷德·华莱士 (Alfred Russel Wallace)"],
+      "concepts": ["自然选择", "共同祖先（生命之树）", "盲眼钟表匠", "适应与演化"],
+      "keywords": ["Darwin", "evolution", "natural selection", "Tree of Life"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《物种起源》最后一页著名结尾段落",
+          "note": "「从如此简单的开端，演化出无穷无尽、最美丽也最奇妙的生命形态，而且这一过程仍在继续」——科学史上最动人的抒情之一"
+        },
+        {
+          "type": "book",
+          "title": "《盲眼钟表匠》（理查德·道金斯）或《自私的基因》第一章",
+          "note": "看懂为什么「缓慢累积的微小改进」能创造出看似必须一步到位的复杂器官"
+        }
+      ],
+      "discussion_prompt": "「变异 + 选择 + 迭代」不仅塑造了自然界，也像极了优秀产品和好想法的生长方式。你在做决策时，更相信「一开始画完完美蓝图」，还是「小步变异、让真实环境筛选」？",
+      "connections": ["comp-05", "econ-04", "hist-04"]
+    },
+    {
+      "id": "bio-03",
+      "title": "细胞内的纳米分子机器",
+      "title_en": "Molecular Machines: Kinesin & ATP Synthase",
+      "motif": "微观世界的机械奇迹",
+      "why_beautiful": "放大到纳米尺度，你的每一个细胞都是一座喧嚣而精准的微缩城市：驱动蛋白 (Kinesin) 真的像长着两条小腿一样，扛着巨大囊泡沿微管大步「走」过去；ATP 合酶则是一台每分钟旋转数千圈、给全身供能的纳米级涡轮马达。",
+      "figures": ["分子生物学与结构生物学先驱", "德鲁·贝里 (Drew Berry，分子动画师)"],
+      "concepts": ["驱动蛋白 (Kinesin)", "ATP 合酶旋转马达", "布朗风暴里的秩序", "自组装"],
+      "keywords": ["kinesin", "ATP synthase", "molecular machines", "cell biology"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "哈佛大学动画《The Inner Life of the Cell》或 Drew Berry TED 演讲",
+          "note": "不到 10 分钟，亲眼看到驱动蛋白迈着小步在细胞骨架上扛货前行，震撼到起鸡皮疙瘩"
+        },
+        {
+          "type": "video",
+          "title": "搜索：ATP Synthase Molecular Machine 3D 旋转动画",
+          "note": "难以置信自然界在几十亿年前就发明了带转子、定子和质子驱动的精密纳米电机"
+        }
+      ],
+      "discussion_prompt": "此刻就在你读这句话的时候，你身体里几万亿个细胞中正有数不清的「小马达」和「搬运工」在无声运转——知道这件事，会让你对自己的身体多出一种奇妙的敬畏感吗？",
+      "connections": ["phys-04", "craft-03", "eng-02"]
+    },
+    {
+      "id": "bio-04",
+      "title": "神经可塑性与大脑连接组",
+      "title_en": "Neuroplasticity & the Connectome",
+      "motif": "自我重塑的器官",
+      "why_beautiful": "大脑不是出厂后就定型的硬件，而是一片随你的每一次专注、阅读、练琴与爱意实时改道的活体星河——「共同激发的神经元会连接在一起」，你的习惯与品味，真的在物理上雕刻着你脑中的突触森林。",
+      "figures": ["圣地亚哥·拉蒙-卡哈尔 (Santiago Ramón y Cajal)", "唐纳德·赫布 (Donald Hebb)"],
+      "concepts": ["神经元学说", "赫布定律", "神经可塑性", "连接组 (Connectome)"],
+      "keywords": ["neuroplasticity", "Cajal", "connectome", "synapses"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "欣赏神经科学之父卡哈尔 19 世纪手绘的神经元素描图（《Beautiful Brain》）",
+          "note": "卡哈尔原本想当画家，他在显微镜下画出的浦肯野细胞就像一棵棵极美的冬日墨树"
+        },
+        {
+          "type": "book",
+          "title": "《重塑大脑，重塑人生》（诺曼·道伊奇）选章",
+          "note": "通过一个个真实奇迹故事，感受成年人的大脑依然拥有惊人的自我改写能力"
+        }
+      ],
+      "discussion_prompt": "如果「每天反复看什么、想什么，就在物理上把大脑雕成什么形状」，你现在最想用哪些审美和习惯，去主动雕刻自己未来几年的大脑？",
+      "connections": ["psy-03", "psy-05", "art-01"]
+    },
+    {
+      "id": "bio-05",
+      "title": "森林真菌网络与生态共生",
+      "title_en": "Mycorrhizal Networks & Symbiosis",
+      "motif": "隐秘的协作生态",
+      "why_beautiful": "漫步森林时你以为每棵树都在各自孤立竞争，其实泥土之下绵延着由菌根真菌编织的「树联网 (Wood Wide Web)」——老树通过菌丝把养分输给树荫下缺光的小树苗，遭遇虫害时甚至能传递化学预警信号。",
+      "figures": ["苏珊·西马德 (Suzanne Simard)", "琳恩·马古利斯 (Lynn Margulis，内共生学说)"],
+      "concepts": ["菌根网络", "内共生起源", "互惠共生", "森林生态系统"],
+      "keywords": ["mycorrhizal network", "Wood Wide Web", "symbiosis", "ecology"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "Suzanne Simard TED 演讲：《How Trees Talk to Each Other》(18 分钟)",
+          "note": "温柔而充满好奇心的科学故事，听完以后再走进任何一片树林眼光都会变"
+        },
+        {
+          "type": "book",
+          "title": "《纠缠的生命》(Entangled Life，默林·谢尔德雷克)",
+          "note": "文笔惊艳的科普佳作，带你用真菌的视角重新理解什么叫「个体」和「合作」"
+        }
+      ],
+      "discussion_prompt": "人们总把自然界简化成「弱肉强食」，但细胞线粒体到整片森林，底层其实到处是「共生与协作」。这对你理解商业或社区生态有什么启发？",
+      "connections": ["econ-05", "sys-03", "bio-02"]
+    }
+  ]
+}

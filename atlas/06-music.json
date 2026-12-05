@@ -1,0 +1,130 @@
+{
+  "id": "music",
+  "order": 6,
+  "category_id": "visual-spatial-sound",
+  "name": "音乐",
+  "name_en": "Music",
+  "tagline": "时间的建筑：用频率、节奏、复调与沉默雕刻流动的情感",
+  "entries": [
+    {
+      "id": "mus-01",
+      "title": "巴赫复调与《哥德堡变奏曲》",
+      "title_en": "Bach's Counterpoint & Goldberg Variations",
+      "motif": "精密的神性",
+      "why_beautiful": "从一首安静如摇篮曲的咏叹调出发，沿着同一条 32 小节低音骨架展开 30 首风格迥异的变奏，每逢三的倍数便嵌入递增音程的卡农，最后原样回到开头的咏叹调——理性精密到极致，反而生出最深沉的温柔。",
+      "figures": ["约翰·塞巴斯蒂安·巴赫 (J. S. Bach)", "格伦·古尔德 (Glenn Gould)"],
+      "concepts": ["复调对位 (Counterpoint)", "卡农 (Canon)", "变奏结构", "理性与神性"],
+      "keywords": ["Bach", "Goldberg Variations", "counterpoint", "Glenn Gould"],
+      "entry_points": [
+        {
+          "type": "music",
+          "title": "古尔德 1981 年录音版《哥德堡变奏曲》开头 Aria 与尾声 Aria da Capo",
+          "note": "对比古尔德 1955 年（23 岁飞扬清脆）与 1981 年（49 岁沉静深邃）两个版本，感受时间在音乐里的沉淀"
+        },
+        {
+          "type": "music",
+          "title": "巴赫《第一号无伴奏大提琴组曲》前奏曲 (BWV 1007)",
+          "note": "仅一把大提琴、不到三分钟，却像一缕清泉流过整个房间"
+        }
+      ],
+      "discussion_prompt": "同样一首开头咏叹调，在经历 30 首变奏之后再原封不动弹一遍，听者的心境已完全不同——为什么「回到起点却不再是起点」的回环结构总这么催泪？",
+      "connections": ["math-01", "math-02", "eng-01"]
+    },
+    {
+      "id": "mus-02",
+      "title": "贝多芬晚期弦乐四重奏",
+      "title_en": "Beethoven's Late String Quartets",
+      "motif": "超越悲欢的独白",
+      "why_beautiful": "完全失聪、病痛缠身的晚年，贝多芬不再写给喧嚣的音乐厅，只用四把提琴进行灵魂深处的对话——既有撕裂般的痛楚与幽默，也有像《感恩圣歌》那样仿佛悬停在尘世之上的纯粹宁静。",
+      "figures": ["路德维希·范·贝多芬 (Ludwig van Beethoven)"],
+      "concepts": ["弦乐四重奏", "晚期风格 (Late Style)", "动机发展", "超越苦难"],
+      "keywords": ["Beethoven", "late string quartets", "Op.131", "Op.132"],
+      "entry_points": [
+        {
+          "type": "music",
+          "title": "贝多芬第 15 号弦乐四重奏 Op.132 第三乐章（大病初愈的感恩圣歌）",
+          "note": "选一个安静的夜晚闭眼听前 6 分钟，体验音乐如何让人忘掉重力的存在"
+        },
+        {
+          "type": "music",
+          "title": "贝多芬第 14 号弦乐四重奏 Op.131 第一乐章（赋格）",
+          "note": "舒伯特临终前五天特意请朋友在床边为他演奏这首曲子，听完感叹「在这之后，我们还能写什么呢」"
+        }
+      ],
+      "discussion_prompt": "很多人熟悉《命运》和《欢乐颂》里的英雄气概，但贝多芬晚年反而走向了极其私密的内省——伟大的创作者在巅峰之后往往选择「往里走」，你怎么理解这种转变？",
+      "connections": ["lit-05", "phil-03", "film-02"]
+    },
+    {
+      "id": "mus-03",
+      "title": "德彪西印象主义和声",
+      "title_en": "Debussy's Musical Impressionism",
+      "motif": "声音里的光雾",
+      "why_beautiful": "德彪西打破古典音乐必须「紧张—解决」的叙事规矩，借用全音阶、东方五声音阶与浮动的和声色彩，让音符不再讲故事，而是像水雾、月光和风吹过海面一样在空气里扩散。",
+      "figures": ["克洛德·德彪西 (Claude Debussy)", "莫里斯·拉威尔 (Maurice Ravel)"],
+      "concepts": ["全音阶与五声音阶", "和声色彩化", "印象主义音乐", "氛围营造"],
+      "keywords": ["Debussy", "Clair de Lune", "La Mer", "impressionism"],
+      "entry_points": [
+        {
+          "type": "music",
+          "title": "德彪西《月光 (Clair de Lune)》与《亚麻色头发的少女》",
+          "note": "加起来不到 8 分钟，留意钢琴踏板如何把清脆音符融成一层朦胧月雾"
+        },
+        {
+          "type": "music",
+          "title": "交响素描《大海 (La Mer)》第一乐章：从黎明到正午的海上",
+          "note": "当年首版总谱封面就印着葛饰北斋《神奈川冲浪里》——听一听音乐里的浪花"
+        }
+      ],
+      "discussion_prompt": "古典交响乐常像结构严谨的戏剧，德彪西却像在画一阵风和一片雾——你更喜欢「有明确起承转合」的作品，还是「只营造一种空气与心境」的作品？",
+      "connections": ["art-03", "lit-01", "mus-04"]
+    },
+    {
+      "id": "mus-04",
+      "title": "中国古琴与留白余韵",
+      "title_en": "Chinese Guqin & the Aesthetic of Resonance",
+      "motif": "希声之境",
+      "why_beautiful": "音量轻到只适合三两知音静坐聆听，古琴最动人的往往不是拨响的那一下，而是手指在七根弦上走音、吟猱拉出的悠长余韵，以及音与音之间听得见呼吸的空白——「大音希声」。",
+      "figures": ["伯牙与钟子期（传说）", "嵇康", "管平湖"],
+      "concepts": ["散音/泛音/按音（天地人）", "走手音与吟猱", "减字谱", "清微淡远"],
+      "keywords": ["Guqin", "Flowing Water", "Guan Pinghu", "negative space"],
+      "entry_points": [
+        {
+          "type": "music",
+          "title": "管平湖演奏《流水》（收录于旅行者号金唱片版本）",
+          "note": "7 分钟，听中段滚拂技法如何仅靠七根弦模拟出清泉、奔瀑与松风"
+        },
+        {
+          "type": "music",
+          "title": "《平沙落雁》或《潇湘水云》",
+          "note": "泡一杯茶关掉手机听一遍，留意余音消散进寂静里的那一两秒"
+        }
+      ],
+      "discussion_prompt": "西方乐器多追求更响亮、更精准的十二平均律，古琴却刻意保持低音量、把最美的表现力藏在滑音和余韵里——这种「给安静留席位」的美感在今天是不是格外稀缺？",
+      "connections": ["art-01", "eng-01", "phil-01"]
+    },
+    {
+      "id": "mus-05",
+      "title": "调式爵士与《Kind of Blue》",
+      "title_en": "Modal Jazz & Kind of Blue",
+      "motif": "约束下的即兴",
+      "why_beautiful": "1959 年纽约录音棚里，Miles Davis 没有给乐手完整乐谱，只发了几张写着音阶与情绪草图的纸片，几乎一遍录成爵士史最畅销的专辑——当繁复和弦规则被拿掉，五位大师的即时倾听与克制呼应绽放出惊人的松弛之美。",
+      "figures": ["迈尔斯·戴维斯 (Miles Davis)", "比尔·埃文斯 (Bill Evans)", "约翰·科尔特兰 (John Coltrane)"],
+      "concepts": ["调式爵士 (Modal Jazz)", "即兴对话", "空间感与克制", "一次性录音的当下性"],
+      "keywords": ["Kind of Blue", "Miles Davis", "Bill Evans", "improvisation"],
+      "entry_points": [
+        {
+          "type": "music",
+          "title": "《Kind of Blue》开篇曲《So What》与《Blue in Green》",
+          "note": "下班路上或深夜听，注意 Bill Evans 的钢琴和 Miles Davis 的弱音小号如何互相留空"
+        },
+        {
+          "type": "article",
+          "title": "Bill Evans 为《Kind of Blue》亲笔写的唱片内页说明",
+          "note": "他把这张专辑的即兴精神比作日本水墨画：一笔落纸不能修改，错不得，只能顺势而成"
+        }
+      ],
+      "discussion_prompt": "Bill Evans 把这张爵士神专比作日本水墨画——「给出一小套极简边界，剩下的交给高手的临场呼吸」。团队协作里最好的状态，是不是也有点像这样？",
+      "connections": ["art-04", "life-04", "des-05"]
+    }
+  ]
+}

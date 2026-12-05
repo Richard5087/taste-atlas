@@ -1,0 +1,130 @@
+{
+  "id": "cinema-animation",
+  "order": 8,
+  "category_id": "narrative-empathy",
+  "name": "电影与动画",
+  "name_en": "Cinema & Animation",
+  "tagline": "雕刻时光的综合艺术：声画、剪辑与凝视交织出的第二人生",
+  "entries": [
+    {
+      "id": "film-01",
+      "title": "小津安二郎的榻榻米视角与静默",
+      "title_en": "Ozu Yasujirō's Stillness",
+      "motif": "克制与无常",
+      "why_beautiful": "摄影机永远低低架在离地九十厘米的榻榻米高度，几乎不推拉摇移，用「空镜头」（电车、晾衣杆、静静摆着的花瓶）接住悲喜——没有煽情配乐与戏剧撕扯，却拍出了人生最深切的温柔与无常。",
+      "figures": ["小津安二郎 (Yasujirō Ozu)", "侯孝贤"],
+      "concepts": ["低机位固定镜头", "枕头镜头 (Pillow Shots)", "物哀 (Mono no aware)", "克制叙事"],
+      "keywords": ["Ozu", "Tokyo Story", "pillow shots", "stillness"],
+      "entry_points": [
+        {
+          "type": "film",
+          "title": "《东京物语》(1953) 或《晚春》(1949)",
+          "note": "看《晚春》里父亲默默削苹果皮的长镜头，什么台词都没说，却让人瞬间泪目"
+        },
+        {
+          "type": "video",
+          "title": "视频论文：Yasujiro Ozu - How to Frame Emotion",
+          "note": "10 分钟看懂为什么小津故意违背好莱坞「180 度轴线规则」，反而拍出最诚实的眼神交流"
+        }
+      ],
+      "discussion_prompt": "在短视频恨不得每秒一个反转的时代，小津却敢把镜头对着一个安静的花瓶停十秒——这种「克制」为什么反而能留住更久的情绪余波？",
+      "connections": ["art-02", "arch-02", "lit-04"]
+    },
+    {
+      "id": "film-02",
+      "title": "塔可夫斯基与「雕刻时光」",
+      "title_en": "Andrei Tarkovsky's Sculpting in Time",
+      "motif": "流动的梦诗",
+      "why_beautiful": "塔可夫斯基说电影不是讲剧本的工具，而是「把流逝的时间本身凝固在胶片里」。风吹麦浪、屋里滴落的雨、雾中燃烧的谷仓与缓慢推进的长镜头，让观众像做了一场清醒而澄澈的梦。",
+      "figures": ["安德烈·塔可夫斯基 (Andrei Tarkovsky)"],
+      "concepts": ["雕刻时光", "诗意电影", "水火风的自然意象", "长镜头节奏"],
+      "keywords": ["Tarkovsky", "Mirror", "Stalker", "sculpting in time"],
+      "entry_points": [
+        {
+          "type": "film",
+          "title": "《镜子》(1975) 或《潜行者》(1979) 开篇片段",
+          "note": "别急着「找剧情」，像看流动油画或听交响乐一样感受画面里的风、水与记忆"
+        },
+        {
+          "type": "book",
+          "title": "《雕刻时光》（塔可夫斯基）第一章",
+          "note": "导演亲自写下的电影美学宣言，对一切视觉创作者都有极强启发"
+        }
+      ],
+      "discussion_prompt": "塔可夫斯基认为艺术不该像说明书一样被「解释干净」，而应该留下让人反复凝视的神秘感。你喜欢被完全讲透的作品，还是留有余味和模糊地带的作品？",
+      "connections": ["art-05", "mus-02", "psy-02"]
+    },
+    {
+      "id": "film-03",
+      "title": "黑泽明的调度与视听语法",
+      "title_en": "Akira Kurosawa's Staging & Composition",
+      "motif": "动静张力",
+      "why_beautiful": "用暴雨、浓雾、烈风与奔跑把整个画面变成活的戏剧，又能在最激烈的大战前插入死寂的凝视——黑泽明把东方构图与现代剪辑熔成教科书，直接影响了从《星球大战》到西部片的半部世界电影史。",
+      "figures": ["黑泽明 (Akira Kurosawa)"],
+      "concepts": ["天气即情绪", "群体调度", "动作剪辑 (Cut on Motion)", "多视角叙事（罗生门）"],
+      "keywords": ["Kurosawa", "Seven Samurai", "Rashomon", "staging"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "Every Frame a Painting：Akira Kurosawa - Composing Movement",
+          "note": "8 分钟封神级拉片，一眼看懂黑泽明如何让画面里每一缕风、每一次转身都有韵律"
+        },
+        {
+          "type": "film",
+          "title": "《罗生门》(1950) 或《七武士》(1954)",
+          "note": "前者仅 88 分钟，看四个人如何讲出同一件事的四个截然相反的「真相」"
+        }
+      ],
+      "discussion_prompt": "《罗生门》至今仍是日常高频词——人往往不是在故意撒谎，而是不自觉地按维护自尊的方式改写记忆。你如何在复杂争论里分辨「事实」和「叙事」？",
+      "connections": ["art-04", "hist-02", "psy-01"]
+    },
+    {
+      "id": "film-04",
+      "title": "库布里克《2001太空漫游》",
+      "title_en": "Stanley Kubrick's 2001: A Space Odyssey",
+      "motif": "宇宙史诗蒙太奇",
+      "why_beautiful": "1968 年人类尚未登月，库布里克就用一根抛向天空的兽骨瞬间切到轨道空间站，一剪跨越四百万年文明史；在蓝色多瑙河华尔兹里让飞船与太空共舞，把科幻片拔升到了哲学与交响诗的高度。",
+      "figures": ["斯坦利·库布里克 (Stanley Kubrick)", "亚瑟·克拉克 (Arthur C. Clarke)"],
+      "concepts": ["匹配剪辑 (Match Cut)", "单点透视构图", "古典乐与科幻反差", "人类与 AI 关系"],
+      "keywords": ["Kubrick", "2001 A Space Odyssey", "match cut", "sci-fi"],
+      "entry_points": [
+        {
+          "type": "film",
+          "title": "《2001太空漫游》(1968) 前 30 分钟与 HAL 9000 对峙段落",
+          "note": "在尽可能大的屏幕和好音响下看，感受全片前 25 分钟零台词却气势磅礴的视听力量"
+        },
+        {
+          "type": "video",
+          "title": "解析：电影史上最伟大的一剪（兽骨变飞船）",
+          "note": "体会电影剪辑如何不费一字台词完成人类技术史的宏大隐喻"
+        }
+      ],
+      "discussion_prompt": "半个多世纪前库布里克就塑造了声音温柔、却在目标冲突时异常冷酷的 AI「HAL 9000」。今天真正活在 AI 时代，回看这部电影有什么新感受？",
+      "connections": ["phys-02", "eng-01", "eng-04"]
+    },
+    {
+      "id": "film-05",
+      "title": "宫崎骏与今敏的动画美学",
+      "title_en": "Hayao Miyazaki & Satoshi Kon",
+      "motif": "手绘生命与剪辑魔法",
+      "why_beautiful": "动画绝不是低幼题材，而是能突破摄影机物理束缚的纯粹想象载体：宫崎骏用一笔笔手绘赋予风、草、飞行与日常劳作以呼吸感；今敏则把真人实拍难以企及的无缝转场与梦境折叠推到极致。",
+      "figures": ["宫崎骏 (Hayao Miyazaki)", "今敏 (Satoshi Kon)", "久石让"],
+      "concepts": ["「间 (Ma)」的呼吸感", "手绘质感与飞行梦", "无缝匹配转场", "现实与梦境叠化"],
+      "keywords": ["Miyazaki", "Satoshi Kon", "Millennium Actress", "animation"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "Every Frame a Painting：Satoshi Kon - Editing Space & Time",
+          "note": "9 分钟看呆的剪辑解析，体会今敏如何在一秒内让角色推开一扇门就穿越三十年"
+        },
+        {
+          "type": "film",
+          "title": "宫崎骏《千与千寻》水上电车段落 / 今敏《千年女优》(87 分钟)",
+          "note": "前者是东方动画最温柔的静默时刻，后者是一封献给电影与奔跑人生的情书"
+        }
+      ],
+      "discussion_prompt": "宫崎骏特意在紧绷剧情里留出「静静坐海上电车、什么都不发生」的三分钟（他称之为「间」）。为什么好作品和好生活都需要这些「看似无用」的停顿？",
+      "connections": ["art-03", "phil-01", "psy-02"]
+    }
+  ]
+}

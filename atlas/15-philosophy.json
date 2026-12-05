@@ -1,0 +1,130 @@
+{
+  "id": "philosophy",
+  "order": 15,
+  "category_id": "life-mind",
+  "name": "哲学与心智",
+  "name_en": "Philosophy",
+  "tagline": "人类审视自己的镜子：在追问本质、松弛放下与坚守尊严之间安顿心灵",
+  "entries": [
+    {
+      "id": "phil-01",
+      "title": "庄子与「无用之用」",
+      "title_en": "Zhuangzi & Free and Easy Wandering",
+      "motif": "消解执念的松弛",
+      "why_beautiful": "当所有人都在争夺有用、成功与标准答案时，庄子借一棵因为盘曲臃肿而免遭砍伐的大树、一把在筋骨缝隙间游刃有余的牛刀和一场化蝶之梦，轻轻把紧绷的功利视角拆开，让人突然深吸一口天地间的自由空气。",
+      "figures": ["庄周 (Zhuangzi)"],
+      "concepts": ["逍遥游", "齐物论", "无用之用", "庖丁解牛（顺理而游）"],
+      "keywords": ["Zhuangzi", "Daoism", "Wuwei", "freedom"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《庄子·内篇》选读：《逍遥游》《养生主（庖丁解牛）》《齐物论（庄周梦蝶）》",
+          "note": "配合陈鼓应或杨立华的导读，十来分钟就能感受庄子汪洋恣肆的幽默与浪漫"
+        },
+        {
+          "type": "story",
+          "title": "细读「濠梁之辩（子非鱼，安知鱼之乐）」",
+          "note": "惠施讲逻辑，庄子讲审美直觉——一段不到百字却跨越两千年的绝妙对话"
+        }
+      ],
+      "discussion_prompt": "庄子说「人皆知有用之用，而莫知无用之用」。你生活里哪件看起来「没什么直接功利价值」的事，反而给了你最大的滋养？",
+      "connections": ["mus-04", "eng-03", "film-05"]
+    },
+    {
+      "id": "phil-02",
+      "title": "苏格拉底诘问法与古希腊理性",
+      "title_en": "Socratic Method & Greek Rational Inquiry",
+      "motif": "承认无知的勇气",
+      "why_beautiful": "不摆导师架子，也不直接灌输真理，苏格拉底走在雅典集市上只做一件事：向自以为懂「正义」「勇敢」「美」的人温和地追问下去，直到大家共同发现盲区——「我知道自己一无所知」，正是理性与谦卑的起点。",
+      "figures": ["苏格拉底 (Socrates)", "柏拉图 (Plato)", "亚里士多德 (Aristotle)"],
+      "concepts": ["产婆术 (Maieutics)", "未经省察的人生", "理念与洞穴喻", "黄金中道"],
+      "keywords": ["Socrates", "Plato", "Aristotle", "Socratic method"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "柏拉图《申辩篇 (Apology)》",
+          "note": "不到两万字，记录苏格拉底在雅典法庭面对死刑时的从容辩护，读完脊背发凉又热血沸腾"
+        },
+        {
+          "type": "book",
+          "title": "《理想国》第七卷「洞穴寓言」",
+          "note": "不到十页纸，关于「墙上的影子 vs 走出洞口的真实阳光」的千古隐喻"
+        }
+      ],
+      "discussion_prompt": "在日常讨论里，人们大多急着输出立场说服别人，很少像苏格拉底那样通过追问帮对方（也帮自己）看清隐含前提。你觉得好的提问为什么比急着给答案更难？",
+      "connections": ["math-03", "pol-01", "hist-02"]
+    },
+    {
+      "id": "phil-03",
+      "title": "斯多葛学派与《沉思录》",
+      "title_en": "Stoicism & Marcus Aurelius's Meditations",
+      "motif": "内在城堡的笃定",
+      "why_beautiful": "罗马帝国权力巅峰的皇帝，在寒冷的北方军营账篷里借着油灯写下从未打算出版的私人日记——反复提醒自己：区分「能控制的事」与「不能控制的事」，把情绪、尊严与判断力守在外界无法攻破的「内在城堡」里。",
+      "figures": ["马可·奥勒留 (Marcus Aurelius)", "爱比克泰德 (Epictetus)", "塞涅卡 (Seneca)"],
+      "concepts": ["控制二分法", "内在城堡", "命运之爱 (Amor Fati)", "向死而生"],
+      "keywords": ["Stoicism", "Meditations", "Marcus Aurelius", "Epictetus"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《沉思录》（马可·奥勒留）第二卷开篇与第四卷选段",
+          "note": "适合放在床头随时翻开两页，尤其是那句「清晨醒来时对自己说：今天我会遇到多管闲事、忘恩负义、傲慢自私的人……」"
+        },
+        {
+          "type": "book",
+          "title": "爱比克泰德《手册 (Enchiridion)》",
+          "note": "由一位曾为奴隶的哲学家留下的极简人生行动手册，半小时可读完"
+        }
+      ],
+      "discussion_prompt": "斯多葛学派并非要求人冷酷无情，而是提醒我们「真正困扰我们的不是事情本身，而是我们对事情的判断」。最近哪件让你烦躁的事，用控制二分法切一刀后会立刻变轻？",
+      "connections": ["psy-04", "mus-02", "pol-05"]
+    },
+    {
+      "id": "phil-04",
+      "title": "斯宾诺莎《伦理学》的几何学秩序",
+      "title_en": "Spinoza's Ethics in Geometric Order",
+      "motif": "冷静的深情",
+      "why_beautiful": "靠磨制望远镜镜片谋生、拒绝大学教席以保全思想独立，斯宾诺莎竟然模仿欧几里得《几何原本》，用「定义、公理、命题、证明」写就了人类最深情的伦理学——把激情与悲欢当作自然界几何线条一样去理解，最终抵达「对自然的理智之爱」。",
+      "figures": ["巴鲁赫·斯宾诺莎 (Baruch Spinoza)"],
+      "concepts": ["几何学方式证明", "神即自然 (Deus sive Natura)", "理智之爱", "理解而非嘲笑或痛哭"],
+      "keywords": ["Spinoza", "Ethics", "Deus sive Natura", "rationalism"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "罗素《西方哲学史》或威尔·杜兰特《哲学的故事》斯宾诺莎一章",
+          "note": "先读懂这位「被开除教籍却被爱因斯坦奉为精神知己」的磨镜人一生"
+        },
+        {
+          "type": "quote",
+          "title": "斯宾诺莎《伦理学》第三部分序言",
+          "note": "「对待人类行为，既不嘲笑，也不痛哭，也不憎恨，而只是去理解」——极致的冷静与慈悲"
+        }
+      ],
+      "discussion_prompt": "爱因斯坦说他信仰「斯宾诺莎的上帝——那个在宇宙和谐秩序中显现自身的上帝」。当一个人用极度理性的目光去理解痛苦与人性，反而会生出宽容，你有过这种体验吗？",
+      "connections": ["math-05", "phys-02", "psy-04"]
+    },
+    {
+      "id": "phil-05",
+      "title": "禅宗公案与「当下即道」",
+      "title_en": "Zen Koans & Mindfulness of the Present",
+      "motif": "截断众流的直觉",
+      "why_beautiful": "不立文字、直指人心：禅宗公案像一记温柔的棒喝，用看似违背常识的对话（「吃茶去」「本来无一物」「如何是祖师西来意？庭前柏树子」）瞬间打断大脑无穷无尽的概念空转，把人拉回手里那碗温热的茶与眼前的微风。",
+      "figures": ["慧能（六祖）", "赵州从谂", "铃木俊隆 (Shunryu Suzuki)"],
+      "concepts": ["不立文字", "初心 (Beginner's Mind)", "顿悟", "平常心是道"],
+      "keywords": ["Zen", "Koan", "Beginner's Mind", "Huineng"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《禅者的初心》（铃木俊隆）开篇",
+          "note": "「在初学者的心中有无限可能，在专家的心中却寥寥无几」——影响乔布斯一生的小书"
+        },
+        {
+          "type": "book",
+          "title": "《六祖坛经》开篇慧能与神秀偈语对照",
+          "note": "不到十分钟，感受中华禅宗最清冽的一次思想跃迁"
+        }
+      ],
+      "discussion_prompt": "铃木俊隆提醒我们警惕「专家的心态」——经验越多，反而越容易只看到自己熟悉的那条路。在擅长的工作里，你怎么帮自己保持「初心」？",
+      "connections": ["arch-03", "art-04", "psy-05"]
+    }
+  ]
+}

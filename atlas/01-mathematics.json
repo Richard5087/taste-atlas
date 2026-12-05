@@ -1,0 +1,130 @@
+{
+  "id": "mathematics",
+  "order": 1,
+  "category_id": "math-physics-info",
+  "name": "数学",
+  "name_en": "Mathematics",
+  "tagline": "逻辑的宝石：极简符号里藏着宇宙的必然",
+  "entries": [
+    {
+      "id": "math-01",
+      "title": "欧拉恒等式",
+      "title_en": "Euler's Identity",
+      "motif": "极简统一",
+      "why_beautiful": "把自然对数底 e、虚数单位 i、圆周率 π、乘法单位 1 与加法单位 0 五个源自完全不同数学分支的常数，安静地收束在 e^(iπ) + 1 = 0 之中。",
+      "figures": ["莱昂哈德·欧拉 (Leonhard Euler)"],
+      "concepts": ["复指数函数", "复平面旋转", "数学常数统一", "泰勒级数"],
+      "keywords": ["Euler's identity", "e^(iπ)+1=0", "complex plane", "elegance"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "3Blue1Brown：欧拉公式与群论视角下的旋转",
+          "note": "约 20 分钟，用几何直觉直观看到为什么指数运算和圆周旋转是同一件事"
+        },
+        {
+          "type": "book",
+          "title": "《博士热爱的算式》（小川洋子）",
+          "note": "温柔的文学入口，看一个数学等式如何成为人与人之间的情感密码"
+        }
+      ],
+      "discussion_prompt": "如果把「用最少的元素把看似遥远的事物统一起来」当作一种审美标准，你在工作或生活里最欣赏哪个这样的作品？",
+      "connections": ["phys-01", "mus-01", "comp-01"]
+    },
+    {
+      "id": "math-02",
+      "title": "群论与对称性",
+      "title_en": "Group Theory & Symmetry",
+      "motif": "隐藏对称",
+      "why_beautiful": "二十岁天才伽罗瓦在决斗前夜写下草稿，不再纠结具体数字，而是通过「变换下的不变性」重新定义了方程可解性与宇宙深层的对称结构。",
+      "figures": ["埃瓦里斯特·伽罗瓦 (Évariste Galois)", "尼尔斯·阿贝尔 (Niels Henrik Abel)"],
+      "concepts": ["对称群", "不变性", "五次方程不可根式解", "抽象代数"],
+      "keywords": ["group theory", "Galois", "symmetry", "invariance"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《对称》（赫尔曼·外尔 / Hermann Weyl）",
+          "note": "数学大师写的通俗经典，从建筑、晶体、装饰纹样一路讲到群论"
+        },
+        {
+          "type": "article",
+          "title": "Quanta Magazine：How Symmetry Reveals the Hidden Structure of Math",
+          "note": "15 分钟读懂数学家如何用对称给宇宙分类"
+        }
+      ],
+      "discussion_prompt": "我们平时说「对称」常想到左右一样，但群论把对称定义为「做完某种变换后依然不变的东西」——这个视角能帮你看清身边的哪些规律？",
+      "connections": ["phys-03", "mus-01", "arch-01"]
+    },
+    {
+      "id": "math-03",
+      "title": "哥德尔不完备定理",
+      "title_en": "Gödel's Incompleteness Theorems",
+      "motif": "理性边界",
+      "why_beautiful": "哥德尔用数学自己的语言，证明了任何足够强大且自洽的形式系统，都必然存在「真却不可证」的命题——这是人类理性为自己画下的最优雅边界。",
+      "figures": ["库尔特·哥德尔 (Kurt Gödel)", "大卫·希尔伯特 (David Hilbert)"],
+      "concepts": ["哥德尔编码", "自指悖论", "完备性与一致性", "形式系统边界"],
+      "keywords": ["Gödel", "incompleteness", "self-reference", "formal systems"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《哥德尔、埃舍尔、巴赫：集异璧之大成》（侯世达）",
+          "note": "先读前几章对话故事，看音乐、版画与数学如何在「自指」里共振"
+        },
+        {
+          "type": "video",
+          "title": "Veritasium：Math's Fundamental Flaw",
+          "note": "30 分钟节奏极佳的科普纪录片，讲透希尔伯特之梦与哥德尔的逆转"
+        }
+      ],
+      "discussion_prompt": "知道「绝对完备的封闭规则系统并不存在」之后，你会怎么看待现实世界里的规章制度或算法系统？",
+      "connections": ["comp-02", "lit-02", "phil-02"]
+    },
+    {
+      "id": "math-04",
+      "title": "分形几何与曼德博集合",
+      "title_en": "Fractal Geometry & the Mandelbrot Set",
+      "motif": "极简生无限",
+      "why_beautiful": "仅仅一行迭代公式 z -> z^2 + c，放大一亿倍依然不断涌现出似曾相识却永不重复的海岸线、闪电与蕨叶——自然界的粗糙里藏着最精密的几何。",
+      "figures": ["本华·曼德博 (Benoît Mandelbrot)"],
+      "concepts": ["自相似性", "分数维", "复动力系统", "混沌边缘"],
+      "keywords": ["fractal", "Mandelbrot set", "self-similarity", "chaos"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "Mandelbrot Set Deep Zoom（任意 4K 深度缩放视频）",
+          "note": "配着巴赫或环境音乐看 5 分钟缩放，直接用眼睛感受「有限公式里的无限」"
+        },
+        {
+          "type": "book",
+          "title": "《大自然的分形几何》（曼德博）",
+          "note": "翻看开篇著名的「英国海岸线有多长」一节即可入门"
+        }
+      ],
+      "discussion_prompt": "传统几何喜欢直线和圆，分形几何却拥抱树枝、云朵和海岸线的粗糙。你更偏爱哪种自然形态的美？",
+      "connections": ["comp-05", "arch-05", "life-01"]
+    },
+    {
+      "id": "math-05",
+      "title": "欧几里得《几何原本》与公理化体系",
+      "title_en": "Euclid's Elements & the Axiomatic Method",
+      "motif": "演绎秩序",
+      "why_beautiful": "两千三百年前，欧几里得只凭 5 条公设和几条公理，一步步推演出四百多条严谨定理，为人类树立了「从极少不言自明的前提建起整座真理大厦」的思维典范。",
+      "figures": ["欧几里得 (Euclid)", "利玛窦与徐光启（中文首译者）"],
+      "concepts": ["公理化方法", "演绎推理", "平行公设", "非欧几何的伏笔"],
+      "keywords": ["Euclid", "Elements", "axioms", "deduction"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "Oliver Byrne 1847 彩色图解版《几何原本》",
+          "note": "不用字母而用红黄蓝几何色块证明定理，本身就是平面设计史上的神作"
+        },
+        {
+          "type": "article",
+          "title": "第一卷命题 47（毕达哥拉斯定理的风车证明）",
+          "note": "花 10 分钟看一遍欧几里得亲手搭出的几何证明，感受严丝合缝的逻辑快感"
+        }
+      ],
+      "discussion_prompt": "从《几何原本》到斯宾诺莎《伦理学》再到现代软件设计，「先定少量清晰公理，再推导一切」的方法在哪些地方威力最大、又在哪些地方会失效？",
+      "connections": ["phil-04", "pol-04", "typo-01"]
+    }
+  ]
+}

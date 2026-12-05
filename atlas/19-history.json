@@ -1,0 +1,130 @@
+{
+  "id": "history",
+  "order": 19,
+  "category_id": "civilization-order",
+  "name": "历史学",
+  "name_en": "History",
+  "tagline": "在时间深处看见人的命运与结构之美：既有万年潮汐，也有微尘里的光",
+  "entries": [
+    {
+      "id": "hist-01",
+      "title": "司马迁《史记》与纪传体悲悯",
+      "title_en": "Sima Qian's Records of the Grand Historian",
+      "motif": "不以成败论英雄",
+      "why_beautiful": "忍受奇耻大辱写就《史记》，司马迁不仅首创「纪传体」让历史第一次以活生生的人为中心，更打破成王败寇的庸俗逻辑——把败亡的项羽写进帝王《本纪》，给布衣刺客、游侠与商人立传，字字之间藏着「究天人之际，通古今之变」的浩荡悲悯。",
+      "figures": ["司马迁"],
+      "concepts": ["纪传体与互见法", "太史公曰", "究天人之际", "不以成败论人"],
+      "keywords": ["Sima Qian", "Shiji", "Chinese historiography", "biography"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "细读《项羽本纪》《刺客列传（荆轲）》或《报任安书》",
+          "note": "看司马迁如何用寥寥几笔白描（如鸿门宴、垓下歌），让两千年前的人物像电影特写一样站在眼前"
+        },
+        {
+          "type": "article",
+          "title": "了解《史记》的「互见法」",
+          "note": "同一个人物的功过分散写在不同篇章里彼此照映，简直是最早的超链接立体叙事"
+        }
+      ],
+      "discussion_prompt": "司马迁偏爱记录那些「明知不可为而为之」的失败者（项羽、屈原、李广），而不只歌颂赢家。为什么历史里最打动人的，常常不是完美胜利，而是人在绝境里的尊严？",
+      "connections": ["lit-04", "pol-03", "hist-02"]
+    },
+    {
+      "id": "hist-02",
+      "title": "修昔底德与冷峻的因果史学",
+      "title_en": "Thucydides & Historical Causality",
+      "motif": "剥离神意的清醒",
+      "why_beautiful": "公元前五世纪雅典与斯巴达惨烈厮杀之际，身为被流放将军的修昔底德拒绝把战争推给神明旨意，而是用近乎医学解剖般的冷静，写下雅典瘟疫、米洛斯辩论与伯里克利葬礼演说——声称这卷书不是为迎合一时听众，而是「供后世永远珍藏的财富」。",
+      "figures": ["修昔底德 (Thucydides)", "伯里克利 (Pericles)"],
+      "concepts": ["剥离神话的科学史学", "恐惧、荣誉与利益", "米洛斯对话", "修昔底德陷阱"],
+      "keywords": ["Thucydides", "Peloponnesian War", "Pericles", "realism"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《伯罗奔尼撒战争史》两段神级篇章：伯里克利葬礼演说 vs 米洛斯辩论",
+          "note": "前后对照着读：前者是雅典最光辉的理想主义宣言，后者却是同一座城邦在战争中赤裸裸的强权宣言，震撼力拉满"
+        },
+        {
+          "type": "article",
+          "title": "导读：修昔底德如何分析战争深层动因与表面借口的区别",
+          "note": "体会两千四百年前就已经成形的顶级分析思维：区分导火索与结构性恐惧"
+        }
+      ],
+      "discussion_prompt": "雅典在战争初期还念出光芒万丈的《葬礼演说》，打到中后期却对小岛米洛斯说出「强者做其所能，弱者受其所当」。为什么持续的恐惧与竞争，最容易让人变成自己当初讨厌的样子？",
+      "connections": ["hist-01", "film-03", "phil-02"]
+    },
+    {
+      "id": "hist-03",
+      "title": "布罗代尔与「长时段」历史观",
+      "title_en": "Fernand Braudel & the Longue Durée",
+      "motif": "历史的三层时间",
+      "why_beautiful": "二战战俘营里全凭记忆写就巨著，法国年鉴学派大师布罗代尔彻底翻转了「历史=帝王将相大事表」的旧眼光：他把历史分成三层——表面喧哗易逝的政治事件（浪花）、以几十年起伏的经济社会周期（洋流）、以及以百年千年缓缓呼吸的地理气候与日常习俗（深海）。",
+      "figures": ["费尔南·布罗代尔 (Fernand Braudel)", "马克·布洛赫 (Marc Bloch)"],
+      "concepts": ["长时段 (Longue Durée)", "年鉴学派", "总体史", "物质文明与日常生活"],
+      "keywords": ["Braudel", "Annales school", "Longue Durée", "Mediterranean"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "布罗代尔《菲利普二世时代的地中海和地中海世界》第一版序言",
+          "note": "仅几页纸，用大海比喻历史三层时间的经典名篇，读完世界观瞬间拉宽"
+        },
+        {
+          "type": "book",
+          "title": "布罗代尔《15 至 18 世纪的物质文明、经济和资本主义》第一卷（日常生活的可能与不可能）",
+          "note": "看小麦、玉米、辣椒、椅子与货币如何悄悄改写人类命运"
+        }
+      ],
+      "discussion_prompt": "刷热搜时我们看到的几乎全是「表层浪花」，却很少留意脚下慢慢移动的「洋流」和「深海」。用布罗代尔的三层时间看你所处的行业，什么是浪花、什么是洋流、什么是几乎不变的深海？",
+      "connections": ["typo-05", "econ-01", "hist-04"]
+    },
+    {
+      "id": "hist-04",
+      "title": "戴蒙德与大陆尺度的文明演化",
+      "title_en": "Big History & Environmental Shaping",
+      "motif": "万年尺度的因果图",
+      "why_beautiful": "面对新几内亚朋友质问「为什么是你们白人带来了这么多货物，而我们没有」，地理与生物学者贾雷德·戴蒙德把镜头拉到一万三千年的大陆尺度，串联起欧亚大陆东西向轴线、可驯化动植物分布与农业催生的病菌免疫——用宏观结构消解了狭隘的种族偏见，展现出大历史的宏阔美感。",
+      "figures": ["贾雷德·戴蒙德 (Jared Diamond)", "威廉·麦克尼尔 (William McNeill)", "阿诺德·汤因比 (Arnold Toynbee)"],
+      "concepts": ["大陆轴线与物种扩散", "农业革命连锁反应", "生态与文明互动", "大历史 (Big History)"],
+      "keywords": ["Guns Germs and Steel", "Jared Diamond", "Big History", "geography"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《枪炮、病菌与钢铁》（贾雷德·戴蒙德）序言与第 10 章「辽阔的天空与偏斜的轴线」",
+          "note": "两章就能领略把地理学、生物学、语言学和历史学拧成一股绳的宏大推理魅力"
+        },
+        {
+          "type": "book",
+          "title": "威廉·麦克尼尔《瘟疫与人》导言",
+          "note": "从寄生虫与微生物视角重看帝国兴亡，同样颠覆常识"
+        }
+      ],
+      "discussion_prompt": "戴蒙德的「地理环境决定论」常被后来的制度史学家（如《国家为什么会失败》作者）补充和争论：你觉得决定一个群体或公司走得远的，底色更偏「初始禀赋与环境」，还是「后天制度与选择」？",
+      "connections": ["bio-02", "hist-03", "pol-04"]
+    },
+    {
+      "id": "hist-05",
+      "title": "微观史学与《奶酪与蛆虫》",
+      "title_en": "Microhistory & Carlo Ginzburg",
+      "motif": "从一粒微尘看时代",
+      "why_beautiful": "和大历史完全相反，微观史学把显微镜对准 16 世纪意大利山村里一个因「奇思妙想」（他相信宇宙像腐败奶酪生出蛆虫一样自然演化而成）而被宗教裁判所审讯的普通磨坊主——通过一叠尘封审讯记录，我们听见了大历史从未记载的底层凡人惊人的精神宇宙。",
+      "figures": ["卡洛·金茨堡 (Carlo Ginzburg)", "娜塔莉·泽蒙·戴维斯 (Natalie Zemon Davis)", "史景迁 (Jonathan Spence)"],
+      "concepts": ["微观史学 (Microhistory)", "以小见大", "普通人的心智世界", "档案侦探"],
+      "keywords": ["microhistory", "Carlo Ginzburg", "The Cheese and the Worms", "Jonathan Spence"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "卡洛·金茨堡《奶酪与蛆虫》前两章",
+          "note": "像侦探小说一样好读，看史学家如何从审讯笔录的字缝里复活一个四百年前爱读书的倔强磨坊主"
+        },
+        {
+          "type": "book",
+          "title": "史景迁《王氏之死》或罗新《漫长的余生》",
+          "note": "后者只追寻北魏墓志铭里一位普通宫女的一生，克制温柔却让人久久难忘"
+        }
+      ],
+      "discussion_prompt": "宏大叙事常把百万普通人缩成一个统计数字，微观史学却执意记住一个无名小人物的脾气与念头。你更容易被「万年尺度的规律」打动，还是被「一个人具体的命运」打动？",
+      "connections": ["ling-01", "hist-01", "lit-04"]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "play-everyday",
+  "order": 17,
+  "category_id": "civilization-order",
+  "name": "游戏与生活艺术",
+  "name_en": "Play & Everyday Art",
+  "tagline": "人间烟火里的精妙安排：极简规则的深渊与把日子过成诗的感官艺术",
+  "entries": [
+    {
+      "id": "life-01",
+      "title": "围棋的极简规则与无限深度",
+      "title_en": "The Game of Go (Weiqi)",
+      "motif": "极简生无限",
+      "why_beautiful": "十九道纵横、黑白两色石子、三句话就能讲完的「气」与「围地」规则，却演化出比可观测宇宙原子总数还要多出无数倍的棋局变化——棋盘上既讲局部计算，更讲厚薄、轻重、舍取与大局观，是人类发明的最纯粹抽象艺术之一。",
+      "figures": ["吴清源", "李昌镐", "AlphaGo 团队"],
+      "concepts": ["手谈", "厚味与实地", "弃子与大局观", "极简规则涌现无限"],
+      "keywords": ["Go", "Weiqi", "Wu Qingyuan", "AlphaGo", "emergence"],
+      "entry_points": [
+        {
+          "type": "film",
+          "title": "纪录片《AlphaGo》(2017，90 分钟)",
+          "note": "哪怕完全不会下围棋也会看得热泪盈眶——特别是第 2 局 37 手「肩冲」与李世石第 4 局 78 手「挖」的神之一手"
+        },
+        {
+          "type": "book",
+          "title": "川端康成《名人》或吴清源《中的精神》选段",
+          "note": "感受围棋在东方文化里为何不只是一种胜负竞技，更是一场关于性格与时间的美学仪式"
+        }
+      ],
+      "discussion_prompt": "围棋里有一个极美概念叫「厚味」——当下不急着圈现成的目数，而是先把自身下厚、让未来全局的战斗都隐隐占优。工作与成长里，什么事情属于在给自己攒「厚味」？",
+      "connections": ["math-04", "comp-03", "des-05"]
+    },
+    {
+      "id": "life-02",
+      "title": "发酵、风土与时间风味",
+      "title_en": "Fermentation, Terroir & Tea/Wine",
+      "motif": "与微生物和时间合作",
+      "why_beautiful": "从武夷岩茶的炭焙、云南普洱的陈化、勃艮第黑皮诺的微气候「风土 (Terroir)」，到酸面团、酱油与清酒曲——人类学会的不是征服自然，而是搭好温度、湿度与容器的舞台，请看不见的酵母、霉菌与漫长岁月一起酿出舌尖上的奇迹。",
+      "figures": ["桑铎·卡茨 (Sandor Katz)", "诺玛发酵实验室 (Noma)", "历代茶师与酿酒师"],
+      "concepts": ["风土 (Terroir)", "受控腐败即风味", "六大茶类发酵光谱", "时间陈化"],
+      "keywords": ["fermentation", "terroir", "Chinese tea", "wine", "flavor"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《食物与厨艺》(On Food and Cooking) 茶酒发酵章节 或《茶经》导读",
+          "note": "看懂同样一片茶树嫩叶，仅凭杀青、萎凋、发酵与焙火的不同节点，怎么变出绿白黄青红黑六种截然不同的香气宇宙"
+        },
+        {
+          "type": "experience",
+          "title": "做一次 15 分钟双杯对照品饮（例如同产地清香乌龙 vs 炭焙岩茶，或两支不同产区单品咖啡）",
+          "note": "审美最怕只看不尝——并排对比两杯，你的舌头瞬间就能分辨出风土与工艺的层次"
+        }
+      ],
+      "discussion_prompt": "发酵本质上是「把原本单调的原料交给时间和微生物，在失控边缘长出极其丰富的层次」。生活里有哪些好东西是绝对急不来的、只能靠时间慢慢「酵」出来？",
+      "connections": ["craft-05", "bio-05", "life-03"]
+    },
+    {
+      "id": "life-03",
+      "title": "中餐味型与怀石料理的季候美学",
+      "title_en": "Chinese Flavor Architecture & Kaiseki",
+      "motif": "把季节放进盘中",
+      "why_beautiful": "中餐用火候、吊汤与复调般的二十四种川菜味型把「百菜百味」做到出神入化；日本怀石与江浙「不时不食」则把节气、器皿釉色与窗外落叶放进餐桌——一顿真正讲究的饭，调动了眼、鼻、耳、舌与记忆的全部感官。",
+      "figures": ["袁枚（《随园食单》）", "汪曾祺", "北大路鲁山人"],
+      "concepts": ["不时不食", "复合味型与火候", "器皿即料理的衣服", "旬味（季候感）"],
+      "keywords": ["Chinese cuisine", "Kaiseki", "seasonality", "gastronomy"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "袁枚《随园食单》须知单 + 戒单，或扶霞·邓洛普《鱼翅与花椒》",
+          "note": "清代美食家袁枚的「食单」像写设计原则一样写做菜，犀利又好玩"
+        },
+        {
+          "type": "book",
+          "title": "汪曾祺《人间草木》饮食篇（如《端午的鸭蛋》）",
+          "note": "极其平实温暖的文字，感受普通一顿家常菜里的烟火美学"
+        }
+      ],
+      "discussion_prompt": "现代冷链让我们一年四季都能吃到草莓和西瓜，却悄悄弄丢了「盼着清明前那一口春笋和明前茶」的季节节拍。你在日常生活里还保留着哪些「按季节才做的事」？",
+      "connections": ["lit-04", "life-02", "craft-01"]
+    },
+    {
+      "id": "life-04",
+      "title": "咖啡馆、茶室与公共「第三空间」",
+      "title_en": "Coffeehouses, Teahouses & Third Places",
+      "motif": "激发灵感的社交容器",
+      "why_beautiful": "17 世纪伦敦一便士咖啡馆里催生了启蒙报纸、保险业与皇家学会讨论；维也纳咖啡馆孕育了现代文学与哲学；成都茶馆与京都四叠半茶室则安放了市井松弛与一期一会——家和办公室之外的「第三空间」，是思想碰撞与城市人情味的温床。",
+      "figures": ["雷·奥尔登堡 (Ray Oldenburg)", "千利休（茶室美学）"],
+      "concepts": ["第三空间 (Third Place)", "一期一会", "低门槛偶遇", "城市公共生活"],
+      "keywords": ["third place", "coffeehouse", "teahouse", "public sphere"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《六个瓶子里的历史》（汤姆·斯坦迪奇）咖啡馆一章",
+          "note": "看一杯咖啡如何把中世纪喝啤酒微醺的欧洲，切换成清醒思辨的启蒙网络"
+        },
+        {
+          "type": "book",
+          "title": "冈仓天心《茶之书》(The Book of Tea)",
+          "note": "当年写给西方读者的英文名著，薄薄几十页讲透茶室里「和敬清寂」与不对称之美"
+        }
+      ],
+      "discussion_prompt": "好的第三空间让人「既不孤单，又没有社交压力」。在你生活的城市里，有没有一个能让你一坐下就自动松弛、灵感变多的秘密角落？",
+      "connections": ["mus-05", "arch-04", "econ-05"]
+    },
+    {
+      "id": "life-05",
+      "title": "手写书信与慢社交的仪式感",
+      "title_en": "Handwritten Letters & Slow Correspondence",
+      "motif": "抵抗加速的温柔",
+      "why_beautiful": "当即时通讯把对话压碎成秒回与表情包，一封需要铺纸、思考、封口、穿越地理距离与等待时间的书信，重新把「郑重其事地想念一个人」还给了我们——邮戳记下出发的时空，等待本身成了感情的一部分。",
+      "figures": ["里尔克（《给青年诗人的信》）", "梵高（《亲爱的提奥》）", "傅雷（《傅雷家书》）"],
+      "concepts": ["慢通信与等待感", "异步深度表达", "物理信物与邮戳", "抵抗即时焦虑"],
+      "keywords": ["handwritten letters", "epistolary", "slow communication", "postmark"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "里尔克《给青年诗人的信》第一封信",
+          "note": "不到 15 分钟读完，世界文学史上最温柔诚恳的书信之一"
+        },
+        {
+          "type": "book",
+          "title": "《查令十字街 84 号》（海莲·汉芙）",
+          "note": "横跨大西洋二十年、素未谋面的爱书人与旧书店店员的往来书信，薄薄一本暖到心底"
+        }
+      ],
+      "discussion_prompt": "消息传输从几个月变成 0.1 秒后，我们说话越来越快，真正「把一整段真心安静写给某个人」的机会却变少了。为什么「适当的慢与延迟」反而能放大表达的分量？",
+      "connections": ["art-02", "lit-01", "typo-02"]
+    }
+  ]
+}

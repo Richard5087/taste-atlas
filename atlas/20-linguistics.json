@@ -1,0 +1,130 @@
+{
+  "id": "linguistics",
+  "order": 20,
+  "category_id": "civilization-order",
+  "name": "语言学",
+  "name_en": "Linguistics",
+  "tagline": "人类心智最精巧的隐形操作系统：几十个音素编码出整个现实与抽象宇宙",
+  "entries": [
+    {
+      "id": "ling-01",
+      "title": "古文字破译史：罗塞塔石碑与线形文字 B",
+      "title_en": "Deciphering the Rosetta Stone & Linear B",
+      "motif": "跨越千年的智力侦探",
+      "why_beautiful": "商博良凭一块刻着三种文字的罗塞塔石碑与惊人的语言直觉，让失声一千五百年的古埃及圣书体重新开口；更传奇的是英国年轻建筑师文特里斯，在完全没有双语对照石碑的情况下，纯靠字频统计、网格推理与纯粹的热爱，破译了沉睡三千多年的迈锡尼线形文字 B。",
+      "figures": ["让-弗朗索瓦·商博良 (Jean-François Champollion)", "迈克尔·文特里斯 (Michael Ventris)"],
+      "concepts": ["多语对照破译", "内部网格分析", "王名框 (Cartouche)", "失落文明解码"],
+      "keywords": ["Rosetta Stone", "Champollion", "Linear B", "Michael Ventris", "decipherment"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《解开线形文字 B 之谜》(The Decipherment of Linear B) 或《失落的文字》选章",
+          "note": "看一个非科班出身的业余爱好者，如何像解史上最难数独一样破解三千年前的泥板密码"
+        },
+        {
+          "type": "video",
+          "title": "TED-Ed：How the Rosetta Stone unlocked ancient Egypt (5 分钟动画)",
+          "note": "5 分钟重温商博良喊出「我找到了！」后激动晕倒的浪漫瞬间"
+        }
+      ],
+      "discussion_prompt": "文特里斯破译线形文字 B 时本职是建筑师，没有任何学术头衔，只靠着 14 岁听完一场讲座后燃起的好奇心坚持了十六年。你心里有没有一件「纯粹因为好玩、想解开谜底」的事？",
+      "connections": ["comp-04", "hist-05", "ling-02"]
+    },
+    {
+      "id": "ling-02",
+      "title": "历史比较语言学与原始印欧语重建",
+      "title_en": "Comparative Linguistics & Proto-Indo-European",
+      "motif": "听见失落的祖语",
+      "why_beautiful": "1786 年威廉·琼斯惊讶地发现，相隔万里的梵语、拉丁语与古希腊语在词根与语法上宛如亲姐妹；随后雅各布·格林（没错，就是写《格林童话》的哥哥）发现了严如物理法则的辅音演变规律（格林定律）——语言学家竟然仅靠对比现代词汇，就逆向重建出了六千年前没有留下任何文字的原始印欧语，连古人养马、造轮子和看星空的画面都浮现出来。",
+      "figures": ["威廉·琼斯 (William Jones)", "雅各布·格林 (Jacob Grimm)", "奥古斯特·施莱歇尔 (August Schleicher)"],
+      "concepts": ["格林定律 (Grimm's Law)", "语系树状演化", "历史比较法", "语言考古学"],
+      "keywords": ["Proto-Indo-European", "Grimm's law", "etymology", "comparative linguistics"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "NativLang 或 TED-Ed：How languages evolve（印欧语系同源词演示）",
+          "note": "看英语 father、拉丁语 pater、梵语 pitr 与车轮/星星的同源演变，像在语言里做基因测序"
+        },
+        {
+          "type": "book",
+          "title": "《马、车轮与语言》（大卫·安东尼）前两章",
+          "note": "把考古遗址和重建词根拼在一起，看懂语言如何像化石一样封存了六千年前草原上的风"
+        }
+      ],
+      "discussion_prompt": "英语里的 star、德语的 Stern、拉丁语的 stella、梵语的 tara 其实来自六千年前草原上同一个词。知道我们每天随口说出的词里藏着几千年的迁徙记忆，是不是很奇妙？",
+      "connections": ["bio-01", "ling-01", "craft-05"]
+    },
+    {
+      "id": "ling-03",
+      "title": "索绪尔与语言的符号差异网",
+      "title_en": "Saussure's Structural Linguistics",
+      "motif": "意义诞生于差异",
+      "why_beautiful": "费尔迪南·德·索绪尔颠覆了「语言只是给世间万物贴标签」的朴素看法：他指出符号的「能指」（声音/字形）与「所指」（概念）本是任意约定的，一个词的意义并不孤立存在，而是像棋盘上的马一样，完全由它和系统里其他所有词的「差异关系」决定——这一洞察直接催生了 20 世纪席卷文学、人类学与设计的结构主义浪潮。",
+      "figures": ["费尔迪南·德·索绪尔 (Ferdinand de Saussure)", "罗兰·巴特 (Roland Barthes)"],
+      "concepts": ["能指与所指", "符号任意性", "语言系统 (Langue) 与言语 (Parole)", "关系决定价值"],
+      "keywords": ["Saussure", "semiotics", "structuralism", "signifier"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《普通语言学教程》（索绪尔）关于「象棋类比」与「语言价值」选段",
+          "note": "索绪尔打了个绝妙比方：象棋里的「马」哪怕弄丢了，拿一颗纽扣顶上，只要它在棋盘规则里仍走「日」字，它就依然是马"
+        },
+        {
+          "type": "book",
+          "title": "罗兰·巴特《神话修辞术》短篇选读",
+          "note": "看符号学家如何妙趣横生地拆解摔跤比赛、红酒广告与汽车造型背后的隐形文化密码"
+        }
+      ],
+      "discussion_prompt": "索绪尔说「系统里只有差异，没有孤立的实体」——就像红绿灯的红灯之所以代表停，不是因为红色本身有魔力，而是因为它与绿灯、黄灯构成了对立。你还在哪些日常系统里见过这种「关系创造意义」？",
+      "connections": ["life-01", "typo-01", "psy-02"]
+    },
+    {
+      "id": "ling-04",
+      "title": "乔姆斯基与人类语言的生成奇迹",
+      "title_en": "Chomsky & Generative Grammar",
+      "motif": "有限规则生无限句",
+      "why_beautiful": "三岁孩子一生只听过有限的零碎句子，却能毫不费力说出、听懂无数人类历史上从未出现过的合法句子——诺姆·乔姆斯基用「无色的绿色思想狂怒地沉睡着」证明了句法结构独立于语义，并提出递归生成语法，不仅重塑了语言学，也直接塑造了现代计算机编译器与形式语言理论。",
+      "figures": ["诺姆·乔姆斯基 (Noam Chomsky)", "史蒂芬·平克 (Steven Pinker)"],
+      "concepts": ["生成语法与递归", "乔姆斯基层级", "语言本能", "句法与语义分离"],
+      "keywords": ["Chomsky", "generative grammar", "recursion", "Pinker"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "史蒂芬·平克《语言本能》(The Language Instinct) 第一、二章",
+          "note": "极其风趣好读的经典科普，看人类孩子怎么像蜘蛛天生会结网一样，凭空长出复杂语法"
+        },
+        {
+          "type": "article",
+          "title": "玩味名句「Colorless green ideas sleep furiously」与乔姆斯基形式语法层级",
+          "note": "瞬间看懂为什么这句毫无道理的话每个人都觉得「语法完全对」，以及它如何连接编程语言设计"
+        }
+      ],
+      "discussion_prompt": "大语言模型靠海量统计规律已经能写出极其流畅的人类语言，这让学界重新激烈争论乔姆斯基的「先天语言机制」假说。和 AI 朝夕相处后，你觉得人类语言最本质的魔力是什么？",
+      "connections": ["comp-03", "psy-03", "comp-01"]
+    },
+    {
+      "id": "ling-05",
+      "title": "汉字六书与腓尼基字母的编码美学",
+      "title_en": "Chinese Logographs & the Phoenician Alphabet",
+      "motif": "人类文字的双轨演化",
+      "why_beautiful": "人类文字走向了两条截然不同却各自登峰造极的编码之路：地中海商旅把繁复图画浓缩为二十二个腓尼基辅音字母，演化出希腊、拉丁、阿拉伯等横跨欧亚的拼音文字，换来极低的学习门槛；汉字则通过象形、指事、会意、形声的「六书」二维方块网络，穿越方言千差万别与三千年语音剧变，让今天的我们依然能直接读懂秦汉碑刻与唐诗。",
+      "figures": ["许慎（《说文解字》）", "古代腓尼基航海商人", "世宗大王（韩文谚文科学造字）"],
+      "concepts": ["六书与形声网络", "表意 vs 表音编码权衡", "跨方言文化凝聚力", "谚文的发音器官象形"],
+      "keywords": ["Chinese characters", "Phoenician alphabet", "writing systems", "Hangul"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "裘锡圭《文字学概要》选读 或 林西莉《汉字王国》",
+          "note": "《汉字王国》图文并茂，看「家」「休」「明」「道」等字怎样把古人的屋檐、树荫与脚步冻在笔画里"
+        },
+        {
+          "type": "article",
+          "title": "顺带了解一下 15 世纪朝鲜世宗大王发明「谚文 (Hangul)」的工程巧思",
+          "note": "世界上罕见由语言学家按口腔舌位形状「刻意设计」出的拼音方块字，被称为文字设计史上的奇迹"
+        }
+      ],
+      "discussion_prompt": "拼音文字像线性音频流（易学、随语音漂移），汉字像高密度二维语义图标（门槛高、却能跨方言跨千年直读）。从信息编码角度看，你最欣赏汉字的哪一个特性？",
+      "connections": ["comp-01", "typo-02", "bio-01"]
+    }
+  ]
+}
