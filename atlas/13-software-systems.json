@@ -2,129 +2,82 @@
   "id": "software-systems",
   "order": 13,
   "category_id": "engineering-systems",
-  "name": "软件与系统之美",
+  "name": "软件与系统",
   "name_en": "Software & Systems",
-  "tagline": "代码里的建筑学：用简洁抽象、正交组合与优雅数据结构驯服复杂度",
+  "tagline": "代码里的建筑学：极简约定、数据结构本质与不朽工匠精神",
   "entries": [
     {
       "id": "sys-01",
-      "title": "Unix 设计哲学与管道组合",
-      "title_en": "The Unix Philosophy & Pipes",
-      "motif": "组合的简洁",
-      "why_beautiful": "「每个程序只做一件事，并把它做好」「让每个程序的输出成为下一个程序的输入」「一切皆文件」——五十多年前贝尔实验室几间办公室里长出的极简约定，靠一根小小的管道符 `|` 撑起了半个世纪软件世界的乐高奇迹。",
-      "figures": ["肯·汤普森 (Ken Thompson)", "丹尼斯·里奇 (Dennis Ritchie)", "道格·麦基尔罗伊 (Doug McIlroy)"],
-      "concepts": ["单一职责", "管道与文本流", "一切皆文件", "正交可组合性"],
-      "keywords": ["Unix philosophy", "pipes", "composability", "Ken Thompson"],
+      "curation_stage": "seed",
+      "title": "Unix 管道哲学与 TCP/IP 窄腰架构",
+      "title_en": "The Unix Philosophy & TCP/IP Hourglass Architecture",
+      "motif": "把中间层收束到极简，把自由还给两端",
+      "why_beautiful": "软件世界两座影响半个世纪的极简丰碑：Unix 用「一切皆文件、每个程序只做一件事并做好、用管道符 `|` 串联纯文本流」让几十个小工具组合出无穷能力；互联网则靠一个优雅的「沙漏窄腰架构」——把中间层收束到极简、尽力而为的 IP 分组协议，把智能与可靠性推向两端（端到端原则），让底层任意切换光纤/卫星、上层任意生长出网页、视频与 AI，五十年无需推倒重来。",
+      "contrast": "对比 1986 年《编程珠玑》名场面——高德纳精心写就的 10 页手工优化 Pascal 词频统计程序，与道格·麦基尔罗伊随手拼出的 6 行 Unix 管道（`tr | sort | uniq -c | sort -rn | head`）：直观感受「组合式通用原语」对「封闭大单体」的降维优雅。",
+      "figures": ["肯·汤普森 (Ken Thompson)", "丹尼斯·里奇 (Dennis Ritchie)", "文顿·瑟夫 (Vint Cerf)", "罗伯特·卡恩 (Bob Kahn)"],
+      "concepts": ["管道正交组合", "沙漏窄腰模型 (Narrow Waist)", "端到端原则", "分层解耦"],
+      "keywords": ["Unix philosophy", "pipes", "TCP/IP", "hourglass architecture"],
       "entry_points": [
         {
           "type": "article",
-          "title": "经典轶事：高德纳 10 页 Pascal 程序 vs 麦基尔罗伊 6 行 Unix 管道（统计高频词）",
-          "note": "1986 年《编程珠玑》里的传世名场面，一眼看懂组合式工具箱的降维优雅"
-        },
-        {
-          "type": "book",
-          "title": "《Unix 编程艺术》（Eric S. Raymond）第一章：哲学",
-          "note": "总结 17 条历久弥新的系统设计准则，读完对做软件产品和架构都有巨大启发"
+          "title": "重温 1986 年「高德纳 10 页代码 vs 麦基尔罗伊 6 行管道」+ 互联网窄腰沙漏架构图解",
+          "note": "十分钟同时悟透操作系统与互联网协议里最值钱的两条系统设计法则"
         }
       ],
-      "discussion_prompt": "小而锐利、彼此可组合的工具（Unix 哲学），和一站式大而全的超级工具，你觉得什么时候该选前者、什么时候不得不选后者？",
-      "connections": ["comp-03", "des-02", "sys-03"]
+      "discussion_prompt": "互联网靠「中间协议极度克制」活了五十年，而很多商业平台却总忍不住往中间层塞越来越多控制逻辑——你觉得平台架构该在什么时候坚持「窄腰」？",
+      "connections": [
+        { "target": "comp-02", "bridge": "Unix 管道与纯文本流把通用计算拆解成可自由组合的乐高积木，是图灵与邱奇组合抽象思想在日常工具里的落地。" },
+        { "target": "des-01", "bridge": "正如拉姆斯的「少，但更好」，Unix 与 IP 协议的伟大在于明确知道自己「绝对不做什么」。" },
+        { "target": "econ-03", "bridge": "TCP/IP 端到端原则把创新权下放给网络边缘的亿万节点，与哈耶克描述的分布式自发秩序同构。" }
+      ]
     },
     {
       "id": "sys-02",
-      "title": "高德纳与 TeX 排版系统",
+      "curation_stage": "seed",
+      "title": "高德纳与 TeX 全局断行算法",
       "title_en": "Donald Knuth & the TeX Typesetting System",
-      "motif": "代码里的工匠精神",
-      "why_beautiful": "图灵奖得主高德纳因为嫌自己写的《计算机程序设计艺术》新版排版太丑，干脆停笔十年，从零发明了数学排版引擎 TeX 与字形语言 Metafont，甚至把版本号做成逼近 π（3.141592653…）——并给每一个发现 bug 的人开出 2.56 美元的纪念支票。",
-      "figures": ["高德纳 (Donald Knuth)"],
-      "concepts": ["动态规划断行算法", "文学编程 (Literate Programming)", "软件的「完成」与冻结", "工具即作品"],
-      "keywords": ["Donald Knuth", "TeX", "LaTeX", "craftsmanship"],
+      "motif": "为了书页更美而停笔十年的代码工匠",
+      "why_beautiful": "1977 年图灵奖得主高德纳因为受不了出版社新版《计算机程序设计艺术》的机械照相排版太丑，干脆停下写书，花了整整十年从零造出排版引擎 TeX 与字形语言 Metafont。他没用贪心逐行塞字，而是发明了像水流求势能最小一样的 Knuth-Plass 动态规划全局断行算法，把版本号做成不断逼近 π（3.141592653…）并宣布「软件已完成」，每找到一个 bug 亲笔签发 2.56 美元十六进制支票。",
+      "contrast": "把同一段包含长词的英文段落，分别用普通文字处理器的「贪心逐行塞字（经常出现难看的稀疏大白河）」与 TeX 的「整段全局动态规划断行（灰度均匀如织物）」并排对比——立刻看见算法审美怎么直接落在纸面上。",
+      "figures": ["高德纳 (Donald Knuth)", "迈克尔·普拉斯 (Michael Plass)"],
+      "concepts": ["盒子与胶水 (Boxes and Glue)", "全局最优动态规划断行", "文学编程", "可复现的经典软件"],
+      "keywords": ["Donald Knuth", "TeX", "Knuth-Plass", "typesetting", "craftsmanship"],
       "entry_points": [
         {
           "type": "article",
-          "title": "了解 TeX 的「盒子与胶水 (Boxes and Glue)」及 Knuth-Plass 全局最优断行算法",
-          "note": "原来一段文字看着舒不舒服，背后是像水流一样在整段范围求能量最小的动态规划"
-        },
-        {
-          "type": "article",
-          "title": "搜索：Knuth Reward Check（高德纳签发的 2.56 美元十六进制支票故事）",
-          "note": "感受一位大师把严谨、幽默与审美融进软件工程里的可爱执念"
+          "title": "对比图解：贪心断行 vs Knuth-Plass 全局最优断行 + 高德纳 2.56 美元奖励支票故事",
+          "note": "看一位计算机大师怎样用动态规划解决「一段文字看着匀不匀称」的纯审美问题"
         }
       ],
-      "discussion_prompt": "高德纳把 TeX 设计成「未来五十年里用同一份源文件依然能排出分毫不差的页面」——在软件动辄每周重构推倒的今天，这种追求「经典不变」的软件观给你什么触动？",
-      "connections": ["typo-03", "typo-04", "craft-03"]
+      "discussion_prompt": "今天几乎所有软件都在不断发新版、改界面，高德纳却追求让 TeX「五十年后排同一份文件结果分毫不差」。哪些工具值得追求「完成并冻结」，而不是永远迭代？",
+      "connections": [
+        { "target": "typo-03", "bridge": "TeX 把五百年欧洲金属活字排版的「纸面灰度均匀感」翻译成了精确的数学代价函数。" },
+        { "target": "craft-02", "bridge": "高德纳十年只为排好一本好书的执拗，与瑞士独立制表师手工打磨不可见夹板的尊严如出一辙。" }
+      ]
     },
     {
       "id": "sys-03",
-      "title": "TCP/IP 分层与互联网协议之美",
-      "title_en": "TCP/IP & the End-to-End Principle",
-      "motif": "极简约定撑起世界",
-      "why_beautiful": "互联网没有中央总控，底层线路随时丢包断网，却靠一个极其克制的「沙漏模型」——中间收束到极简的 IP 分组协议，把智能推向两端（端到端原则）——让上层任意生长出网页、视频与 AI，底层任意切换光纤、Wi-Fi 与卫星。",
-      "figures": ["文顿·瑟夫 (Vint Cerf)", "罗伯特·卡恩 (Bob Kahn)"],
-      "concepts": ["沙漏架构 (Hourglass Model)", "端到端原则", "分层解耦", "无中心容错"],
-      "keywords": ["TCP/IP", "Internet architecture", "end-to-end principle", "protocols"],
+      "curation_stage": "seed",
+      "title": "Git 内容寻址图与关系代数 SQL",
+      "title_en": "Git's Content-Addressable DAG & Codd's Relational Model",
+      "motif": "选对数据结构与声明式抽象，复杂性自动消融",
+      "why_beautiful": "两项把软件从泥潭里捞出来的抽象神作：林纳斯在 2005 年抛弃旧版本控制繁琐的「逐行补丁链」，把 Git 还原成极其干净的内容寻址不可变快照与有向无环图（DAG），于是分支轻量如便签、历史不可篡改；而早在 1970 年，埃德加·科德用集合论提出关系模型，让开发者只用 SQL 声明「我要什么结果 (What)」，把「怎么走索引和连接 (How)」彻底交给查询优化器自动求解。",
+      "contrast": "对比「在代码里手写三层嵌套循环遍历指针找数据」与「一行声明式 SQL 表达意图」，再对比旧式 SVN 开分支拷贝整棵目录的笨重与 Git 把分支缩成一个 40 字节哈希指针的轻盈——体会林纳斯所说「优秀程序员关心数据结构及其关系」。",
+      "figures": ["林纳斯·托瓦兹 (Linus Torvalds)", "埃德加·科德 (Edgar F. Codd)"],
+      "concepts": ["内容寻址与不可变 DAG", "关系代数", "逻辑与物理独立性", "声明式抽象 (What vs How)"],
+      "keywords": ["Git", "DAG", "SQL", "Edgar Codd", "data structures"],
       "entry_points": [
         {
           "type": "article",
-          "title": "图解互联网的「窄腰沙漏架构 (Narrow Waist)」",
-          "note": "5 分钟看懂为什么「中间协议越简单、越克制，生态反而能长得越大」"
-        },
-        {
-          "type": "article",
-          "title": "经典论文《End-to-End Arguments in System Design》(Saltzer, Reed, Clark, 1984) 摘要导读",
-          "note": "分布式系统里最深刻的一条架构法则：不要在底层做只有应用层才能真正做对的事"
+          "title": "《Pro Git》第 10 章：Git 内部原理（仅需读懂 blob / tree / commit / ref 四个对象）",
+          "note": "花 15 分钟看清底层 DAG，原本像咒语一样的 git rebase、cherry-pick 瞬间变成小学几何题"
         }
       ],
-      "discussion_prompt": "互联网靠「把中间层做到极简、把自由还给两端」爆发了五十年创新——这种「窄腰架构」对平台型产品或组织管理有什么直接启示？",
-      "connections": ["sys-01", "econ-04", "econ-05"]
-    },
-    {
-      "id": "sys-04",
-      "title": "Git 的内容寻址与有向无环图",
-      "title_en": "Git's Content-Addressable DAG",
-      "motif": "优雅的数据结构",
-      "why_beautiful": "抛弃了早期版本控制系统繁琐的「逐行差异补丁」，Git 回归到一个惊人单纯的本质：所有文件、目录和提交历史，不过是按内容哈希寻址的不可变快照，连成一张有向无环图（DAG）——于是分支轻量如一张便签，全球协作变得牢不可破。",
-      "figures": ["林纳斯·托瓦兹 (Linus Torvalds)"],
-      "concepts": ["内容寻址存储", "有向无环图 (DAG)", "不可变快照", "去中心化协作"],
-      "keywords": ["Git", "DAG", "content-addressable", "Linus Torvalds"],
-      "entry_points": [
-        {
-          "type": "article",
-          "title": "《Git from the Bottom Up》或《Pro Git》第 10 章：Git 内部原理",
-          "note": "花 20 分钟看清 blob、tree、commit、ref 四个对象，之前所有让人困惑的 Git 命令瞬间豁然开朗"
-        },
-        {
-          "type": "quote",
-          "title": "林纳斯名言：「糟糕的程序员关心代码，优秀的程序员关心数据结构及其关系」",
-          "note": "Git 就是这句话最耀眼的实体证明"
-        }
-      ],
-      "discussion_prompt": "当你把底层数据模型设计对了（比如 Git 的不可变 DAG），原本极复杂的合并、回滚、分叉竟然一下子全顺了。你遇到过「换一个数据结构，一半复杂逻辑自动消失」的瞬间吗？",
-      "connections": ["comp-04", "econ-05", "sys-05"]
-    },
-    {
-      "id": "sys-05",
-      "title": "关系模型与 SQL 声明式抽象",
-      "title_en": "Codd's Relational Model & Declarative SQL",
-      "motif": "把「做什么」与「怎么做」分开",
-      "why_beautiful": "1970 年埃德加·科德用集合论与一阶逻辑提出关系模型，把数据从物理磁盘指针的泥潭里解放出来：用户只需要声明「我要什么结果」（SQL），至于怎么走索引、怎么连接、怎么并行优化，全部交给查询优化器自动求解。",
-      "figures": ["埃德加·科德 (Edgar F. Codd)", "唐纳德·钱伯林 (Donald Chamberlin)"],
-      "concepts": ["关系代数", "逻辑与物理独立性", "声明式编程", "查询优化器"],
-      "keywords": ["relational model", "SQL", "Edgar Codd", "declarative"],
-      "entry_points": [
-        {
-          "type": "article",
-          "title": "科德 1970 年经典论文《A Relational Model of Data for Large Shared Data Banks》导读",
-          "note": "看一个清晰的数学抽象如何统治商业与互联网世界超过半个世纪"
-        },
-        {
-          "type": "article",
-          "title": "对比「指令式循环」与「声明式查询」",
-          "note": "体会把意图（What）和执行路径（How）解耦后带来的惊人优雅"
-        }
-      ],
-      "discussion_prompt": "今天我们和 AI Agent 协作，某种程度上正是更高级的「声明式交互」——只说清目标和边界，把具体步骤交给系统。什么时候「说清 What」就够了，什么时候还必须懂 How？",
-      "connections": ["math-05", "sys-04", "econ-01"]
+      "discussion_prompt": "当你把底层数据模型换对（Git 的 DAG、关系模型的二维表），一半原本极其棘手的功能竟然自动变简单了。你在自己做过的项目里，有过这种「换模型即破局」的时刻吗？",
+      "connections": [
+        { "target": "econ-01", "bridge": "Git 的不可变追加账本（哈希链）与复式记账法一样，都是靠数据结构本身的自校验杜绝悄无声息的篡改。" },
+        { "target": "econ-03", "bridge": "Git 的去中心化快照合并机制，直接把全球百万陌生开发者参与的开源协作推入了全新量级。" }
+      ]
     }
   ]
 }

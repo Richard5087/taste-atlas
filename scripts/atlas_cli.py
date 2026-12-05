@@ -2,7 +2,7 @@
 """
 Taste Atlas CLI — Zero-dependency Python 3 helper for validating the atlas,
 managing personal workspace state, picking weighted/serendipitous entries,
-and rendering achievement progress.
+and tracking genuine taste cultivation (unseen -> glimpsed -> experienced -> internalized).
 """
 
 from __future__ import annotations
@@ -21,13 +21,22 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 ATLAS_DIR = REPO_ROOT / "atlas"
 TEMPLATES_DIR = REPO_ROOT / "templates"
 
-VALID_STATUSES = ("unseen", "sent", "discussed", "unlocked")
+VALID_STATUSES = ("unseen", "glimpsed", "experienced", "internalized")
+STATUS_LABELS = {
+    "unseen": "未触碰",
+    "glimpsed": "已初见",
+    "experienced": "已亲验对照",
+    "internalized": "已内化评判",
+}
+VALID_CURATION_STAGES = ("seed", "curated")
 REQUIRED_ENTRY_FIELDS = (
     "id",
+    "curation_stage",
     "title",
     "title_en",
     "motif",
     "why_beautiful",
+    "contrast",
     "figures",
     "concepts",
     "keywords",
@@ -83,12 +92,29 @@ def load_atlas() -> dict[str, Any]:
             entries[entry["id"]] = enriched
             ordered_entries.append(enriched)
 
+    # Build bidirectional reasoned bridge lookup
+    bridges: dict[str, list[dict[str, str]]] = {eid: [] for eid in entries}
+    seen_pairs: dict[str, set[str]] = {eid: set() for eid in entries}
+    for eid, e in entries.items():
+        for conn in e["connections"]:
+            tid = conn["target"]
+            reason = conn["bridge"]
+            if tid not in entries:
+                continue
+            if tid not in seen_pairs[eid]:
+                bridges[eid].append({"target": tid, "bridge": reason, "direction": "outgoing"})
+                seen_pairs[eid].add(tid)
+            if eid not in seen_pairs[tid]:
+                bridges[tid].append({"target": eid, "bridge": reason, "direction": "incoming"})
+                seen_pairs[tid].add(eid)
+
     return {
         "index": index,
         "categories": categories,
         "domains": domains,
         "entries": entries,
         "ordered_entries": ordered_entries,
+        "bridges": bridges,
     }
 
 
@@ -104,6 +130,7 @@ def cmd_validate(_args: argparse.Namespace) -> int:
     seen_domain_ids: set[str] = set()
     seen_entry_ids: set[str] = set()
     all_entries: list[tuple[str, dict[str, Any]]] = []
+    total_bridges = 0
 
     for d_meta in index.get("domains", []):
         d_id = d_meta.get("id")
@@ -137,19 +164,33 @@ def cmd_validate(_args: argparse.Namespace) -> int:
                 val = entry.get(field)
                 if val is None or (isinstance(val, (str, list)) and len(val) == 0):
                     errors.append(f"Entry {eid} missing or empty required field '{field}'")
+            if entry.get("curation_stage") not in VALID_CURATION_STAGES:
+                errors.append(f"Entry {eid} invalid curation_stage: {entry.get('curation_stage')}")
             for ep in entry.get("entry_points", []):
                 if not all(k in ep and ep[k] for k in ("type", "title", "note")):
                     errors.append(f"Entry {eid} has incomplete entry_point: {ep}")
             all_entries.append((d_file.name, entry))
 
-    # Validate cross-domain connections
+    # Validate reasoned cross-domain connections
     for fname, entry in all_entries:
         eid = entry["id"]
-        for target in entry.get("connections", []):
+        seen_targets: set[str] = set()
+        for conn in entry.get("connections", []):
+            if not isinstance(conn, dict):
+                errors.append(f"{fname} ({eid}): connection must be an object with 'target' and 'bridge'")
+                continue
+            target = conn.get("target")
+            bridge = (conn.get("bridge") or "").strip()
             if target == eid:
                 errors.append(f"{fname} ({eid}): self-referencing connection '{target}'")
             elif target not in seen_entry_ids:
                 errors.append(f"{fname} ({eid}): broken connection '{target}'")
+            elif target in seen_targets:
+                errors.append(f"{fname} ({eid}): duplicate connection target '{target}'")
+            seen_targets.add(target)
+            if len(bridge) < 12:
+                errors.append(f"{fname} ({eid} -> {target}): bridge explanation too short or empty")
+            total_bridges += 1
 
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} issue(s)):", file=sys.stderr)
@@ -159,7 +200,7 @@ def cmd_validate(_args: argparse.Namespace) -> int:
 
     print(
         f"OK: {len(cat_ids)} categories, {len(seen_domain_ids)} domains, "
-        f"{len(seen_entry_ids)} entries validated with 0 broken links."
+        f"{len(seen_entry_ids)} entries, {total_bridges} reasoned bridges validated with 0 errors."
     )
     return 0
 
@@ -266,9 +307,11 @@ def cmd_pick(args: argparse.Namespace) -> int:
     ]
 
     if not unseen:
-        print("Congratulations! All entries in the atlas have been sent or unlocked.", file=sys.stderr)
+        print("All entries in the atlas have already been glimpsed, experienced, or internalized.", file=sys.stderr)
         return 2
 
+    bridge_from = None
+    bridge_reason = None
     if args.domain:
         if args.domain not in atlas["domains"]:
             print(f"ERROR: Unknown domain '{args.domain}'", file=sys.stderr)
@@ -279,30 +322,27 @@ def cmd_pick(args: argparse.Namespace) -> int:
             return 2
         chosen = rng.choice(pool)
         reason = f"domain:{args.domain}"
-        bridge_from = None
     else:
         focus_set = set(plan.get("focus_domains", []))
         focus_pool = [e for e in unseen if e["domain_id"] in focus_set]
         non_focus_pool = [e for e in unseen if e["domain_id"] not in focus_set]
 
-        # Build bridge candidates from recently unlocked or sent entries
+        # Build bridge candidates from recently touched entries (with their real bridge explanation!)
         recent_ids = [
             h["entry_id"]
             for h in reversed(progress.get("history", []))
-            if h.get("status") in ("unlocked", "discussed", "sent")
+            if h.get("status") in ("internalized", "experienced", "glimpsed")
         ]
-        bridge_candidates: list[tuple[dict[str, Any], str]] = []
+        bridge_candidates: list[tuple[dict[str, Any], str, str]] = []
         seen_bridge_targets: set[str] = set()
         for src_id in recent_ids[:10]:
-            src_entry = atlas["entries"].get(src_id)
-            if not src_entry:
-                continue
-            for conn_id in src_entry.get("connections", []):
-                if conn_id in seen_bridge_targets:
+            for conn in atlas["bridges"].get(src_id, []):
+                cid = conn["target"]
+                if cid in seen_bridge_targets:
                     continue
-                if entry_states.get(conn_id, {}).get("status", "unseen") == "unseen":
-                    bridge_candidates.append((atlas["entries"][conn_id], src_id))
-                    seen_bridge_targets.add(conn_id)
+                if entry_states.get(cid, {}).get("status", "unseen") == "unseen":
+                    bridge_candidates.append((atlas["entries"][cid], src_id, conn["bridge"]))
+                    seen_bridge_targets.add(cid)
 
         mode = args.mode
         if mode == "auto":
@@ -320,9 +360,8 @@ def cmd_pick(args: argparse.Namespace) -> int:
             else:
                 mode = "serendipity"
 
-        bridge_from = None
         if mode == "bridge" and bridge_candidates:
-            chosen, bridge_from = rng.choice(bridge_candidates)
+            chosen, bridge_from, bridge_reason = rng.choice(bridge_candidates)
             reason = f"bridge_from:{bridge_from}"
         elif mode == "focus" and focus_pool:
             chosen = rng.choice(focus_pool)
@@ -334,41 +373,48 @@ def cmd_pick(args: argparse.Namespace) -> int:
             chosen = rng.choice(unseen)
             reason = "fallback_random"
 
+    connected_entries = [
+        {
+            "id": conn["target"],
+            "title": atlas["entries"][conn["target"]]["title"],
+            "domain_name": atlas["entries"][conn["target"]]["domain_name"],
+            "motif": atlas["entries"][conn["target"]]["motif"],
+            "bridge": conn["bridge"],
+            "status": entry_states.get(conn["target"], {}).get("status", "unseen"),
+        }
+        for conn in atlas["bridges"][chosen["id"]]
+    ]
+
     result = {
         "pick_reason": reason,
         "bridge_from": atlas["entries"][bridge_from]["title"] if bridge_from else None,
         "bridge_from_id": bridge_from,
+        "bridge_reason": bridge_reason,
         "entry": chosen,
-        "connected_entries": [
-            {
-                "id": cid,
-                "title": atlas["entries"][cid]["title"],
-                "domain_name": atlas["entries"][cid]["domain_name"],
-                "motif": atlas["entries"][cid]["motif"],
-                "status": entry_states.get(cid, {}).get("status", "unseen"),
-            }
-            for cid in chosen["connections"]
-        ],
+        "connected_entries": connected_entries,
     }
 
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         e = chosen
-        print(f"[{e['id']}] {e['title']} ({e['title_en']})")
+        print(f"[{e['id']}] {e['title']} ({e['title_en']})  [{e['curation_stage']}]")
         print(f"领域: {e['domain_name']} ({e['category_name']}) ｜ 母题: {e['motif']} ｜ 抽题方式: {reason}")
         if bridge_from:
             print(f"跨界来源: {atlas['entries'][bridge_from]['title']} ({bridge_from})")
+            print(f"连线理由: {bridge_reason}")
         print(f"\n为什么美:\n  {e['why_beautiful']}")
+        print(f"\n对照练习（辨别高下）:\n  {e['contrast']}")
         print(f"\n代表人物: {', '.join(e['figures'])}")
         print(f"核心概念: {', '.join(e['concepts'])}")
-        print("\n推荐入口:")
+        print("\n亲身体验入口:")
         for ep in e["entry_points"]:
             print(f"  - [{ep['type']}] {ep['title']} — {ep['note']}")
-        print(f"\n讨论引子:\n  {e['discussion_prompt']}")
+        print(f"\n思考引子:\n  {e['discussion_prompt']}")
         print("\n跨界连线:")
-        for ce in result["connected_entries"]:
-            print(f"  - {ce['id']} {ce['title']} ({ce['domain_name']} · {ce['motif']}) [{ce['status']}]")
+        for ce in connected_entries:
+            print(f"  - {ce['id']} {ce['title']} ({ce['domain_name']}) [{ce['status']}]")
+            print(f"    ↳ {ce['bridge']}")
     return 0
 
 
@@ -385,59 +431,67 @@ def cmd_show(args: argparse.Namespace) -> int:
         prog = load_json(ws / "progress.json")
         status_info = prog.get("entries", {}).get(e["id"], {})
 
+    connected_entries = [
+        {
+            "id": conn["target"],
+            "title": atlas["entries"][conn["target"]]["title"],
+            "domain_name": atlas["entries"][conn["target"]]["domain_name"],
+            "motif": atlas["entries"][conn["target"]]["motif"],
+            "bridge": conn["bridge"],
+        }
+        for conn in atlas["bridges"][e["id"]]
+    ]
+
     payload = {
         "entry": e,
         "progress": status_info or {"status": "unseen"},
-        "connected_entries": [
-            {
-                "id": cid,
-                "title": atlas["entries"][cid]["title"],
-                "domain_name": atlas["entries"][cid]["domain_name"],
-                "motif": atlas["entries"][cid]["motif"],
-            }
-            for cid in e["connections"]
-        ],
+        "connected_entries": connected_entries,
     }
 
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
         st = payload["progress"].get("status", "unseen")
-        print(f"[{e['id']}] {e['title']} ({e['title_en']})  [状态: {st}]")
+        print(f"[{e['id']}] {e['title']} ({e['title_en']})  [状态: {STATUS_LABELS.get(st, st)} · {e['curation_stage']}]")
         print(f"板块: {e['category_name']} ｜ 领域: {e['domain_name']} ｜ 母题: {e['motif']}")
         print(f"\n为什么美:\n  {e['why_beautiful']}")
+        print(f"\n对照练习（辨别高下）:\n  {e['contrast']}")
         print(f"\n代表人物: {', '.join(e['figures'])}")
         print(f"核心概念: {', '.join(e['concepts'])}")
         print(f"关键词: {', '.join(e['keywords'])}")
-        print("\n推荐入口:")
+        print("\n亲身体验入口:")
         for ep in e["entry_points"]:
             print(f"  - [{ep['type']}] {ep['title']} — {ep['note']}")
-        print(f"\n讨论引子:\n  {e['discussion_prompt']}")
+        print(f"\n思考引子:\n  {e['discussion_prompt']}")
         print("\n跨界连线:")
-        for ce in payload["connected_entries"]:
+        for ce in connected_entries:
             print(f"  - {ce['id']} {ce['title']} ({ce['domain_name']} · {ce['motif']})")
+            print(f"    ↳ {ce['bridge']}")
         if payload["progress"].get("note"):
-            print(f"\n个人笔记:\n  {payload['progress']['note']}")
+            print(f"\n我的评判与笔记:\n  {payload['progress']['note']}")
     return 0
 
 
 def write_note(ws: Path, atlas: dict[str, Any], entry: dict[str, Any], rec: dict[str, Any]) -> Path:
     tmpl = (TEMPLATES_DIR / "note-template.md").read_text(encoding="utf-8")
     conn_lines = []
-    for cid in entry["connections"]:
-        ce = atlas["entries"][cid]
-        conn_lines.append(f"- `{cid}` {ce['title']}（{ce['domain_name']} · {ce['motif']}）")
+    for conn in atlas["bridges"][entry["id"]]:
+        ce = atlas["entries"][conn["target"]]
+        conn_lines.append(f"- `{conn['target']}` **{ce['title']}**（{ce['domain_name']}）：{conn['bridge']}")
+    st = rec.get("status", "unseen")
     rendered = (
         tmpl.replace("{{title}}", entry["title"])
         .replace("{{title_en}}", entry["title_en"])
         .replace("{{id}}", entry["id"])
         .replace("{{domain_name}}", entry["domain_name"])
         .replace("{{motif}}", entry["motif"])
-        .replace("{{status}}", rec.get("status", "unseen"))
-        .replace("{{sent_at}}", rec.get("sent_at") or "-")
-        .replace("{{unlocked_at}}", rec.get("unlocked_at") or "-")
+        .replace("{{status}}", f"{STATUS_LABELS.get(st, st)} ({st})")
+        .replace("{{glimpsed_at}}", rec.get("glimpsed_at") or "-")
+        .replace("{{experienced_at}}", rec.get("experienced_at") or "-")
+        .replace("{{internalized_at}}", rec.get("internalized_at") or "-")
         .replace("{{why_beautiful}}", entry["why_beautiful"])
-        .replace("{{user_note}}", rec.get("note") or "（待补充）")
+        .replace("{{contrast}}", entry["contrast"])
+        .replace("{{user_note}}", rec.get("note") or "（待亲身体验对照后写下自己的评判）")
         .replace("{{connections}}", "\n".join(conn_lines))
     )
     note_path = ws / "notes" / f"{entry['id']}.md"
@@ -464,19 +518,24 @@ def cmd_status(args: argparse.Namespace) -> int:
 
     rec["status"] = new_status
     rec["updated_at"] = ts
-    if new_status == "sent" and not rec.get("sent_at"):
-        rec["sent_at"] = ts
-    if new_status == "discussed" and not rec.get("discussed_at"):
-        rec["discussed_at"] = ts
-    if new_status == "unlocked":
-        if not rec.get("sent_at"):
-            rec["sent_at"] = ts
-        if not rec.get("unlocked_at"):
-            rec["unlocked_at"] = ts
+    if new_status == "glimpsed" and not rec.get("glimpsed_at"):
+        rec["glimpsed_at"] = ts
+    if new_status == "experienced":
+        if not rec.get("glimpsed_at"):
+            rec["glimpsed_at"] = ts
+        if not rec.get("experienced_at"):
+            rec["experienced_at"] = ts
+    if new_status == "internalized":
+        if not rec.get("glimpsed_at"):
+            rec["glimpsed_at"] = ts
+        if not rec.get("experienced_at"):
+            rec["experienced_at"] = ts
+        if not rec.get("internalized_at"):
+            rec["internalized_at"] = ts
     if new_status == "unseen":
-        rec.pop("sent_at", None)
-        rec.pop("discussed_at", None)
-        rec.pop("unlocked_at", None)
+        rec.pop("glimpsed_at", None)
+        rec.pop("experienced_at", None)
+        rec.pop("internalized_at", None)
 
     if args.note:
         rec["note"] = args.note
@@ -495,7 +554,7 @@ def cmd_status(args: argparse.Namespace) -> int:
     save_json(ws / "progress.json", progress)
 
     note_path = None
-    if new_status in ("discussed", "unlocked") or args.note:
+    if new_status in ("experienced", "internalized") or args.note:
         note_path = write_note(ws, atlas, entry, rec)
 
     print(f"Updated [{entry['id']}] {entry['title']}: {old_status} -> {new_status}")
@@ -509,62 +568,42 @@ def compute_stats(atlas: dict[str, Any], progress: dict[str, Any]) -> dict[str, 
     total = len(atlas["ordered_entries"])
     counts = {s: 0 for s in VALID_STATUSES}
     domain_stats: list[dict[str, Any]] = []
-    categories_touched: set[str] = set()
-    domains_completed = 0
+    curated_count = sum(1 for e in atlas["ordered_entries"] if e.get("curation_stage") == "curated")
 
     for d_meta in sorted(atlas["index"]["domains"], key=lambda x: x["order"]):
         d_data = atlas["domains"][d_meta["id"]]
         d_total = len(d_data["entries"])
-        d_unlocked = 0
-        d_active = 0
+        d_deep = 0
+        d_glimpsed = 0
         for e in d_data["entries"]:
             st = entry_states.get(e["id"], {}).get("status", "unseen")
-            counts[st] = counts.get(st, 0) + 1
-            if st == "unlocked":
-                d_unlocked += 1
-                categories_touched.add(d_data["category_id"])
-            elif st in ("sent", "discussed"):
-                d_active += 1
-        if d_unlocked == d_total and d_total > 0:
-            domains_completed += 1
+            if st not in counts:
+                st = "unseen"
+            counts[st] += 1
+            if st in ("experienced", "internalized"):
+                d_deep += 1
+            elif st == "glimpsed":
+                d_glimpsed += 1
         domain_stats.append(
             {
                 "id": d_data["id"],
                 "order": d_data["order"],
                 "name": d_data["name"],
                 "category_id": d_data["category_id"],
-                "unlocked": d_unlocked,
-                "active": d_active,
+                "deep": d_deep,
+                "glimpsed": d_glimpsed,
                 "total": d_total,
             }
         )
 
-    unlocked_count = counts["unlocked"]
-    metrics = {
-        "unlocked": unlocked_count,
-        "categories_touched": len(categories_touched),
-        "domains_completed": domains_completed,
-    }
-
-    earned_badges: list[dict[str, Any]] = []
-    for ach in atlas["index"].get("achievements", []):
-        rule = ach["rule"]
-        # Safe minimal parser for "<metric> >= <int>"
-        parts = rule.split(">=")
-        if len(parts) == 2:
-            key = parts[0].strip()
-            threshold = int(parts[1].strip())
-            if metrics.get(key, 0) >= threshold:
-                earned_badges.append(ach)
-
+    deep_total = counts["experienced"] + counts["internalized"]
     return {
         "total": total,
+        "curated_in_atlas": curated_count,
         "counts": counts,
-        "completion_pct": round((unlocked_count / total) * 100, 1) if total else 0.0,
-        "categories_touched": len(categories_touched),
-        "domains_completed": domains_completed,
+        "deep_total": deep_total,
+        "deep_pct": round((deep_total / total) * 100, 1) if total else 0.0,
         "domains": domain_stats,
-        "badges": earned_badges,
     }
 
 
@@ -590,49 +629,42 @@ def cmd_stats(args: argparse.Namespace) -> int:
 
     c = st["counts"]
     focus_names = [atlas["domains"][d]["name"] for d in plan.get("focus_domains", []) if d in atlas["domains"]]
-    print("# Taste Atlas 成就进度")
+    print("# Taste Atlas 修习进度")
     print(
-        f"\n总进度: `{bar(c['unlocked'], st['total'], 20)}` "
-        f"**{c['unlocked']}/{st['total']}** ({st['completion_pct']}%)"
+        f"\n亲身体验/内化: `{bar(st['deep_total'], st['total'], 20)}` "
+        f"**{st['deep_total']}/{st['total']}** ({st['deep_pct']}%)"
     )
     print(
-        f"已点亮: {c['unlocked']} ｜ 讨论中: {c['discussed']} ｜ "
-        f"已推送: {c['sent']} ｜ 未解锁: {c['unseen']}"
+        f"已内化评判: {c['internalized']} ｜ 已亲验对照: {c['experienced']} ｜ "
+        f"已初见: {c['glimpsed']} ｜ 未触碰: {c['unseen']}"
     )
     print(
         f"当前主攻: {', '.join(focus_names) or '未指定'} ｜ "
         f"跨界连线: {int(plan.get('bridge_ratio', 0.2) * 100)}% ｜ "
-        f"随机惊喜: {int(plan.get('serendipity_ratio', 0.3) * 100)}%"
+        f"随机跨界: {int(plan.get('serendipity_ratio', 0.3) * 100)}%"
     )
 
-    if st["badges"]:
-        print("\n## 已解锁徽章")
-        for b in st["badges"]:
-            print(f"- ★ **{b['name']}** ({b['name_en']}) — {b['description']}")
-    else:
-        print("\n## 已解锁徽章\n- 尚未解锁（点亮第 1 个母题即可获得「初见微光」）")
-
-    print("\n## 各领域进度")
+    print("\n## 各领域分布与进度")
     if args.markdown:
-        print("\n| 编号 | 领域 | 进度 | 完成度 | 备注 |")
+        print("\n| 编号 | 领域 | 进度 | 亲验/总数 | 备注 |")
         print("| :--- | :--- | :--- | :--- | :--- |")
         for d in st["domains"]:
             notes = []
             if d["id"] in plan.get("focus_domains", []):
                 notes.append("主攻")
-            if d["active"]:
-                notes.append(f"{d['active']} 项进行中")
+            if d["glimpsed"]:
+                notes.append(f"{d['glimpsed']} 项初见")
             print(
-                f"| {d['order']:02d} | {d['name']} | `{bar(d['unlocked'], d['total'], 5)}` "
-                f"| {d['unlocked']}/{d['total']} | {' / '.join(notes) or '-'} |"
+                f"| {d['order']:02d} | {d['name']} | `{bar(d['deep'], d['total'], 6)}` "
+                f"| {d['deep']}/{d['total']} | {' / '.join(notes) or '-'} |"
             )
     else:
         for d in st["domains"]:
             mark = " *" if d["id"] in plan.get("focus_domains", []) else ""
-            extra = f" (+{d['active']}进行中)" if d["active"] else ""
+            extra = f" (+{d['glimpsed']}初见)" if d["glimpsed"] else ""
             print(
                 f"  {d['order']:02d}. {pad_cjk(d['name'], 20)} "
-                f"{bar(d['unlocked'], d['total'], 5)} {d['unlocked']}/{d['total']}{extra}{mark}"
+                f"{bar(d['deep'], d['total'], 6)} {d['deep']}/{d['total']}{extra}{mark}"
             )
     return 0
 
@@ -642,6 +674,7 @@ def cmd_search(args: argparse.Namespace) -> int:
     q = args.query.lower().strip()
     hits = []
     for e in atlas["ordered_entries"]:
+        bridge_text = " ".join(c["bridge"] for c in e["connections"])
         haystack = " ".join(
             [
                 e["id"],
@@ -651,6 +684,8 @@ def cmd_search(args: argparse.Namespace) -> int:
                 e["domain_name_en"],
                 e["motif"],
                 e["why_beautiful"],
+                e["contrast"],
+                bridge_text,
                 *e["figures"],
                 *e["concepts"],
                 *e["keywords"],
@@ -674,7 +709,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--workspace", help="Override workspace directory (or set TASTE_ATLAS_WORKSPACE)")
     sub = p.add_subparsers(dest="command", required=True)
 
-    sp = sub.add_parser("validate", help="Validate all atlas JSON files and cross-links")
+    sp = sub.add_parser("validate", help="Validate all atlas JSON files, contrasts, and reasoned bridges")
     sp.set_defaults(func=cmd_validate)
 
     sp = sub.add_parser("init", help="Initialize personal workspace from templates")
@@ -687,7 +722,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--bridge", type=float, help="Cross-domain bridge walk ratio (0.0-1.0)")
     sp.add_argument("--cadence", help="Delivery cadence (e.g., daily, 3x-week)")
     sp.add_argument("--time", help="Preferred delivery time (e.g., 09:00)")
-    sp.add_argument("--depth", choices=["3min", "5min", "15min"], help="Reading depth")
+    sp.add_argument("--depth", choices=["5min", "15min", "deep"], help="Reading depth")
     sp.set_defaults(func=cmd_plan)
 
     sp = sub.add_parser("pick", help="Pick the next unseen entry based on learning plan")
@@ -697,23 +732,23 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--json", action="store_true", help="Output raw JSON")
     sp.set_defaults(func=cmd_pick)
 
-    sp = sub.add_parser("show", help="Show full details of an entry")
-    sp.add_argument("entry_id", help="Entry ID (e.g., pol-02)")
+    sp = sub.add_parser("show", help="Show full details, contrast exercise, and reasoned bridges of an entry")
+    sp.add_argument("entry_id", help="Entry ID (e.g., pol-01)")
     sp.add_argument("--json", action="store_true", help="Output raw JSON")
     sp.set_defaults(func=cmd_show)
 
-    sp = sub.add_parser("status", help="Update entry status and optional reflection note")
+    sp = sub.add_parser("status", help="Update entry cultivation status and personal critique note")
     sp.add_argument("entry_id", help="Entry ID")
     sp.add_argument("--set", required=True, choices=VALID_STATUSES, help="New status")
-    sp.add_argument("--note", help="Short personal reflection to store in progress & notes/")
+    sp.add_argument("--note", help="Your own firsthand critique, contrast takeaway, or practice note")
     sp.set_defaults(func=cmd_status)
 
-    sp = sub.add_parser("stats", help="Show achievement progress and badges")
+    sp = sub.add_parser("stats", help="Show personal cultivation progress across domains")
     sp.add_argument("--json", action="store_true", help="Output raw JSON")
-    sp.add_argument("--markdown", action="store_true", help="Markdown friendly output (default format)")
+    sp.add_argument("--markdown", action="store_true", help="Markdown table format")
     sp.set_defaults(func=cmd_stats)
 
-    sp = sub.add_parser("search", help="Search atlas entries by keyword, figure, or concept")
+    sp = sub.add_parser("search", help="Search atlas entries by keyword, figure, concept, or bridge")
     sp.add_argument("query", help="Search string")
     sp.set_defaults(func=cmd_search)
 

@@ -1,41 +1,35 @@
 ---
 name: taste-atlas-daily
-description: Pick and deliver one Taste Atlas learning drop (daily or on-demand) using the user's focus domains, serendipity ratio, and cross-domain bridges, then mark the entry as sent.
+description: Pick and deliver one Taste Atlas learning drop using focus domains, serendipity ratio, and reasoned cross-domain bridges, emphasizing firsthand contrast (A vs B) rather than passive summaries.
 ---
 
-# Taste Atlas — Daily Drop Skill
+# Taste Atlas — Periodic Drop Skill
 
-Deliver a single, memorable, high-taste learning drop from **Taste Atlas** without feeling like a dry encyclopedia.
+Deliver a single, sharp, contrast-driven Taste Atlas drop that invites the user to actually look, listen, compare, and judge — never a bland encyclopedia summary.
 
 ## Workflow
 
 1. **Ensure Workspace Exists**
-   - If `$TASTE_ATLAS_WORKSPACE/plan.json` (or `./workspace/plan.json`) is missing, initialize with `python3 scripts/atlas_cli.py init` or guide the user through `taste-atlas-onboard`.
+   - If `plan.json` is missing, initialize with `python3 scripts/atlas_cli.py init` or run `taste-atlas-onboard`.
 
-2. **Select the Entry Deterministically / By Plan**
-   - Run:
+2. **Pick the Entry**
+   ```bash
+   python3 scripts/atlas_cli.py pick --mode auto --json
+   ```
+   - Supports overrides: `--mode focus|serendipity|bridge`, `--domain <domain_id>`.
+   - Inspect `entry` and `connected_entries` (each includes a concrete `bridge` explanation).
+
+3. **Compose the Drop**
+   - **Header**: Domain, motif, pick reason (`[主攻]`, `[跨界连线]`, or `[随机跨界]`), and note `curation_stage` honestly if relevant.
+   - **Why It Matters**: Expand concretely on `why_beautiful` with sensory details, historical tension, or real excerpts.
+   - **Contrast Exercise (The Core of Taste)**: Present the entry's **`contrast` (A vs B comparison)** clearly so the user knows *what* to compare side-by-side to sharpen their own eye/ear.
+   - **Reasoned Cross-Domain Bridge**: Highlight 1–2 `connected_entries` using their concrete `bridge` explanation (never invent empty analogies).
+   - **Firsthand Entry Point**: Share the concrete `entry_points` (exact painting to zoom into, two recordings to compare, primary text, or interactive piece).
+   - **Opening Question**: End with `discussion_prompt` (or a sharper personalized question) inviting real pushback or comparison notes.
+   - **Neutrality Rule**: On political, philosophical, and historical topics, attribute ideas to their thinkers/traditions and surface real tensions fairly.
+
+4. **Record Initial Delivery**
+   - After actual delivery, mark the entry as `glimpsed` (not finished!):
      ```bash
-     python3 scripts/atlas_cli.py pick --mode auto --json
+     python3 scripts/atlas_cli.py status <entry_id> --set glimpsed
      ```
-   - Optional overrides when the user explicitly requests a mode:
-     - `--mode focus` (from focus domains)
-     - `--mode serendipity` (surprise from non-focus domains)
-     - `--mode bridge` (follow a cross-domain `connections` edge from a recently sent/unlocked item)
-     - `--domain <domain_id>` (force a specific domain)
-   - Inspect the returned entry and its connected entries (`python3 scripts/atlas_cli.py show <entry_id>`).
-
-3. **Compose the Drop (Respect `plan.json` Depth & Language)**
-   - **Header**: Issue tag with domain, motif, and pick reason (e.g., `[主攻]`, `[跨界连线]`, or `[随机惊喜]`).
-   - **Why It Is Beautiful** (1–2 crisp paragraphs): Go beyond the one-line `why_beautiful` in JSON. Bring in concrete details, a vivid moment from the key figures, or a striking quote/contrast. Never write dull textbook summaries.
-   - **Key Concepts & Vocabulary**: Briefly unpack 2–3 core `concepts` in plain, insightful language.
-   - **Cross-Domain Bridge**: Highlight 1 connected entry from `connections` and explain *how* the two seemingly distant domains rhyme.
-   - **Immediate Entry Point**: Recommend 1–2 concrete `entry_points` (exact painting, piece of music, short essay, lecture, or scene) the user can experience in 10–20 minutes.
-   - **Opening Question**: End with `discussion_prompt` (or a sharper personalized variant) to invite conversation, plus a subtle reminder that replying unlocks the achievement.
-   - **Neutrality Rule**: For political, philosophical, or historical topics, attribute ideas to their thinkers/traditions and present competing perspectives fairly.
-
-4. **Record Delivery State**
-   - After sending/delivering the drop, update status:
-     ```bash
-     python3 scripts/atlas_cli.py status <entry_id> --set sent
-     ```
-   - Never fabricate delivery; only mark `sent` once the message is actually delivered.

@@ -2,129 +2,83 @@
   "id": "typography-script",
   "order": 10,
   "category_id": "design-craft",
-  "name": "平面字体与书写",
-  "name_en": "Typography & Calligraphy",
-  "tagline": "信息的秩序：让字形、留白与笔势像乐谱一样在纸面上呼吸",
+  "name": "字体书法与可视化",
+  "name_en": "Typography, Calligraphy & Data Viz",
+  "tagline": "文字、符号与数据的秩序：既有铁律般的清晰，也有笔墨与几何的狂喜",
   "entries": [
     {
       "id": "typo-01",
-      "title": "瑞士国际主义网格系统",
-      "title_en": "Swiss Typographic Grid System",
-      "motif": "信息的视觉音乐",
-      "why_beautiful": "二十世纪中叶的瑞士设计师用看不见的数学网格、左对齐、清晰的层级对比与干脆的留白，把杂乱的海报与书籍变成像巴赫乐谱一样精准清爽的信息建筑——现代网页与 App 排版至今仍在呼吸这套空气。",
-      "figures": ["约瑟夫·米勒-布罗克曼 (Josef Müller-Brockmann)", "阿明·霍夫曼 (Armin Hofmann)"],
-      "concepts": ["网格系统 (Grid System)", "视觉层级", "不对称平衡", "清晰即礼貌"],
-      "keywords": ["Swiss style", "grid system", "graphic design", "typography"],
+      "curation_stage": "seed",
+      "title": "瑞士网格系统与塔夫特高密度可视化",
+      "title_en": "Swiss Grid System & Edward Tufte's Data-Ink",
+      "motif": "删去噪音，留住高密度清晰",
+      "why_beautiful": "二十世纪中叶瑞士设计师用看不见的数学网格、清晰字级与呼吸留白，把海报与书籍变成精确清爽的视觉乐谱；信息可视化大师爱德华·塔夫特则把 1869 年米纳德绘制的《拿破仑侵俄行军图》奉为史上巅峰——一张纸同时清晰承载兵力衰减、地理路线、行军方向、时间与零下气温六个维度，没有一丝装饰废墨，一眼望去便觉史诗悲壮。",
+      "contrast": "把米纳德 1869 年六维《拿破仑侵俄行军图》与现代汇报里常见的「3D 立体阴影饼图 + 刺眼彩虹配色 + 铺满粗黑网格线」并排对照：立刻明白「简洁不是删掉信息，而是删掉掩盖信息的装饰噪音」。",
+      "figures": ["约瑟夫·米勒-布罗克曼 (Josef Müller-Brockmann)", "爱德华·塔夫特 (Edward Tufte)", "查尔斯·约瑟夫·米纳德 (Charles Joseph Minard)"],
+      "concepts": ["网格系统", "数据墨水比 (Data-Ink Ratio)", "消除图表垃圾", "高密度而非简陋"],
+      "keywords": ["Swiss grid", "Edward Tufte", "Minard map", "data visualization"],
       "entry_points": [
         {
-          "type": "book",
-          "title": "《平面设计中的网格系统》（约瑟夫·米勒-布罗克曼）",
-          "note": "翻看里面的苏黎世音乐厅海报——仅仅靠旋转的几何弧线和字号节奏，就能「看见」贝多芬的音乐"
-        },
-        {
           "type": "artwork",
-          "title": "搜索赏析：Josef Müller-Brockmann Musica Viva 系列海报",
-          "note": "不用一张照片、不画一件乐器，纯靠比例和韵律传达交响乐的张力"
+          "title": "高清细读：米纳德《拿破仑侵俄行军图》(1869) + 米勒-布罗克曼苏黎世音乐厅海报",
+          "note": "看前者如何用一条由粗变细的色带讲述几十万大军的悲剧，看后者如何用纯几何弧线画出交响乐节奏"
         }
       ],
-      "discussion_prompt": "网格线在成品里是看不见的，但一眼就能感觉到「舒服、有秩序」。你觉得好的规则是不是都这样——藏在背后托住美感，而不是抢戏？",
-      "connections": ["math-05", "des-01", "typo-05"]
+      "discussion_prompt": "很多人把「极简」误解成「一页只放三个大字」，塔夫特却主张「高信息密度 + 零装饰噪音」。你在看一份图表或文档时，怎么判断它是真清晰还是空洞？",
+      "connections": [
+        { "target": "des-01", "bridge": "瑞士网格与包豪斯功能主义一脉相承，把工业器物的克制秩序延伸到了页面与屏幕信息结构里。" },
+        { "target": "hist-02", "bridge": "米纳德把行军路线、人数与俄罗斯寒冬气温画在同一张时间—空间坐标系里，本身就是布罗代尔式总体史观的视觉杰作。" }
+      ]
     },
     {
       "id": "typo-02",
-      "title": "王羲之与颜真卿的书法气韵",
-      "title_en": "Chinese Calligraphy: Wang Xizhi & Yan Zhenqing",
-      "motif": "线性的情绪雕塑",
-      "why_beautiful": "全世界唯有汉字传统把日常写字推升到了最高纯艺术殿堂：《兰亭序》是微醺春日里行云流水的潇洒，而《祭侄文稿》满纸涂抹、枯笔悲恸——毛笔记录的不是工整字形，而是书写者那一刻的心跳、呼吸与魂魄。",
-      "figures": ["王羲之", "颜真卿", "苏轼", "怀素"],
-      "concepts": ["笔势与节奏", "墨分五色", "计白当黑", "书如其人"],
-      "keywords": ["Chinese calligraphy", "Lantingji Xu", "Yan Zhenqing", "brushwork"],
+      "curation_stage": "seed",
+      "title": "中国行草书法与伊斯兰装饰书法",
+      "title_en": "Chinese Cursive & Islamic Calligraphy",
+      "motif": "人类把书写推向纯艺术的双峰",
+      "why_beautiful": "世界上唯有汉字与阿拉伯文两大传统，把文字书写本身推升到了凌驾于绘画之上的最高视觉艺术：王羲之《兰亭序》里二十个「之」字无一雷同，颜真卿《祭侄文稿》在痛失亲人的悲愤里满纸涂抹枯笔，让毛笔成为心电图般的情绪雕塑；而伊斯兰书法（库法体、三一体、纳斯塔里克斜体）则用削斜的芦苇笔与严密几何比例，把文字编织成建筑穹顶、铜器与书页上流动旋转的神圣锦缎。",
+      "contrast": "把颜真卿《祭侄文稿》（撕裂克制、涂改满纸、情绪喷涌的个体真情）与伊斯兰方形库法体/三一体手抄本（极致几何律动、庄严秩序与装饰华丽）并置欣赏——感受「直抒胸臆」与「神圣几何」两种文字艺术巅峰。",
+      "figures": ["王羲之", "颜真卿", "伊本·穆格莱 (Ibn Muqla，阿拉伯书法几何比例奠基人)"],
+      "concepts": ["笔势枯润与情绪节奏", "计白当黑", "芦苇笔几何模数 (Proportioned Script)", "库法体与三一体"],
+      "keywords": ["Chinese calligraphy", "Yan Zhenqing", "Islamic calligraphy", "Kufic", "Thuluth"],
       "entry_points": [
         {
           "type": "artwork",
-          "title": "高清放大对比：王羲之《兰亭序》（神龙本）与颜真卿《祭侄文稿》",
-          "note": "看《兰亭序》里二十个「之」字无一雷同，再看《祭侄文稿》后半段情绪失控、笔墨奔涌的震撼"
-        },
-        {
-          "type": "book",
-          "title": "熊秉明《中国书法理论体系》或白谦慎讲书法短文",
-          "note": "不用懂笔法术语，从美学和人性角度一下子读懂为什么书法是「中国文化核心的核心」"
+          "title": "高清放大对照：颜真卿《祭侄文稿》后半段涂抹处 + 托普卡帕宫/大都会馆藏三一体 (Thuluth) 书法手稿",
+          "note": "前者让人听见千年前的一声痛哭，后者让人惊叹于芦苇笔尖的菱形几何韵律"
         }
       ],
-      "discussion_prompt": "《祭侄文稿》原本只是一份涂涂改改的草稿，却被奉为「天下第二行书」。为什么带有真实情绪与瑕疵的「不完美」反而比印刷体更有生命力？",
-      "connections": ["lit-01", "craft-04", "ling-05"]
+      "discussion_prompt": "《祭侄文稿》本是一份涂涂改改的草稿，却超越无数工整抄本成为「天下第二行书」——为什么在机械复制时代，真实的人手痕迹与不完美反而成了最高级的稀缺？",
+      "connections": [
+        { "target": "arch-02", "bridge": "伊斯兰书法与 Girih 几何镶嵌在清真寺与宫殿墙面共生，构成了整座建筑会说话的皮肤。" },
+        { "target": "lit-01", "bridge": "中国书法里的提按顿挫、疾徐留白，与唐诗宋词的平仄韵律同属汉语节奏美学。" },
+        { "target": "ling-03", "bridge": "汉字的二维表意空间与阿拉伯文的连写辅音流，从书写形态上直接塑形了两种截然不同的书法视觉语言。" }
+      ]
     },
     {
       "id": "typo-03",
-      "title": "古腾堡活字与西文字体演化",
-      "title_en": "From Gutenberg to Garamond & Helvetica",
-      "motif": "易读与优雅的平衡",
-      "why_beautiful": "从古腾堡把葡萄酒压榨机改造成金属活字印刷、Garamond 赋予衬线体人文主义的温暖呼吸，到 Helvetica 用极致中性席卷现代地铁与机场——字体设计是在几毫米的弧度与字距里，为全人类眼睛铺设的隐形公路。",
-      "figures": ["约翰内斯·古腾堡 (Johannes Gutenberg)", "克劳德·加拉蒙 (Claude Garamond)", "马克斯·米丁格 (Max Miedinger)"],
-      "concepts": ["衬线与无衬线", "字偶距 (Kerning)", "视觉校准 (Optical Correction)", "透明酒杯理论"],
-      "keywords": ["typography", "Garamond", "Helvetica", "type design"],
+      "curation_stage": "seed",
+      "title": "活字排版、字形视觉校准与书籍比例",
+      "title_en": "Type Design, Optical Correction & Book Proportions",
+      "motif": "照顾人眼错觉的隐形精密",
+      "why_beautiful": "从古腾堡金属活字、Garamond 温暖的文艺复兴衬线，到奇肖尔德用中世纪对角线几何比例重塑企鹅平装书版心，排版史藏着一个迷人秘密：几何上的绝对精确，在人眼看来往往是歪的——所以字体设计师必须把圆弧字母 O 做得比直线 H 微微高出一丝（Overshoot），把横画做得比竖画略细，才让眼睛觉得它们「一样高、一样粗」。好的排版像 Beatrice Warde 所说的「透明水晶高脚杯」，隐身于无形，只为托起文字这杯酒。",
+      "contrast": "放大对比「纯数学尺规画出的等粗圆形 O 与矩形 H（看起来 O 显得又矮又挤）」与「经过专业视觉校准的 Garamond / Helvetica 字母」，再对比「顶天立地几乎没边距的 Word 默认页」与「奇肖尔德宽阔留白版心」——一眼看出微米级审美判断。",
+      "figures": ["克劳德·加拉蒙 (Claude Garamond)", "扬·奇肖尔德 (Jan Tschichold)", "比阿特丽斯·沃德 (Beatrice Warde)"],
+      "concepts": ["视觉校准 (Optical Correction / Overshoot)", "水晶高脚杯原则", "范德格拉夫版心比例", "字偶距 (Kerning)"],
+      "keywords": ["typography", "optical correction", "Jan Tschichold", "book design", "Helvetica"],
       "entry_points": [
         {
           "type": "film",
-          "title": "纪录片《Helvetica》(Gary Hustwit，80 分钟)",
-          "note": "看完之后你走在大街上看每一块路牌、商标和菜单，眼神都会彻底不一样"
-        },
-        {
-          "type": "article",
-          "title": "Beatrice Warde 经典短文《水晶高脚杯 (The Crystal Goblet)》",
-          "note": "提出排版史最著名的比喻：好排版应该像透明的水晶杯，只为衬托文字这杯美酒，而不是抢酒的风头"
+          "title": "纪录片《Helvetica》(Gary Hustwit，80 分钟) 或 沃德短文《水晶高脚杯》",
+          "note": "看完之后走在大街上看每一块路牌和菜单，都会开始注意字距和弧度"
         }
       ],
-      "discussion_prompt": "字体设计师为了让「O」看起来和「H」一样高，必须故意把圆弧画得比参考线高出一丁点——「为了看起来对齐，反而不能绝对对齐」，这种「照顾人眼错觉」的巧思是不是很迷人？",
-      "connections": ["sys-02", "typo-01", "psy-01"]
-    },
-    {
-      "id": "typo-04",
-      "title": "书籍装帧与版心留白美学",
-      "title_en": "Book Design & Page Proportions",
-      "motif": "纸上的建筑比例",
-      "why_beautiful": "翻开一本真正讲究的书，宽阔的外边距留给大拇指握持、天头地脚呼应纸张的几何黄金比、纸张纹路与装订脊背顺从双手的弧度——从宋版书到扬·奇肖尔德的企鹅平装书，书籍是人类最亲密的手持建筑。",
-      "figures": ["扬·奇肖尔德 (Jan Tschichold)", "杉浦康平 (Kohei Sugiura)", "吕敬人"],
-      "concepts": ["版心比例 (Van de Graaf Canon)", "企鹅图书网格", "翻阅节奏", "纸张触感"],
-      "keywords": ["book design", "Jan Tschichold", "Penguin Books", "page proportion"],
-      "entry_points": [
-        {
-          "type": "book",
-          "title": "《书籍的形态 (The Form of the Book)》（扬·奇肖尔德）",
-          "note": "看看那张经典的「中世纪版心几何构图法」，古人如何不靠尺子只靠对角线定出最耐看的留白"
-        },
-        {
-          "type": "artwork",
-          "title": "对比赏析：宋刻本古籍页影与 1940 年代奇肖尔德改版后的企鹅经典平装书",
-          "note": "横跨七百年、分属东西方，却在克制、比例与呼吸感上奇妙契合"
-        }
-      ],
-      "discussion_prompt": "电子屏很方便，但捧起一本排版、纸张和重量都恰到好处的纸质书时，依然会有完全不同的沉浸感。你觉得纸书不可替代的体验核心是什么？",
-      "connections": ["typo-03", "sys-02", "craft-01"]
-    },
-    {
-      "id": "typo-05",
-      "title": "爱德华·塔夫特的信息可视化哲学",
-      "title_en": "Edward Tufte's Data-Ink Ratio",
-      "motif": "高密度清晰表达",
-      "why_beautiful": "塔夫特把 1869 年米纳德绘制的「拿破仑远征俄国图」称为史上最佳统计图表：一张纸同时装下了兵力衰减、地理路线、行军方向、时间与零下气温六个维度，没有一丝多余装饰，看一眼便觉史诗般的悲壮。",
-      "figures": ["爱德华·塔夫特 (Edward Tufte)", "查尔斯·约瑟夫·米纳德 (Charles Joseph Minard)"],
-      "concepts": ["数据墨水比 (Data-Ink Ratio)", "微线图 (Sparklines)", "消除图表垃圾", "高密度而非简陋"],
-      "keywords": ["Edward Tufte", "Minard map", "data visualization", "sparkline"],
-      "entry_points": [
-        {
-          "type": "artwork",
-          "title": "放大细读：米纳德 1869 年《拿破仑侵俄行军图》",
-          "note": "看那条代表大军的米色宽带一路变细，返程变成黑色细线并与底部气温折线相连——无声的震撼"
-        },
-        {
-          "type": "book",
-          "title": "《定量信息的视觉展示》(The Visual Display of Quantitative Information) 第一章",
-          "note": "学会「高信息密度并不等于杂乱，杂乱往往是因为装饰掩盖了结构」"
-        }
-      ],
-      "discussion_prompt": "塔夫特反对「为了显得简洁而删掉有价值的信息」，他追求的是「删掉一切装饰噪音，让纯粹的信息密度最大化」。做汇报或产品界面时，这句原则能怎么帮到我们？",
-      "connections": ["typo-01", "des-02", "hist-03"]
+      "discussion_prompt": "「为了让眼睛觉得对齐，坐标上反而必须刻意不对齐」——在设计、管理或沟通里，你还遇到过哪些「按机械公平做反而让人觉得不舒服」的例子？",
+      "connections": [
+        { "target": "arch-03", "bridge": "正如泰姬陵宣礼塔微向外倾、帕特农神庙立柱微鼓以抵消人眼透视错觉，字体设计也在毫米尺度上顺应视觉心理。" },
+        { "target": "sys-02", "bridge": "高德纳为《计算机程序设计艺术》停笔十年写出的 TeX 与 Metafont，把数百年活字排版的视觉直觉翻译成了严密算法。" },
+        { "target": "psy-01", "bridge": "光学视觉校准与卡尼曼研究的认知错觉同源：高明的设计师永远尊重真实人类的感知系统，而非想象中的理性机器。" }
+      ]
     }
   ]
 }

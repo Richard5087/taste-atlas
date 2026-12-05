@@ -2,110 +2,85 @@
 
 English | [简体中文](README.md) | **[Explore the Interactive Atlas →](https://richard5087.github.io/taste-atlas/)**
 
-> A curated atlas of human beauty, craft, and timeless ideas across **7 pillars, 21 domains, and 105 classic motifs**.  
-> In an era when generation and execution grow ever cheaper, Taste Atlas helps you spend time with the finest things humanity has created—and steadily cultivate your own judgment and aesthetic compass.
+> A living seed atlas of human beauty, craft, and timeless ideas across **7 pillars, 21 domains, and 81 curated motifs**.  
+> Built to move beyond passive reading lists—cultivating real judgment through **side-by-side contrasts, reasoned cross-domain bridges, and firsthand practice**.
 
 ---
 
 ## Why Taste Matters More Than Ever
 
-As tools grow extraordinarily capable—and AI can generate code, images, essays, and proposals in seconds—the barrier to *making something* is collapsing toward zero. What increasingly separates memorable work from forgettable noise is an older, quieter faculty: **Taste**.
+As AI collapses the cost of generating code, images, prose, and proposals toward zero, what increasingly separates enduring work from forgettable noise is **Taste**—not pretension or trivia, but the **cultivated intuition to distinguish what truly holds up from what merely passes**.
 
-Taste is neither pretension nor mystery. At its core, it is the **cultivated intuition that distinguishes the enduring from the merely passable**:
-- Faced with ten workable solutions, recognizing at a glance which one is clearest, most restrained, and most likely to hold up years from now;
-- Looking at an interface, a sentence, a room, or a rule, noticing the one unnecessary detail—or the exact inch of breathing room that makes everything click;
-- Carrying a high internal yardstick when creating where no textbook answer exists.
-
-Steve Jobs once remarked that developing taste comes down to **exposing yourself to the best things that humans have done**, and bringing those things into what you are doing.
-
-Just as importantly, **deep taste is rarely confined to a single discipline**. Seeing the negative space in Song Dynasty ceramics and painting sharpens restraint in product design; feeling the symmetry of Bach's counterpoint or Maxwell's equations pulls your architecture toward elegance; understanding separation of powers or Dujiangyan's water-guiding wisdom changes how you think about rules and collaboration. At their peaks, human achievements rhyme across fields.
+Steve Jobs famously said that developing taste comes down to *exposing yourself to the best things that humans have done* and bringing them into your own work. Yet reading 90-word summaries rarely builds taste; **taste grows through contrast and practice**—listening to Glenn Gould's 1955 vs. 1981 *Goldberg Variations* back to back, placing Song Dynasty monochrome restraint beside Dunhuang's Tang maximalist murals, or comparing Luis Barragán's saturated Mexican walls with Peter Zumthor's Alpine stone baths.
 
 ---
 
-## Our Curation Principles
+## An Honest Note: A Living Seed Atlas
 
-Taste Atlas is neither an exhaustive encyclopedia nor an anxiety-inducing reading backlog. Every entry is chosen against five deliberate principles:
-
-1. **Timeless Over Trending**  
-   We prioritize motifs that have nourished generations across centuries—from Euclid's *Elements*, the Pantheon, and Dujiangyan to Bauhaus, Shannon's information theory, and the Unix philosophy.
-2. **Organized by Aesthetic & Structural Insight, Not Syllabus Chapters**  
-   Every entry must answer one question clearly: *why is this beautiful?* Whether it is infinite depth emerging from minimal rules (Go, fractals, Conway's Game of Life), grace forged under severe constraint (Tang poetic meter, Apollo guidance, Nintendo's lateral thinking), or compassionate clarity in the face of human nature (Ozu's cinema, Sima Qian's *Shiji*, constitutional checks and balances).
-3. **Bridging Disciplines & Traditions**  
-   Science, art, literature, craft, engineering, life, and civilization sit side by side, balancing Eastern and Western traditions—with explicit **cross-domain connections** linking every motif to unexpected kin in other fields.
-4. **Low-Friction, Firsthand Entry Points**  
-   Taste is not memorized from summaries; it grows by zooming into a painting, listening undisturbed to an eight-minute movement, reading ten pages of a primary text, or playing an interactive experiment. Each entry curates concrete 15–30 minute starting points alongside a question to spark reflection.
-5. **Pluralism, Attribution, and Breathing Room**  
-   In domains without a single final answer—philosophy, history, politics, and jurisprudence—perspectives are clearly attributed to their thinkers and traditions, highlighting both their elegance and their real-world tensions without dogma.
+Every initial entry in this repository is explicitly marked `curation_stage: "seed"`. This repo does not pretend its author has already mastered all 81 motifs overnight. Instead, it serves as an honest **cold-start map** co-drafted with AI to surface peaks across civilizations—meant to be walked slowly, critiqued firsthand, pruned, and gradually upgraded into `curated` personal judgment over months and years.
 
 ---
 
-## Atlas Overview (7 Pillars · 21 Domains · 105 Motifs)
+## Curation Principles
 
-| Pillar | Domains |
+1. **Deliberate Weighting, Never Mechanical Uniformity**  
+   Domains are weighted by breadth rather than padded to an artificial quota (from 6 entries in Mathematics, Visual Arts, Architecture, and Music down to 2 in Weiqi & Terroir). Entry points and links vary naturally with substance.
+2. **Beyond Minimalism & Single-Culture Bias**  
+   Alongside Song restraint, Ozu, and Bauhaus, Taste Atlas intentionally embraces **ornate geometry, Baroque drama, rhythmic vitality, and global traditions**: Islamic Girih quasicrystal tilings & the Alhambra, Indian Raga/Tala & the invention of Zero, West African polyrhythm & Benin Bronzes, Bernini & Caravaggio, Dunhuang Tang murals, Luis Barragán's color architecture, and Latin American magical realism.
+3. **Every Cross-Domain Bridge Carries a Concrete Reason**  
+   No bare ID arrays. Every link includes an explicit `bridge` explanation—visible both in the CLI and directly inside the interactive constellation graph—stating *why* two distant motifs structurally or historically rhyme.
+4. **Built-In A/B Contrast Exercises**  
+   No gamified stamp-collecting or badges. Every entry includes a **`contrast`** exercise pairing concrete works or paradigms side by side to train real visual, musical, structural, and intellectual discrimination.
+5. **Pluralism & Attribution**  
+   On philosophy, history, politics, and law, perspectives are explicitly attributed to their thinkers and traditions, highlighting both brilliance and real-world tensions.
+
+---
+
+## Atlas Overview (7 Pillars · 21 Domains · 81 Motifs)
+
+| Pillar | Domains (entry count) |
 | :--- | :--- |
-| **1. Mathematics, Physics & Information** | `01` Mathematics · `02` Physics · `03` Computing & Information |
-| **2. Visual, Spatial & Sonic Arts** | `04` Painting & Photography · `05` Architecture & Gardens · `06` Music |
-| **3. Narrative & Empathy** | `07` Literature & Poetry · `08` Cinema & Animation |
-| **4. Design, Script & Craft** | `09` Industrial & Product Design · `10` Typography & Calligraphy · `11` Traditional Craft & Objects |
-| **5. Engineering & Systems** | `12` Grand Engineering & Space · `13` Software & Systems |
-| **6. Life & Mind** | `14` Life Science · `15` Philosophy · `21` Psychology |
-| **7. Civilization & Order** | `16` Economics & Game Theory · `17` Play & Everyday Art · `18` Politics & Jurisprudence · `19` History · `20` Linguistics |
-
-See [`atlas/index.json`](atlas/index.json) for the full map and [`atlas/`](atlas/) for each domain file.
-
-> Note: Entries in `atlas/*.json` are currently written in Simplified Chinese with English titles and bilingual keywords. Translations and new motifs are warmly welcomed via pull request.
+| **1. Mathematics, Physics & Information** | `01` Mathematics (6) · `02` Physics (5) · `03` Computing & Information (3) |
+| **2. Visual, Spatial & Sonic Arts** | `04` Painting, Sculpture & Photography (6) · `05` Architecture & Gardens (6) · `06` Music (6) |
+| **3. Narrative & Empathy** | `07` Literature & Poetry (5) · `08` Cinema & Animation (4) |
+| **4. Design, Script & Craft** | `09` Industrial & Product Design (3) · `10` Typography, Calligraphy & Data Viz (3) · `11` Traditional Craft (3) |
+| **5. Engineering & Systems** | `12` Grand Engineering & Space (4) · `13` Software & Systems (3) |
+| **6. Life & Mind** | `14` Life Science (3) · `15` Philosophy (3) · `16` Psychology (3) |
+| **7. Civilization & Order** | `17` Politics & Jurisprudence (4) · `18` Economics & Game Theory (3) · `19` History (3) · `20` Linguistics (3) · `21` Weiqi & Terroir (2) |
 
 ---
 
 ## How to Use
 
-Open the **[Interactive Taste Atlas](https://richard5087.github.io/taste-atlas/)** directly in your browser (or clone the repo and open `index.html` locally) to explore all **21 domains, 105 motifs, and 183 cross-domain bridges** as an interactive constellation graph and searchable index (with light/dark themes, reading drawer, and optional local `progress.json` drop-in)—or pair the repository with your own AI Agent to turn the map into a gentle, long-term personal subscription.
+Open the **[Interactive Taste Atlas](https://richard5087.github.io/taste-atlas/)** in your browser (or open `index.html` locally) to explore all 21 domains, 81 motifs, A/B contrast exercises, and reasoned bridges—with light/dark themes and optional local `progress.json` import.
 
-### Hand It to Your Agent
+### Run as a Long-Term Cognitive Subscription With Your Agent
 
-Clone the repository (or share its URL with your Agent) and say:
+Clone the repo (or share its URL with your AI Agent) and say:
 
 ```text
 Read AGENTS.md and skills/ in this taste-atlas repository, then run
-taste-atlas-onboard to help me build a personal learning plan (focus domains,
-serendipity ratio, and cadence) and start periodic drops and reflection notes.
+taste-atlas-onboard to set up my personal cultivation plan (focus domains,
+bridge/serendipity ratio, and cadence) and start periodic contrast-driven drops.
 ```
 
-### Lightweight CLI (Optional)
-
-An optional Python 3 standard-library script (`scripts/atlas_cli.py`) handles validation, weighted picks, personal notes, and progress summaries:
+### Zero-Dependency CLI (Python 3 Standard Library)
 
 ```bash
+python3 scripts/atlas_cli.py validate
 python3 scripts/atlas_cli.py init
-python3 scripts/atlas_cli.py plan --focus politics-law,architecture --serendipity 0.3
+python3 scripts/atlas_cli.py plan --focus politics-law,architecture --bridge 0.2 --serendipity 0.3
 python3 scripts/atlas_cli.py pick
-python3 scripts/atlas_cli.py show pol-02
-python3 scripts/atlas_cli.py status pol-02 --set unlocked --note "Your reflection"
+python3 scripts/atlas_cli.py show arch-02
+python3 scripts/atlas_cli.py status arch-02 --set experienced --note "Your firsthand contrast takeaway"
 python3 scripts/atlas_cli.py stats
+python3 scripts/build_graph.py
 ```
 
-> Personal plans, progress, and notes are stored in the gitignored `workspace/` directory (or any external path set via `TASTE_ATLAS_WORKSPACE`), keeping personal records cleanly separated from upstream updates. See [`docs/methodology.md`](docs/methodology.md) and [`docs/deployment-patterns.md`](docs/deployment-patterns.md) for further guidance.
+Personal state lives in gitignored `workspace/` (or any external directory set via `TASTE_ATLAS_WORKSPACE`), keeping upstream updates conflict-free.
 
 ---
 
-## Repository Structure
-
-```text
-taste-atlas/
-├── index.html      # Self-contained interactive constellation graph & searchable index
-├── atlas/          # Curated atlas (index.json + 21 domain files, 105 classic motifs)
-├── skills/         # 4 reusable Agent workflows (onboard / daily / checkin / review)
-├── scripts/        # Optional CLI helper & graph HTML builder (scripts/build_graph.py)
-├── templates/      # Templates for personal plan, progress, and reflection notes
-├── docs/           # Learning methodology, deployment patterns, contributing guide
-├── AGENTS.md       # Agent operating guide
-└── LICENSE         # MIT License
-```
-
----
-
-## Contributing & License
-
-If a timeless work, idea, or cross-domain connection has profoundly shaped your sensibility, pull requests are welcome. Please read [`docs/contributing.md`](docs/contributing.md) and run `python3 scripts/atlas_cli.py validate` before submitting.
+## License
 
 Released under the [MIT License](LICENSE).

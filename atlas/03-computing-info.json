@@ -4,127 +4,96 @@
   "category_id": "math-physics-info",
   "name": "计算与信息",
   "name_en": "Computing & Information",
-  "tagline": "抽象的魔法：把符号、逻辑与不确定性变成可运转的世界",
+  "tagline": "抽象的魔法：把符号、不确定性与信任翻译成严密可算的世界",
   "entries": [
     {
       "id": "comp-01",
+      "curation_stage": "seed",
       "title": "香农信息论与信息熵",
       "title_en": "Shannon's Information Theory",
       "motif": "不确定性的度量",
-      "why_beautiful": "1948 年一篇论文凭空创立整个信息时代：香农剥离掉语义，证明文字、声音、图像都可以还原为消除不确定性的「比特」，并给出了噪声信道上传输极限的优美定理。",
+      "why_beautiful": "1948 年香农用一篇论文凭空开辟了整个数字时代：他果断把「意义」剥离出去，证明无论是莎士比亚十四行诗、古琴录音还是太空照片，本质都是消除不确定性的「比特」，并给出惊人的信道编码定理——哪怕线路充满噪声，只要速率低于信道容量，靠巧妙冗余就能做到几乎零差错传输。",
+      "contrast": "对比「废话连篇却让人读完毫无新知的报告（低熵高冗余）」与「全是缩写却一点听不清就彻底误解的密文（高熵零容错）」：信息论精准刻画了「清晰表达」背后的压缩与容错平衡。",
       "figures": ["克劳德·香农 (Claude Shannon)"],
-      "concepts": ["比特 (Bit)", "信息熵", "信道容量", "无损压缩与纠错码"],
-      "keywords": ["information theory", "Shannon", "entropy", "bit"],
+      "concepts": ["比特 (Bit)", "信息熵", "信道容量", "纠错码"],
+      "keywords": ["Shannon", "information theory", "entropy", "bit"],
       "entry_points": [
+        {
+          "type": "video",
+          "title": "3Blue1Brown：用信息论求解 Wordle 猜词游戏",
+          "note": "30 分钟把信息熵变成手里立即可用的「最优提问策略」"
+        },
         {
           "type": "book",
           "title": "《信息简史》（詹姆斯·格雷克）",
-          "note": "从非洲鼓语、电报一路讲到香农和基因编码，读起来像一部思想冒险史"
-        },
-        {
-          "type": "video",
-          "title": "3Blue1Brown：用信息论破解 Wordle 猜词游戏",
-          "note": "30 分钟用一场好玩的游戏亲手体会「信息熵」怎么帮我们做最优提问"
+          "note": "从非洲鼓语、电报一路写到香农与 DNA 编码，视野极为开阔"
         }
       ],
-      "discussion_prompt": "信息论说「越出乎意料的消息信息量越大，全在预料之中的废话信息量为零」——日常交流或写作里，你怎么平衡「好懂的冗余」和「高密度的信息」？",
-      "connections": ["phys-04", "bio-01", "ling-05"]
+      "discussion_prompt": "如果把每一次提问看成「尽量把不确定空间对半切开」，你会怎么改写自己平时做调研或面试时问出的第一个问题？",
+      "connections": [
+        { "target": "phys-04", "bridge": "信息熵公式与玻尔兹曼热力学熵同构，把「热与无序」和「信息与不确定性」连成了同一条物理—信息纽带。" },
+        { "target": "bio-01", "bridge": "DNA 用四字母三联体密码编码二十种氨基酸，自带冗余容错（同义密码子），活脱脱是自然界演化出的香农纠错码。" },
+        { "target": "ling-03", "bridge": "汉语方块字与拼音字母代表了自然语言在「单符号信息密度」与「符号集学习门槛」之间的两种经典编码权衡。" }
+      ]
     },
     {
       "id": "comp-02",
-      "title": "图灵机与可计算性边界",
-      "title_en": "The Turing Machine & Computability",
-      "motif": "极简通用性",
-      "why_beautiful": "仅仅靠一条无限纸带、一个读写头和几条状态转移规则，图灵就勾勒出「通用计算机」的灵魂——一切算法都能被这台最简陋的想象机器模拟，同时他也划出了停机问题的绝对极限。",
-      "figures": ["艾伦·图灵 (Alan Turing)"],
-      "concepts": ["通用图灵机", "丘奇-图灵论题", "停机问题", "软件即数据"],
-      "keywords": ["Turing machine", "computability", "halting problem", "universality"],
+      "curation_stage": "seed",
+      "title": "图灵机与 λ 演算的极简通用性",
+      "title_en": "Turing Machine & Lambda Calculus",
+      "motif": "极简原语生出一切计算",
+      "why_beautiful": "1936 年大西洋两岸两位天才几乎同时给出了「什么是计算」的两种截然不同却完全等价的极简刻画：图灵用一条纸带和一个读写头造出了机械通用机，邱奇甚至连数字都不要，仅凭「定义函数」和「调用函数」两件事就在 λ 演算里凭空长出了自然数、加减乘除与递归——最神奇的一跃在于「程序本身就是数据」。",
+      "contrast": "对比「为每件任务造一台专用死机器（如早期机械计算器）」与「把规则写成数据喂给同一台通用机器」：理解从硬件思维跨向软件与抽象思维的决定性飞跃。",
+      "figures": ["艾伦·图灵 (Alan Turing)", "阿隆佐·邱奇 (Alonzo Church)"],
+      "concepts": ["通用图灵机", "程序即数据", "λ 演算与 Y 组合子", "停机问题"],
+      "keywords": ["Turing machine", "lambda calculus", "universality", "computability"],
       "entry_points": [
-        {
-          "type": "book",
-          "title": "《图灵的秘密》（Charles Petzold）",
-          "note": "逐段导读图灵 1936 年原论文，像解谜一样跟着天才一步步造出计算机概念"
-        },
         {
           "type": "book",
           "title": "《编码：隐匿在计算机软硬件背后的语言》（Charles Petzold）",
-          "note": "从手电筒和摩斯电码一路搭出完整 CPU，最温柔的计算机美学入门书"
-        }
-      ],
-      "discussion_prompt": "图灵机最神奇的一跃是「程序本身也可以当成数据写在纸带上」——这种把「规则」和「材料」打通的思维，在别的领域里你见过类似的美吗？",
-      "connections": ["math-03", "sys-01", "eng-04"]
-    },
-    {
-      "id": "comp-03",
-      "title": "λ 演算与函数式抽象",
-      "title_en": "Lambda Calculus & Functional Abstraction",
-      "motif": "纯粹抽象",
-      "why_beautiful": "没有任何数字、布尔值或循环，仅仅只有「定义函数」和「调用函数」两件事，竟然就能凭空构造出自然数、加减乘除与递归——这是计算世界里最极致的极简主义。",
-      "figures": ["阿隆佐·邱奇 (Alonzo Church)", "约翰·麦卡锡 (John McCarthy)"],
-      "concepts": ["高阶函数", "邱奇数", "Y 组合子", "Lisp 与同像性"],
-      "keywords": ["lambda calculus", "functional programming", "Y combinator", "Lisp"],
-      "entry_points": [
-        {
-          "type": "book",
-          "title": "《计算机程序的构造和解释》(SICP) 第一章",
-          "note": "被无数程序员奉为圣经，第一章就能让你感到写代码像在施展数学魔法"
+          "note": "从手电筒、布莱叶盲文和继电器一步步搭出完整计算机，零基础也能感到震撼"
         },
         {
           "type": "article",
           "title": "Paul Graham：《The Roots of Lisp》",
-          "note": "展示如何仅用 7 个原始操作符写出一个能解释自己的编程语言"
+          "note": "看仅用 7 个原始操作符如何写出一门能解释自己的编程语言"
         }
       ],
-      "discussion_prompt": "从极少的基本原语生长出无穷表达力（比如 λ 演算、乐高、围棋），这种「原语越少、组合越强」的美学为什么特别让人着迷？",
-      "connections": ["sys-01", "ling-04", "life-01"]
+      "discussion_prompt": "原语越少、组合越强（λ 演算、乐高、围棋、Unix 管道），这种系统为什么往往比一开始就塞满上百个特设功能的系统更有生命力？",
+      "connections": [
+        { "target": "math-03", "bridge": "图灵的停机问题不可解证明直接呼应了哥德尔不完备定理：任何通用形式系统都无法在内部彻底预判自身一切行为。" },
+        { "target": "craft-03", "bridge": "雅卡尔提花机用穿孔卡片把「织布花样（程序）」与「织布机（硬件）」分离，是通用图灵机在纺织工艺里最早的物理先声。" },
+        { "target": "sys-01", "bridge": "Unix 把一切抽象为字节流并用极少小工具组合出万千功能，正是极简通用性在操作系统设计里的直接延续。" }
+      ]
     },
     {
-      "id": "comp-04",
-      "title": "密码学与公钥加密",
+      "id": "comp-03",
+      "curation_stage": "seed",
+      "title": "公钥密码学与非对称信任",
       "title_en": "Public-Key Cryptography",
-      "motif": "非对称信任",
-      "why_beautiful": "两个素未谋面的人，在所有人都能窃听的广场上大声喊话，居然能凭数论的单向陷阱商定出只有彼此知道的秘密——数学在毫无信任的地方凭空造出了信任。",
+      "motif": "在公开广场凭空造出信任",
+      "why_beautiful": "数千年里，加密通信一直死锁在「先得秘密碰面交换钥匙」的鸡生蛋难题里。迪菲、赫尔曼与 RSA 三人组利用大素数分解和离散对数的单向陷阱，让两个素未谋面的人哪怕在全世界围观的广场上大声喊话，也能当场商定出只有彼此知道的密钥——数学第一次在零信任处凭空造出了可验证的信任。",
+      "contrast": "对比「对称加密（开锁和上锁是同一把钥匙，传钥匙本身就是漏洞）」与「非对称公钥加密（把打开的挂锁公开送给全世界，自己独留唯一钥匙）」：体会单向非对称设计的巧妙。",
       "figures": ["惠特菲尔德·迪菲 (Whitfield Diffie)", "马丁·赫尔曼 (Martin Hellman)", "RSA 三人组"],
-      "concepts": ["迪菲-赫尔曼密钥交换", "单向函数", "数字签名", "零知识证明"],
-      "keywords": ["cryptography", "Diffie-Hellman", "RSA", "zero-knowledge"],
+      "concepts": ["迪菲-赫尔曼密钥交换", "单向陷门函数", "数字签名", "零知识证明"],
+      "keywords": ["cryptography", "Diffie-Hellman", "RSA", "asymmetric trust"],
       "entry_points": [
         {
           "type": "video",
-          "title": "Art of the Problem：Public Key Cryptography (油漆混合类比)",
-          "note": "5 分钟用调色颜料演示密钥交换，几乎每个人看完都会忍不住「哇」一声"
+          "title": "Art of the Problem：Public Key Cryptography（油漆混合演示，5 分钟）",
+          "note": "用「混油漆很容易、把混好的油漆拆回原色极难」5 分钟看懂密钥交换魔法"
         },
         {
           "type": "book",
           "title": "《码书》（西蒙·辛格）",
-          "note": "从凯撒密码、恩尼格玛机一路讲到现代公钥加密，精彩得像间谍小说"
+          "note": "从苏格兰女王玛丽的密信、恩尼格玛机一路写到公钥革命，悬疑感拉满"
         }
       ],
-      "discussion_prompt": "公钥加密的核心是「把锁公开给全世界，只自己留钥匙」。生活中还有哪些聪明的「非对称设计」，能低成本解决信任难题？",
-      "connections": ["ling-01", "econ-03", "sys-03"]
-    },
-    {
-      "id": "comp-05",
-      "title": "元胞自动机与康威生命游戏",
-      "title_en": "Cellular Automata & Conway's Game of Life",
-      "motif": "规则涌现生命",
-      "why_beautiful": "棋盘上的黑白方格只遵守 4 条极简单的生死邻居规则，却能自发演化出滑翔机、繁殖器甚至图灵完备的计算机——简单规则与复杂生命之间，原来只有一步之遥。",
-      "figures": ["约翰·康威 (John Horton Conway)", "约翰·冯·诺依曼 (John von Neumann)"],
-      "concepts": ["涌现 (Emergence)", "局部规则与全局秩序", "自复制系统", "复杂性科学"],
-      "keywords": ["Game of Life", "cellular automata", "emergence", "Conway"],
-      "entry_points": [
-        {
-          "type": "interactive",
-          "title": "在线运行 Conway's Game of Life（例如 playgameoflife.com）",
-          "note": "花 5 分钟亲手摆一个「滑翔机枪 (Gosper Glider Gun)」，看它源源不断发射生命体"
-        },
-        {
-          "type": "video",
-          "title": "Epic Conway's Game of Life（在生命游戏里造出生命游戏）",
-          "note": "令人起鸡皮疙瘩的层层嵌套演示：用极简像素规则模拟出运行自身的计算机"
-        }
-      ],
-      "discussion_prompt": "看到 4 条死规则竟能长出像活物一样移动繁殖的图案，会改变你对「什么是设计、什么是自然涌现」的理解吗？",
-      "connections": ["math-04", "bio-02", "econ-04"]
+      "discussion_prompt": "「做起来极易、反推极难」的单向非对称性，在密码学里成了信任基石；在现实协作里，还有哪些规则利用了类似的不对称成本？",
+      "connections": [
+        { "target": "ling-01", "bridge": "破译古文字（如罗塞塔石碑与线形文字 B）和密码分析共享同一套频率统计、结构猜想与交叉印证的侦探思维。" },
+        { "target": "econ-02", "bridge": "就像密码学不靠假设广场上没有窃听者来保证安全，机制设计也不靠假设参与者个个大公无私，而是用规则结构锁死作弊动机。" }
+      ]
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "id": "economics-games",
+  "order": 18,
+  "category_id": "civilization-order",
+  "name": "制度经济与博弈",
+  "name_en": "Economics & Game Theory",
+  "tagline": "协作的艺术：靠对称账本、激励相容与透明共识让陌生人共赢",
+  "entries": [
+    {
+      "id": "econ-01",
+      "curation_stage": "seed",
+      "title": "复式记账法的对称账本",
+      "title_en": "Double-Entry Bookkeeping",
+      "motif": "商业文明的人造守恒律",
+      "why_beautiful": "歌德称它为「人类智慧最美妙的发明之一」：1494 年卢卡·帕乔利在威尼斯总结的复式记账法，把单向流水账改造成双向镜像——每一笔交易必须同时记入借方与贷方，`资产 = 负债 + 所有者权益` 如物理守恒定律般时刻自检平账，把利润（流量）和家底（存量）严丝合缝勾稽在一起，一举撑起了现代公司、跨国信贷与商业信任。",
+      "contrast": "对比「只记今天花了多少钱、收了多少钱的单式流水账（丢一笔、篡改一笔毫无察觉）」与「每动一处必在另一侧留下镜像痕迹的复式账本」——看清为什么对称结构本身就是最便宜的防错审计器。",
+      "figures": ["卢卡·帕乔利 (Luca Pacioli)", "威尼斯文艺复兴商人"],
+      "concepts": ["会计恒等式", "有借必有贷，借贷必相等", "流量与存量勾稽", "自校验信任"],
+      "keywords": ["double-entry bookkeeping", "Luca Pacioli", "accounting", "balance sheet"],
+      "entry_points": [
+        {
+          "type": "book",
+          "title": "《清算：复式记账法如何塑造现代世界》（简·格里森-怀特）前两章",
+          "note": "达·芬奇都曾帮帕乔利的书画几何插图，把会计史读出文艺复兴冒险感"
+        }
+      ],
+      "discussion_prompt": "复式记账法的魔力在于「不信任人不会记错，而靠恒等式让错误自己跳出来」。在你管理的业务或数据系统里，有没有类似的「左右互验恒等式」？",
+      "connections": [
+        { "target": "phys-03", "bridge": "复式记账的借贷守恒与诺特定理的能量守恒共享同一底层直觉：系统内没有凭空产生或凭空消失的流。" },
+        { "target": "sys-03", "bridge": "Git 的哈希链快照与复式记账一样，用严密的数据结构约束替代脆弱的人工自觉，让篡改与差错无处遁形。" }
+      ]
+    },
+    {
+      "id": "econ-02",
+      "curation_stage": "seed",
+      "title": "博弈论、机制设计与维克里拍卖",
+      "title_en": "Game Theory & Vickrey Mechanism Design",
+      "motif": "让诚实成为数学上的最优解",
+      "why_beautiful": "博弈论（纳什均衡、囚徒困境）冷静揭示了「人人理性反而锁死双输」的困境，也通过阿克塞尔罗德的计算机锦标赛证明：只要把一次性博弈拉长成重复博弈，简单清晰、善良且可反击的「以牙还牙 (Tit-for-Tat)」就会战胜狡诈算计。而被称为「逆向博弈论」的机制设计更惊艳——维克里只需改一行拍卖规则（出价最高者赢，但只付「第二高的出价」），瞬间瓦解压价试探，让「老实报出心里真实估值」成为每个人严格占优的最佳策略。",
+      "contrast": "动手推演对比「第一价格密封拍卖（买家必须痛苦猜测别人出多少、故意压低真实报价）」与「维克里二价密封拍卖（无论对手怎么出，报真实心理价永远最划算）」——五分钟亲手体会四两拨千斤的规则之美。",
+      "figures": ["约翰·纳什 (John Nash)", "罗伯特·阿克塞尔罗德 (Robert Axelrod)", "威廉·维克里 (William Vickrey)", "埃尔文·罗斯 (Alvin Roth)"],
+      "concepts": ["纳什均衡与囚徒困境", "重复博弈与合作演化", "激励相容 (Incentive Compatibility)", "维克里二价拍卖与肾脏配对"],
+      "keywords": ["game theory", "mechanism design", "Vickrey auction", "Axelrod", "Evolution of Trust"],
+      "entry_points": [
+        {
+          "type": "interactive",
+          "title": "Nicky Case 互动网页《信任的进化 (The Evolution of Trust)》",
+          "note": "强烈建议亲手玩一遍（约 20 分钟），直观看见规则和误解率如何瞬间决定合作兴衰"
+        }
+      ],
+      "discussion_prompt": "平庸规则靠贴标语呼吁大家「讲格局、别内卷」，顶级机制设计则悄悄改一行规则让「诚实与合作变成对自己最划算的选择」。你见过最精妙的规则设计是什么？",
+      "connections": [
+        { "target": "pol-01", "bridge": "麦迪逊用三权分立让野心对抗野心，与机制设计用激励相容让自利走向诚实，共享同一种不依赖圣人假设的理性现实主义。" },
+        { "target": "comp-03", "bridge": "公钥密码学与机制设计都在不预设完全信任的环境里，用严密结构凭空建出可验证的协作安全。" },
+        { "target": "psy-01", "bridge": "把卡尼曼的行为偏误纳入博弈论后，规则设计者不仅算理性收益，更算真实人类的损失厌恶与直觉捷径。" }
+      ]
+    },
+    {
+      "id": "econ-03",
+      "curation_stage": "seed",
+      "title": "自发秩序与开源公共品协作",
+      "title_en": "Spontaneous Order & Open-Source Commons",
+      "motif": "无中央总控的亿万人知识协同",
+      "why_beautiful": "世界上没有哪一个人能独自造出一支最普通的铅笔——伐木、石墨、黄铜、橡胶与远洋运输串联起全球成千上万语言不通的陌生人，哈耶克指出价格体系是一张无需中央命令的分布式信息压缩网。而互联网时代的 Linux 与 Wikipedia 更打破了「免费公共品必因搭便车而荒废」的旧预言：靠透明评审、开放协议与社区自治（呼应奥斯特罗姆对公共池塘资源治理的研究），全球陌生人自发建起了人类最庞大的公共基础设施。",
+      "contrast": "对比「由中心委员会闭门编纂、昂贵缓慢的传统封闭百科」与「靠开放编辑、版本回溯与社区规范运转的 Wikipedia」，再反思市场自发秩序在公共品与外部性失灵时为何仍需要社区治理与公共规则兜底。",
+      "figures": ["亚当·斯密 (Adam Smith)", "弗里德里希·哈耶克 (Friedrich Hayek)", "埃莉诺·奥斯特罗姆 (Elinor Ostrom)", "林纳斯·托瓦兹 (Linus Torvalds)"],
+      "concepts": ["自发秩序与地方性知识", "价格即信息信号", "大教堂与集市", "奥斯特罗姆公共资源自治原则"],
+      "keywords": ["spontaneous order", "Hayek", "Elinor Ostrom", "open source", "Linux", "Wikipedia"],
+      "entry_points": [
+        {
+          "type": "essay",
+          "title": "伦纳德·里德《铅笔的故事 (I, Pencil)》+ 奥斯特罗姆《公共事物的治理之道》八原则摘要",
+          "note": "两篇合看：既惊叹市场分布式协调的奇迹，也看见非营利社区自治的第三条道路"
+        }
+      ],
+      "discussion_prompt": "为什么「完全中心化指挥」和「彻底放任不管」都容易失败，反而是「极简公共协议 + 边缘自由协作（TCP/IP、开源社区、奥斯特罗姆自治）」屡屡创造奇迹？",
+      "connections": [
+        { "target": "sys-01", "bridge": "互联网窄腰协议把自由留给网络两端，与自发秩序让分散在亿万人脑中的地方性知识自由发挥完全同构。" },
+        { "target": "sys-03", "bridge": "Git 的分布式分支与合并机制，为开源社区的大规模异步协作提供了最关键的技术底座。" },
+        { "target": "bio-03", "bridge": "森林地下菌根网络与开源社区一样，打破了「非私即官」的二元想象，证明去中心化互惠协作在自然与人类社会同样强韧。" }
+      ]
+    }
+  ]
+}

@@ -53,16 +53,24 @@ def load_atlas_bundle() -> dict:
                 }
             )
 
-    # Unique undirected cross-domain / cross-motif bridge edges
-    seen_edges = set()
-    edges = []
+    # Unique undirected cross-domain / cross-motif reasoned bridge edges
+    edge_map: dict[tuple[str, str], dict] = {}
     for e in entries:
-        for target in e["connections"]:
+        for conn in e["connections"]:
+            target = conn["target"]
+            reason = conn["bridge"]
             if target in entry_ids and target != e["id"]:
                 pair = tuple(sorted((e["id"], target)))
-                if pair not in seen_edges:
-                    seen_edges.add(pair)
-                    edges.append({"source": pair[0], "target": pair[1]})
+                if pair not in edge_map:
+                    edge_map[pair] = {
+                        "source": pair[0],
+                        "target": pair[1],
+                        "bridges": [reason],
+                    }
+                elif reason not in edge_map[pair]["bridges"]:
+                    edge_map[pair]["bridges"].append(reason)
+
+    edges = list(edge_map.values())
 
     return {
         "version": index.get("version", "1.0.0"),
@@ -388,6 +396,27 @@ HTML_TEMPLATE = r"""<!doctype html>
     background: var(--surface-subtle); border-left: 3px solid var(--c-math-physics-info);
     font-size: 13px; line-height: 1.72; color: var(--text-primary);
   }
+  .contrast-box {
+    padding: 12px 14px; border-radius: 10px;
+    background: var(--surface-subtle); border: 1px solid var(--border);
+    font-size: 12.5px; line-height: 1.66; color: var(--text-primary);
+  }
+  .contrast-head {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    color: var(--text-muted); margin-bottom: 5px;
+  }
+  .stage-tag {
+    font-size: 10.5px; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface-subtle); color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .stage-tag.curated {
+    background: rgba(212, 155, 39, 0.14); border-color: rgba(212, 155, 39, 0.45);
+    color: var(--text-primary); font-weight: 600;
+  }
+  .bridge-reason {
+    font-size: 11.5px; color: var(--text-secondary); line-height: 1.52; margin-top: 4px;
+  }
   .sec-label {
     font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase;
     color: var(--text-muted); margin-bottom: 8px; font-weight: 700;
@@ -613,13 +642,32 @@ HTML_TEMPLATE = r"""<!doctype html>
     const domainMap = Object.fromEntries(DATA.domains.map(d => [d.id, d]));
     const entryMap = Object.fromEntries(DATA.entries.map(e => [e.id, e]));
 
-    // Build bidirectional adjacency (true Obsidian backlinks!)
+    // Build bidirectional reasoned adjacency (true Obsidian backlinks with concrete reasons!)
     const adj = {};
+    const bridgeReasonMap = {};
     DATA.entries.forEach(e => { adj[e.id] = new Set(); });
     DATA.edges.forEach(ed => {
       adj[ed.source].add(ed.target);
       adj[ed.target].add(ed.source);
+      const k = ed.source + "|" + ed.target;
+      bridgeReasonMap[k] = ed.bridges[0] || "";
     });
+    // Prefer entry's own authored outgoing bridge text when present
+    DATA.entries.forEach(e => {
+      (e.connections || []).forEach(c => {
+        if (c && c.target && c.bridge) {
+          bridgeReasonMap[e.id + "->" + c.target] = c.bridge;
+        }
+      });
+    });
+    function getBridgeReason(fromId, toId) {
+      if (bridgeReasonMap[fromId + "->" + toId]) return bridgeReasonMap[fromId + "->" + toId];
+      if (bridgeReasonMap[toId + "->" + fromId]) return bridgeReasonMap[toId + "->" + fromId];
+      const k = [fromId, toId].sort().join("|");
+      return bridgeReasonMap[k] || "";
+    }
+    document.getElementById("brand-sub").textContent =
+      `${DATA.categories.length} 板块 · ${DATA.domains.length} 领域 · ${DATA.entries.length} 母题`;
 
     // App State (Scheme B Light by default!)
     let theme = "light";
@@ -1078,7 +1126,8 @@ HTML_TEMPLATE = r"""<!doctype html>
         const isPrimary = primary && primary.kind === "motif" && primary.id === e.id;
         const isNeighbor = hasFocus && litMotifs.has(e.id) && !isPrimary;
         const isDim = dimMode && !litMotifs.has(e.id);
-        const isUnlocked = state.progress[e.id] && state.progress[e.id].status === "unlocked";
+        const stVal = state.progress[e.id]?.status;
+        const isUnlocked = stVal === "experienced" || stVal === "internalized" || stVal === "unlocked";
 
         if (isPrimary) {
           ctx.beginPath(); ctx.arc(nd.x, nd.y, 15.5, 0, Math.PI * 2);
@@ -1281,12 +1330,16 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       const pal = PALETTES[theme];
       const col = pal.cats[e.category_id];
-      drawerEyebrow.innerHTML = `<span class="dot" style="background:${col}"></span><span>${esc(e.category_name)} · ${esc(e.domain_name)}</span>`;
+      const stageBadge = e.curation_stage === "curated"
+        ? '<span class="stage-tag curated">已亲验策展</span>'
+        : '<span class="stage-tag">起点坐标 · seed</span>';
+      drawerEyebrow.innerHTML = `<span class="dot" style="background:${col}"></span><span>${esc(e.category_name)} · ${esc(e.domain_name)}</span>${stageBadge}`;
 
       const prog = state.progress[eid];
-      const statusHtml = prog ? `
+      const stLabels = { glimpsed: "已初见", experienced: "已亲验对照", internalized: "已内化评判", unlocked: "已修习" };
+      const statusHtml = (prog && prog.status && prog.status !== "unseen") ? `
         <div class="status-banner">
-          <span><strong>${prog.status === "unlocked" ? "★ 已点亮成就" : "状态：" + esc(prog.status)}</strong>${prog.unlocked_at ? " · " + esc(prog.unlocked_at.slice(0,10)) : ""}</span>
+          <span><strong>${esc(stLabels[prog.status] || prog.status)}</strong>${prog.updated_at ? " · " + esc(prog.updated_at.slice(0,10)) : ""}</span>
           ${prog.note ? `<span style="color:var(--text-secondary)">「${esc(prog.note)}」</span>` : ""}
         </div>` : "";
 
@@ -1304,14 +1357,16 @@ HTML_TEMPLATE = r"""<!doctype html>
       const bridgeHtml = neighbors.map(nid => {
         const ce = entryMap[nid];
         const ccol = pal.cats[ce.category_id];
+        const reason = getBridgeReason(eid, nid);
         return `
-          <div class="bridge-item" data-jump="${esc(nid)}">
-            <span class="dot" style="background:${ccol}"></span>
+          <div class="bridge-item" data-jump="${esc(nid)}" style="align-items:flex-start;">
+            <span class="dot" style="background:${ccol};margin-top:5px;"></span>
             <div class="bridge-body">
               <div class="bridge-title">${esc(ce.title)}</div>
               <div class="bridge-meta">${esc(ce.domain_name)} · ${esc(ce.motif)}</div>
+              ${reason ? `<div class="bridge-reason">${esc(reason)}</div>` : ""}
             </div>
-            <span class="bridge-arrow">→</span>
+            <span class="bridge-arrow" style="margin-top:2px;">→</span>
           </div>`;
       }).join("");
 
@@ -1325,6 +1380,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         </div>
         ${statusHtml}
         <div class="why-box" style="border-left-color:${col}">${esc(e.why_beautiful)}</div>
+        ${e.contrast ? `<div class="contrast-box"><div class="contrast-head">对照练习 · 辨别高下</div>${esc(e.contrast)}</div>` : ""}
         <div>
           <div class="sec-label">代表人物与核心概念</div>
           <div class="figures">${esc(e.figures.join(" · "))}</div>
@@ -1334,9 +1390,9 @@ HTML_TEMPLATE = r"""<!doctype html>
           <div class="sec-label">亲身体验入口</div>
           <div class="ep-list">${epHtml}</div>
         </div>
-        <div class="prompt-box"><strong>启发思考：</strong>${esc(e.discussion_prompt)}</div>
+        <div class="prompt-box"><strong>思考引子：</strong>${esc(e.discussion_prompt)}</div>
         <div>
-          <div class="sec-label">跨界连线（点击飞跃跳转 · 共 ${neighbors.length} 条）</div>
+          <div class="sec-label">跨界连线与呼应理由（点击飞跃 · 共 ${neighbors.length} 条）</div>
           <div class="bridges">${bridgeHtml}</div>
         </div>
       `;
@@ -1663,7 +1719,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         const map = parsed.entries || parsed;
         if (typeof map !== "object") return;
         state.progress = map;
-        const unlocked = Object.values(map).filter(v => v && v.status === "unlocked").length;
+        const unlocked = Object.values(map).filter(v => v && (v.status === "experienced" || v.status === "internalized" || v.status === "unlocked")).length;
         document.getElementById("progress-count").textContent = `${unlocked}/${DATA.entries.length}`;
         document.getElementById("progress-pill").classList.add("visible");
         if (state.view === "table") renderTable();

@@ -4,127 +4,163 @@
   "category_id": "visual-spatial-sound",
   "name": "音乐",
   "name_en": "Music",
-  "tagline": "时间的建筑：用频率、节奏、复调与沉默雕刻流动的情感",
+  "tagline": "时间的建筑：横跨复调精密、印度循环、西非复节奏与东方余韵",
   "entries": [
     {
       "id": "mus-01",
+      "curation_stage": "seed",
       "title": "巴赫复调与《哥德堡变奏曲》",
       "title_en": "Bach's Counterpoint & Goldberg Variations",
       "motif": "精密的神性",
-      "why_beautiful": "从一首安静如摇篮曲的咏叹调出发，沿着同一条 32 小节低音骨架展开 30 首风格迥异的变奏，每逢三的倍数便嵌入递增音程的卡农，最后原样回到开头的咏叹调——理性精密到极致，反而生出最深沉的温柔。",
+      "why_beautiful": "从一首安静如摇篮曲的咏叹调出发，巴赫用同一条 32 小节低音骨架生出 30 首性格迥异的变奏——既有欢快舞曲、也有深沉如祈祷的第 25 变奏，更每逢三的倍数就嵌入音程递增（一度、二度…直至九度）的严密卡农，最后原封不动回到开头的咏叹调。理性架构精密到像星象仪，却生出了最深沉的人间温柔。",
+      "contrast": "直接对比格伦·古尔德 1955 年录音（23 岁，飞扬清脆、像刀锋般锐利）与 1981 年录音（49 岁，沉静缓慢、仿佛历尽沧桑后的深呼吸）的同一首开头 Aria——三分钟听懂什么叫「演奏诠释的品味差别」。",
       "figures": ["约翰·塞巴斯蒂安·巴赫 (J. S. Bach)", "格伦·古尔德 (Glenn Gould)"],
-      "concepts": ["复调对位 (Counterpoint)", "卡农 (Canon)", "变奏结构", "理性与神性"],
-      "keywords": ["Bach", "Goldberg Variations", "counterpoint", "Glenn Gould"],
+      "concepts": ["复调对位 (Counterpoint)", "递增音程卡农", "低音变奏骨架", "回环结构"],
+      "keywords": ["Bach", "Goldberg Variations", "Glenn Gould", "counterpoint"],
       "entry_points": [
         {
           "type": "music",
-          "title": "古尔德 1981 年录音版《哥德堡变奏曲》开头 Aria 与尾声 Aria da Capo",
-          "note": "对比古尔德 1955 年（23 岁飞扬清脆）与 1981 年（49 岁沉静深邃）两个版本，感受时间在音乐里的沉淀"
+          "title": "古尔德 1955 版 vs 1981 版《哥德堡变奏曲》Aria（各约 2～3 分钟）",
+          "note": "同一个曲谱、同一个演奏家，隔着 26 年的人生，听感竟截然不同"
         },
         {
           "type": "music",
           "title": "巴赫《第一号无伴奏大提琴组曲》前奏曲 (BWV 1007)",
-          "note": "仅一把大提琴、不到三分钟，却像一缕清泉流过整个房间"
+          "note": "仅一把单旋律大提琴，却靠分解和弦在听者脑中撑出多声部立体和声"
         }
       ],
-      "discussion_prompt": "同样一首开头咏叹调，在经历 30 首变奏之后再原封不动弹一遍，听者的心境已完全不同——为什么「回到起点却不再是起点」的回环结构总这么催泪？",
-      "connections": ["math-01", "math-02", "eng-01"]
+      "discussion_prompt": "听完 30 首变奏再原封不动听一遍开头的咏叹调，明明音符一模一样，感受却完全不同——经历过变化之后的「回到原点」，为什么总比从未出发更动人？",
+      "connections": [
+        { "target": "math-01", "bridge": "从极简低音出发衍生出全部宇宙再优雅归零，与欧拉恒等式旋转半周归于平衡的结构美感隔空呼应。" },
+        { "target": "math-02", "bridge": "巴赫卡农里的倒影、逆行与音程平移，本质上是在时间维度里操作群论的对称变换。" },
+        { "target": "eng-01", "bridge": "旅行者号金唱片一口气收录了三首巴赫，天文学家刘易斯·托马斯曾打趣说：把全部巴赫发往太空，多少有点像人类在向外星人吹牛。" }
+      ]
     },
     {
       "id": "mus-02",
+      "curation_stage": "seed",
       "title": "贝多芬晚期弦乐四重奏",
       "title_en": "Beethoven's Late String Quartets",
-      "motif": "超越悲欢的独白",
-      "why_beautiful": "完全失聪、病痛缠身的晚年，贝多芬不再写给喧嚣的音乐厅，只用四把提琴进行灵魂深处的对话——既有撕裂般的痛楚与幽默，也有像《感恩圣歌》那样仿佛悬停在尘世之上的纯粹宁静。",
+      "motif": "超越悲欢的内省独白",
+      "why_beautiful": "彻底失聪、病痛缠身的生命最后三年，贝多芬不再写给宏大音乐厅里的掌声，只留给四把提琴进行灵魂深处的私密对话。第 15 号四重奏 Op.132 第三乐章《大病初愈的感恩圣歌》，用古老的利底亚调式缓缓拉出几乎失重般的宁静，随后又骤然迸发新生的欢跃——那是穿越苦难之后、超越英雄姿态的澄澈。",
+      "contrast": "对比贝多芬中期的《第五命运交响曲》（外放、戏剧化、与命运正面搏斗的英雄叙事）与晚期 Op.132 第三乐章（内敛、几乎停驻时间的灵性独白）——体会伟大创作者晚年「剥掉表演感」的蜕变。",
       "figures": ["路德维希·范·贝多芬 (Ludwig van Beethoven)"],
-      "concepts": ["弦乐四重奏", "晚期风格 (Late Style)", "动机发展", "超越苦难"],
-      "keywords": ["Beethoven", "late string quartets", "Op.131", "Op.132"],
+      "concepts": ["弦乐四重奏", "晚期风格 (Late Style)", "利底亚调式", "赋格与内省"],
+      "keywords": ["Beethoven", "late string quartets", "Op.132", "Op.131"],
       "entry_points": [
         {
           "type": "music",
-          "title": "贝多芬第 15 号弦乐四重奏 Op.132 第三乐章（大病初愈的感恩圣歌）",
-          "note": "选一个安静的夜晚闭眼听前 6 分钟，体验音乐如何让人忘掉重力的存在"
-        },
-        {
-          "type": "music",
-          "title": "贝多芬第 14 号弦乐四重奏 Op.131 第一乐章（赋格）",
-          "note": "舒伯特临终前五天特意请朋友在床边为他演奏这首曲子，听完感叹「在这之后，我们还能写什么呢」"
+          "title": "贝多芬第 15 号弦乐四重奏 Op.132 第三乐章（Heiliger Dankgesang）",
+          "note": "选一个安静的夜晚闭眼听前 6 分钟，体验四把琴如何把空气拉成透明的圣殿"
         }
       ],
-      "discussion_prompt": "很多人熟悉《命运》和《欢乐颂》里的英雄气概，但贝多芬晚年反而走向了极其私密的内省——伟大的创作者在巅峰之后往往选择「往里走」，你怎么理解这种转变？",
-      "connections": ["lit-05", "phil-03", "film-02"]
+      "discussion_prompt": "早期作品往往渴望证明自己、打动全场，晚期大师却常常收回到只跟自己对话——你更容易被「全力爆发的力量」还是「收住锋芒后的静水深流」打动？",
+      "connections": [
+        { "target": "lit-04", "bridge": "与托尔斯泰晚年《伊凡·伊里奇之死》一样，都是在剥离尘世喧嚣与虚荣后，直面生命最本质的脆弱与宽恕。" },
+        { "target": "film-02", "bridge": "塔可夫斯基的电影长镜头追求像音乐一样凝固内省的时间质感，晚年贝多芬四重奏正是这种精神的声学原型。" }
+      ]
     },
     {
       "id": "mus-03",
-      "title": "德彪西印象主义和声",
+      "curation_stage": "seed",
+      "title": "德彪西的音色光雾",
       "title_en": "Debussy's Musical Impressionism",
-      "motif": "声音里的光雾",
-      "why_beautiful": "德彪西打破古典音乐必须「紧张—解决」的叙事规矩，借用全音阶、东方五声音阶与浮动的和声色彩，让音符不再讲故事，而是像水雾、月光和风吹过海面一样在空气里扩散。",
+      "motif": "从线条叙事到色彩氛围",
+      "why_beautiful": "在巴黎世界博览会听完爪哇甘美兰 (Gamelan) 敲击乐团的空灵五声共鸣后，德彪西彻底松绑了西方古典音乐必须「紧张—解决」的线性因果法则。他借用全音阶、平行和弦与踏板泛音，让音符不再讲起承转合的故事，而是像清晨海面上的水雾、斑驳树影和月光一样漂浮扩散。",
+      "contrast": "对比莫扎特/贝多芬清晰如话剧台词的「主调旋律 + 功能和声推进」，与德彪西《月光》或《大海》里「模糊边界、纯靠音色与泛音营造空气感」的写法——听懂音乐如何从「雕塑」变成「光影」。",
       "figures": ["克洛德·德彪西 (Claude Debussy)", "莫里斯·拉威尔 (Maurice Ravel)"],
-      "concepts": ["全音阶与五声音阶", "和声色彩化", "印象主义音乐", "氛围营造"],
-      "keywords": ["Debussy", "Clair de Lune", "La Mer", "impressionism"],
+      "concepts": ["全音阶与五声音阶", "爪哇甘美兰启发", "和声色彩化", "氛围音乐先驱"],
+      "keywords": ["Debussy", "Clair de Lune", "La Mer", "Gamelan", "impressionism"],
       "entry_points": [
         {
           "type": "music",
-          "title": "德彪西《月光 (Clair de Lune)》与《亚麻色头发的少女》",
-          "note": "加起来不到 8 分钟，留意钢琴踏板如何把清脆音符融成一层朦胧月雾"
-        },
-        {
-          "type": "music",
-          "title": "交响素描《大海 (La Mer)》第一乐章：从黎明到正午的海上",
-          "note": "当年首版总谱封面就印着葛饰北斋《神奈川冲浪里》——听一听音乐里的浪花"
+          "title": "德彪西《月光 (Clair de Lune)》+《大海 (La Mer)》第一乐章",
+          "note": "留意钢琴踏板如何故意让不同音高在空气里微微重叠，像水彩在湿纸上自然晕开"
         }
       ],
-      "discussion_prompt": "古典交响乐常像结构严谨的戏剧，德彪西却像在画一阵风和一片雾——你更喜欢「有明确起承转合」的作品，还是「只营造一种空气与心境」的作品？",
-      "connections": ["art-03", "lit-01", "mus-04"]
+      "discussion_prompt": "德彪西受爪哇甘美兰和日本浮世绘启发，打破了欧洲统治三百年的功能性和声规则——你觉得「跨文化偷师」为什么比在原体系内死卷更容易打开新局面？",
+      "connections": [
+        { "target": "art-05", "bridge": "德彪西和莫奈在几乎同一时期的巴黎，一个用笔触、一个用和声，共同把「描绘物体」改写为「捕捉光线与空气」。" },
+        { "target": "mus-06", "bridge": "德彪西用踏板让余音在寂静里慢慢晕散的追求，与中国古琴依靠走手音和泛音营造余韵的美学异曲同工。" }
+      ]
     },
     {
       "id": "mus-04",
-      "title": "中国古琴与留白余韵",
-      "title_en": "Chinese Guqin & the Aesthetic of Resonance",
-      "motif": "希声之境",
-      "why_beautiful": "音量轻到只适合三两知音静坐聆听，古琴最动人的往往不是拨响的那一下，而是手指在七根弦上走音、吟猱拉出的悠长余韵，以及音与音之间听得见呼吸的空白——「大音希声」。",
-      "figures": ["伯牙与钟子期（传说）", "嵇康", "管平湖"],
-      "concepts": ["散音/泛音/按音（天地人）", "走手音与吟猱", "减字谱", "清微淡远"],
-      "keywords": ["Guqin", "Flowing Water", "Guan Pinghu", "negative space"],
+      "curation_stage": "seed",
+      "title": "印度古典音乐拉格与塔拉循环",
+      "title_en": "Indian Classical Music: Raga & Tala",
+      "motif": "没有终点的螺旋时间与情绪宇宙",
+      "why_beautiful": "与西方古典音乐严格按总谱从头演到尾、追求直线式高潮不同，印度古典音乐建在两根惊人的支柱上：拉格 (Raga) 是一套与一天不同时辰、四季心境对应的音阶与滑音情绪规则，塔拉 (Tala) 则是可长达 7 拍、10 拍、16 拍的循环节拍轮。演奏家从无节拍的冥想式独奏 (Alap) 缓缓苏醒，与塔布拉鼓手在复杂循环里即兴角力、一次次精准撞回第一拍 (Sam)——那种精准归位的瞬间爆发力令人浑身起鸡皮疙瘩。",
+      "contrast": "对比西方交响乐的「线性起承转合（起点→高潮→结束）」与拉维·香卡西塔琴演奏的「循环螺旋（围绕一个持续低音 Drone 不断层层盘旋加速，每次绕回 Sam 重拍都像一道闪电）」——耳朵会突然打开一套全新的时间观。",
+      "figures": ["拉维·香卡 (Ravi Shankar)", "扎基尔·侯赛因 (Zakir Hussain)", "哈里普拉萨德·乔拉西亚 (Hariprasad Chaurasia)"],
+      "concepts": ["拉格 (Raga) 时辰情绪", "塔拉 (Tala) 循环节拍与 Sam 归位", "微分音滑音 (Meend)", "持续低音 (Tanpura Drone)"],
+      "keywords": ["Raga", "Tala", "Indian classical music", "Ravi Shankar", "sitar", "tabla"],
       "entry_points": [
         {
           "type": "music",
-          "title": "管平湖演奏《流水》（收录于旅行者号金唱片版本）",
-          "note": "7 分钟，听中段滚拂技法如何仅靠七根弦模拟出清泉、奔瀑与松风"
-        },
-        {
-          "type": "music",
-          "title": "《平沙落雁》或《潇湘水云》",
-          "note": "泡一杯茶关掉手机听一遍，留意余音消散进寂静里的那一两秒"
+          "title": "Ravi Shankar《Raga Bhimpalasi》或 Zakir Hussain 塔布拉鼓独奏现场（听 10 分钟）",
+          "note": "注意听西塔琴和塔布拉鼓在看似即兴分道扬镳的复杂拍子里，如何在几拍之后分毫不差地同时落回重拍 Sam"
         }
       ],
-      "discussion_prompt": "西方乐器多追求更响亮、更精准的十二平均律，古琴却刻意保持低音量、把最美的表现力藏在滑音和余韵里——这种「给安静留席位」的美感在今天是不是格外稀缺？",
-      "connections": ["art-01", "eng-01", "phil-01"]
+      "discussion_prompt": "印度古典音乐甚至规定某些拉格只适合黎明听、某些只适合深夜或季风季听——如果音乐与时间、天气绑定，而不是随时随地刷算法歌单，聆听体验会发生什么变化？",
+      "connections": [
+        { "target": "math-06", "bridge": "印度塔拉把长达十几拍的非对称周期拆解、错位再精准归零的计算直觉，与印度深厚的数论和离散数学传统同源。" },
+        { "target": "mus-05", "bridge": "拉格框架下的即兴自由，在 1960 年代直接启发了约翰·科尔特兰等调式爵士大师，打通了印度古典与现代爵士。" }
+      ]
     },
     {
       "id": "mus-05",
-      "title": "调式爵士与《Kind of Blue》",
-      "title_en": "Modal Jazz & Kind of Blue",
-      "motif": "约束下的即兴",
-      "why_beautiful": "1959 年纽约录音棚里，Miles Davis 没有给乐手完整乐谱，只发了几张写着音阶与情绪草图的纸片，几乎一遍录成爵士史最畅销的专辑——当繁复和弦规则被拿掉，五位大师的即时倾听与克制呼应绽放出惊人的松弛之美。",
-      "figures": ["迈尔斯·戴维斯 (Miles Davis)", "比尔·埃文斯 (Bill Evans)", "约翰·科尔特兰 (John Coltrane)"],
-      "concepts": ["调式爵士 (Modal Jazz)", "即兴对话", "空间感与克制", "一次性录音的当下性"],
-      "keywords": ["Kind of Blue", "Miles Davis", "Bill Evans", "improvisation"],
+      "curation_stage": "seed",
+      "title": "西非复节奏与《Kind of Blue》的即兴呼吸",
+      "title_en": "West African Polyrhythm & Modal Jazz",
+      "motif": "多条时间线交织与当下即兴",
+      "why_beautiful": "欧美古典音乐把和声推到了顶峰，而西非传统鼓乐（如约鲁巴、埃维与曼丁哥鼓群）则把「节奏」做成了立体建筑：三拍子与二拍子、十二拍与四拍同时叠加错位（复节奏 Polyrhythm），每面鼓各走一条时间线，合起来却咬合出令人身体不由自主律动的张力。这套节奏血脉跨越大西洋催生了蓝调、爵士与现代流行乐；到 1959 年 Miles Davis 录制《Kind of Blue》时，仅凭几张音阶草图一遍录成，把极简边界下的即时倾听推上了高峰。",
+      "contrast": "先听一段西非埃维 (Ewe) 鼓乐或 Tony Allen 的 Afrobeat（体会 3 对 2 复节奏里「每一层都在错位又严丝合缝」的张力），再听一段死板僵硬的 4/4 电脑量化鼓点，最后接上《Kind of Blue》的《So What》——瞬间听懂什么叫「活的律动 (Groove)」。",
+      "figures": ["西非传统格里奥与鼓乐大师", "费拉·库蒂与托尼·艾伦 (Fela Kuti & Tony Allen)", "迈尔斯·戴维斯 (Miles Davis)", "比尔·埃文斯 (Bill Evans)"],
+      "concepts": ["复节奏 (Polyrhythm / 3-against-2)", "律动与微时差 (Microtiming)", "调式爵士 (Modal Jazz)", "即时倾听与呼应 (Call and Response)"],
+      "keywords": ["West African polyrhythm", "Afrobeat", "Kind of Blue", "Miles Davis", "improvisation"],
+      "entry_points": [
+        {
+          "type": "video",
+          "title": "TED-Ed：A different way to visualize rhythm（用几何多边形看懂西非与古巴复节奏，5 分钟）",
+          "note": "看三角形、正方形和五边形在同一个圆盘上旋转，立刻听懂为什么非洲复节奏如此迷人"
+        },
+        {
+          "type": "music",
+          "title": "Tony Allen / Fela Kuti《Zombie》前奏鼓律 + Miles Davis《So What》",
+          "note": "一边感受非洲复节奏的炽热脉动，一边感受调式爵士的松弛呼吸"
+        }
+      ],
+      "discussion_prompt": "复节奏的美不在于所有人齐步走同一个节拍，而在于「每个人走着不同周期，却共享同一个隐形底座并彼此倾听」——这像不像最理想的跨职能协作？",
+      "connections": [
+        { "target": "art-04", "bridge": "与贝宁青铜重塑现代视觉艺术平行，西非复节奏与呼应唱法彻底重写了 20 世纪全人类的听觉语法。" },
+        { "target": "mus-04", "bridge": "西非循环复节奏、印度塔拉与调式爵士共同证明：脱离固定纸面总谱、在严格约束内即时生成，能爆发出不可复制的生命力。" },
+        { "target": "art-06", "bridge": "爵士即兴和布列松街头抓拍一样，都把「不可重来的当下」本身当作艺术媒介。" }
+      ]
+    },
+    {
+      "id": "mus-06",
+      "curation_stage": "seed",
+      "title": "中国古琴的余韵与走手音",
+      "title_en": "Chinese Guqin & the Aesthetic of Resonance",
+      "motif": "音散之后才开始的听觉",
+      "why_beautiful": "古琴音量小到几乎拒绝广场与大剧场，只为三两知音或独坐抚听。它最惊人的设计不是拨响的那一刹那，而是拨弦之后左手继续在七根弦上滑行、揉按拉出的绵长「走手音」与泛音——音符在衰减消散的边缘反而生出山风、流水与叹息，连沉默本身都成了旋律的一部分。",
+      "contrast": "对比钢琴按下琴键后音高固定不变、靠连续密集音符推进，与古琴《流水》里「拨一下弦、靠左手滑动走出三四个弯转余音」——听懂线性雕塑与音高微变的区别。",
+      "figures": ["伯牙（传说）", "嵇康", "管平湖"],
+      "concepts": ["散音/泛音/按音", "走手音与吟猱", "减字谱（只记指法留白节奏）", "清微淡远"],
+      "keywords": ["Guqin", "Flowing Water", "Guan Pinghu", "resonance"],
       "entry_points": [
         {
           "type": "music",
-          "title": "《Kind of Blue》开篇曲《So What》与《Blue in Green》",
-          "note": "下班路上或深夜听，注意 Bill Evans 的钢琴和 Miles Davis 的弱音小号如何互相留空"
-        },
-        {
-          "type": "article",
-          "title": "Bill Evans 为《Kind of Blue》亲笔写的唱片内页说明",
-          "note": "他把这张专辑的即兴精神比作日本水墨画：一笔落纸不能修改，错不得，只能顺势而成"
+          "title": "管平湖演奏《流水》（旅行者号金唱片版本，7 分钟）",
+          "note": "听到中段滚拂技法，七根弦竟能模拟出清泉涓流到飞瀑奔泻的全部水态"
         }
       ],
-      "discussion_prompt": "Bill Evans 把这张爵士神专比作日本水墨画——「给出一小套极简边界，剩下的交给高手的临场呼吸」。团队协作里最好的状态，是不是也有点像这样？",
-      "connections": ["art-04", "life-04", "des-05"]
+      "discussion_prompt": "古琴的「减字谱」只记左手按哪、右手怎么拨，却故意不标死每个音精确占几拍，把呼吸节奏留给弹琴人当下的心境——给执行者留出呼吸空间，什么时候比事无巨细写死 SOP 更好？",
+      "connections": [
+        { "target": "mus-03", "bridge": "古琴靠滑音余韵让声音融进寂静，与德彪西借踏板模糊音符边界营造空气感有着奇妙共鸣。" },
+        { "target": "eng-01", "bridge": "1977 年旅行者号金唱片选择管平湖的《流水》代表东方音乐飞向星际，让千年「高山流水遇知音」的故事延伸到了宇宙尺度。" }
+      ]
     }
   ]
 }

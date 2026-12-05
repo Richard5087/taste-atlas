@@ -4,127 +4,85 @@
   "category_id": "design-craft",
   "name": "工业与产品设计",
   "name_en": "Industrial & Product Design",
-  "tagline": "少即是多，润物无声：让功能、材料与人的直觉浑然一体",
+  "tagline": "实用、诚实与约束下的巧思：让日常器物顺手而有尊严",
   "entries": [
     {
       "id": "des-01",
-      "title": "包豪斯与形式追随功能",
-      "title_en": "Bauhaus & Form Follows Function",
-      "motif": "现代设计之源",
-      "why_beautiful": "虽然只存续了短短十四年，这所德国学校却拆掉了纯艺术与工业手工艺之间的高墙——钢管悬臂椅、几何台灯、无衬线排版，今天你家里几乎每一样简洁好用的现代器物，都能追溯到包豪斯的基因。",
-      "figures": ["瓦尔特·格罗皮乌斯 (Walter Gropius)", "密斯·凡·德·罗 (Mies van der Rohe)", "马塞尔·布劳耶 (Marcel Breuer)"],
-      "concepts": ["形式追随功能", "忠于材料", "艺术与技术的新统一", "标准化与大众美"],
-      "keywords": ["Bauhaus", "modernism", "Wassily chair", "functionalism"],
+      "curation_stage": "seed",
+      "title": "包豪斯与迪特·拉姆斯的克制传统",
+      "title_en": "Bauhaus & Dieter Rams's Restraint",
+      "motif": "少但更好与诚实设计",
+      "why_beautiful": "从 1919 年德国包豪斯拆掉纯艺术与工业制造的高墙（瓦西里钢管椅、华根菲尔德台灯），到迪特·拉姆斯在博朗四十年践行的「少，但更好 (Less, but better)」——这一脉现代主义传统教会产品界：好的器物不是炫耀设计师自我的雕塑，而是像得体的管家退到背景里，用诚实材料、清晰层级与克制形态默默服务使用者。",
+      "contrast": "把博朗 T3 口袋收音机 / ET66 计算器与同时代堆满仿木纹塑料、亮晶晶假镀铬饰条的廉价家电并排看，再审视拉姆斯《好设计十原则》——同时也要警惕后世把这套传统庸俗化为「千篇一律的性冷淡白盒子」。",
+      "figures": ["瓦尔特·格罗皮乌斯 (Walter Gropius)", "迪特·拉姆斯 (Dieter Rams)", "乔纳森·艾夫 (Jony Ive)"],
+      "concepts": ["形式追随功能", "少但更好", "诚实设计", "不言自明的可理解性"],
+      "keywords": ["Bauhaus", "Dieter Rams", "Braun", "industrial design"],
       "entry_points": [
         {
-          "type": "artwork",
-          "title": "赏析三件包豪斯标志作品：瓦西里钢管椅、华根菲尔德台灯、玛丽安·布兰特茶壶",
-          "note": "看一百年前的设计放到今天的客厅里，为什么依然一点都不过时"
-        },
-        {
-          "type": "video",
-          "title": "纪录片《百年包豪斯》(Bauhaus Spirit) 第一集",
-          "note": "了解这群年轻人如何把学校办成一场改变日常生活的审美实验"
+          "type": "film",
+          "title": "纪录片《Rams》(Gary Hustwit，74 分钟) + 精读《好设计十原则》",
+          "note": "听八十多岁的拉姆斯冷静批判消费主义的「视觉噪音」，反思什么是真正耐用的好物"
         }
       ],
-      "discussion_prompt": "包豪斯相信好设计不该只属于宫殿里的贵族，而应该通过工业化走进普通人的日常。你手边哪一件几十块到几百块的日常器物，最能让你感到「真好用又好看」？",
-      "connections": ["des-02", "typo-01", "arch-04"]
+      "discussion_prompt": "包豪斯与拉姆斯开创了极简功能主义，但如今「极简白灰风」本身也成了泛滥的懒人模板。怎么分辨「真正克制的好设计」和「偷懒的性冷淡风」？",
+      "connections": [
+        { "target": "lit-05", "bridge": "拉姆斯的「少，但更好」与卡尔维诺推崇的文学「轻盈与精确」共享同一种删去噪音的审美纪律。" },
+        { "target": "sys-01", "bridge": "Unix 小工具「只做一件事并做好」的克制哲学，与博朗电器上每一个旋钮都各司其职的设计直觉完全同构。" },
+        { "target": "typo-01", "bridge": "包豪斯排版实验直接孕育了战后瑞士国际主义网格系统，把功能清晰带进了平面信息世界。" }
+      ]
     },
     {
       "id": "des-02",
-      "title": "迪特·拉姆斯与「好设计十原则」",
-      "title_en": "Dieter Rams & Ten Principles of Good Design",
-      "motif": "少即是多",
-      "why_beautiful": "在博朗 (Braun) 工作的四十年里，迪特·拉姆斯提出「少，但更好 (Less, but better)」——好的设计是诚实的、谦逊的、不喧宾夺主的，像一位得体的管家退到背景里，把舞台留给使用它的人。",
-      "figures": ["迪特·拉姆斯 (Dieter Rams)", "乔纳森·艾夫 (Jony Ive)"],
-      "concepts": ["好设计十原则", "少但更好", "诚实设计", "不言自明的可理解性"],
-      "keywords": ["Dieter Rams", "Braun", "Less but better", "industrial design"],
+      "curation_stage": "seed",
+      "title": "柳宗悦民艺与日用器物的尊严",
+      "title_en": "Sōetsu Yanagi & Mingei Folk Craft",
+      "motif": "无名之手与用之美",
+      "why_beautiful": "当美术馆只膜拜署名大师的昂贵孤品时，柳宗悦在市集粗陶饭碗、蓝染粗布和农家竹篮里发现了另一种截然不同的崇高——「用之美」。这些器物并非为博取掌声而作，而是无名工匠在成千上万次重复劳作中，顺应手感、重心与耐用性自然长出的健康之美；其子柳宗理后来把这套哲学带入现代工业，画图前先亲手捏石膏模试手感。",
+      "contrast": "对比「拍照极出片但倒水必洒、握着硌手的网红设计师水壶」与柳宗理不锈钢水壶/老民艺陶碗（重心稳、倒水断水干脆、用十年反而越用越顺手）——体会「供着看的美」与「天天用出来的美」的分水岭。",
+      "figures": ["柳宗悦 (Sōetsu Yanagi)", "柳宗理 (Sori Yanagi)"],
+      "concepts": ["用之美", "无名工匠", "民艺 (Mingei)", "手感优先于图纸"],
+      "keywords": ["Mingei", "Yanagi", "Sori Yanagi", "everyday objects"],
       "entry_points": [
         {
-          "type": "article",
-          "title": "精读迪特·拉姆斯《好设计十原则》+ 对比博朗经典收音机/计算器与早期 iPod/iPhone",
-          "note": "5 分钟看完十条原则，再对照实物图，一秒看懂当代消费电子美学的源头"
-        },
-        {
-          "type": "film",
-          "title": "纪录片《Rams》(Gary Hustwit 执导，74 分钟)",
-          "note": "听八十多岁的拉姆斯在自家极简花园里谈为什么世界充斥着太多「不必要的噪音」"
+          "type": "book",
+          "title": "《民艺论》或《工艺之道》（柳宗悦）关于「井户茶碗」一节",
+          "note": "看原本是朝鲜农家粗饭碗的器物，如何凭毫无造作的健康气息压倒无数宫廷名瓷"
         }
       ],
-      "discussion_prompt": "拉姆斯说「好的设计是尽可能少的设计，因为这样才能回到纯净、回到简单」。如果用他的十条原则挑剔一款你每天都在用的 App，哪一条最容易不及格？",
-      "connections": ["des-01", "sys-01", "craft-01"]
+      "discussion_prompt": "柳宗悦认为「一旦工匠开始拼命想着『我要做一件艺术品』，作品反而容易扭捏做作」。你见过哪些因为过度用力证明自己而变味的作品？",
+      "connections": [
+        { "target": "art-05", "bridge": "江户浮世绘最初也是市井无名雕版工印制的日常便宜货，却与民艺一样因摆脱殿堂包袱而充满野性生命力。" },
+        { "target": "craft-01", "bridge": "与宫廷官窑极尽精微的减法不同，民艺粗陶展现了另一极质朴、粗粝、经得起日常磕碰的器物生命力。" }
+      ]
     },
     {
       "id": "des-03",
-      "title": "柳宗悦民艺运动与无名之美",
-      "title_en": "Sōetsu Yanagi & the Mingei Folk Craft Movement",
-      "motif": "日常的尊严",
-      "why_beautiful": "当美术馆只供奉署名的昂贵天才画作时，柳宗悦却在农家粗陶碗、蓝染粗布和竹编篮里看见了惊人的美——没有虚荣心、因反复使用而顺手自然、由无名工匠代代打磨出的「用之美」。",
-      "figures": ["柳宗悦 (Sōetsu Yanagi)", "柳宗理 (Sori Yanagi)", "河井宽次郎"],
-      "concepts": ["用之美", "无名工匠", "民艺 (Mingei)", "日常器物的温度"],
-      "keywords": ["Mingei", "Yanagi", "folk craft", "everyday beauty"],
-      "entry_points": [
-        {
-          "type": "book",
-          "title": "《工艺之道》或《民艺论》（柳宗悦）选篇",
-          "note": "看柳宗悦怎么分析一只廉价的朝鲜井户茶碗为何压倒无数宫廷名瓷"
-        },
-        {
-          "type": "artwork",
-          "title": "看看柳宗理设计的「蝴蝶凳」与不锈钢滤盆",
-          "note": "儿子把父亲的民艺精神带进了现代工业设计：不用图纸先捏石膏模，用手感决定曲线"
-        }
-      ],
-      "discussion_prompt": "为什么很多刻意追求「高级感」的网红器物用三天就腻了，反而一个顺手的老茶杯、一把好握的木勺越用越有感情？",
-      "connections": ["craft-04", "art-03", "des-04"]
-    },
-    {
-      "id": "des-04",
-      "title": "原研哉的「白」与触觉设计",
-      "title_en": "Kenya Hara's Emptiness & Haptics",
-      "motif": "容纳万物的空白",
-      "why_beautiful": "原研哉把「空 (Emptiness)」和「简单 (Simplicity)」清晰区分开来：简单是做减法，而「空」像一只洁净的空碗，特意腾出空间来接住观看者各自的想象与感受——他提醒设计界重新唤醒双手的触觉。",
-      "figures": ["原研哉 (Kenya Hara)", "深泽直人 (Naoto Fukasawa)"],
-      "concepts": ["白 (White) 与空 (Emptiness)", "Re-design（日常再设计）", "无意识设计", "触觉 (Haptics)"],
-      "keywords": ["Kenya Hara", "Designing Design", "emptiness", "MUJI"],
-      "entry_points": [
-        {
-          "type": "book",
-          "title": "《设计中的设计》或小书《白》（原研哉）",
-          "note": "看他在「Re-design 展」里让顶尖设计师重新设计一卷卫生纸、一盒火柴的脑洞"
-        },
-        {
-          "type": "artwork",
-          "title": "赏析深泽直人「壁挂式 CD 播放器」与原研哉「地平线」海报",
-          "note": "拉一下电源线就像拉排风扇一样响起音乐——直觉到不需要任何说明书"
-        }
-      ],
-      "discussion_prompt": "原研哉说「好的容器不是塞满设计师的自我表达，而是空出来让用户把自己的生活放进去」。做产品时，你怎么拿捏「帮用户想好一切」和「给用户留白」？",
-      "connections": ["arch-03", "art-05", "lit-03"]
-    },
-    {
-      "id": "des-05",
+      "curation_stage": "seed",
       "title": "任天堂「枯萎技术的水平思考」",
       "title_en": "Gunpei Yokoi's Lateral Thinking with Withered Technology",
-      "motif": "约束下的创造力",
-      "why_beautiful": "不盲目追逐最昂贵炫酷的前沿硬件，而是把早已成熟、廉价、人人司空见惯的「枯萎技术」（比如计算器单色液晶屏）横向嫁接到新体验里，造出了 Game Boy、十字键和纯粹的游玩快乐。",
+      "motif": "用成熟廉价技术造出全新乐趣",
+      "why_beautiful": "硬件行业习惯拼命追逐最新最贵的芯片与屏幕，任天堂传奇设计师横井军平却反其道而行：专门挑选早已成熟、便宜、人人司空见惯的「枯萎技术」（比如计算器单色液晶屏），横向嫁接到意想不到的体验里，造出了续航十小时、摔不坏的 Game Boy 和十字方向键——随后宫本茂更在《超级马力欧》1-1 关里，不用一行说明书就靠地形与第一只栗宝宝教会了全世界玩家怎么玩。",
+      "contrast": "对比同期性能更强却笨重耗电、迅速退场的彩屏掌机（如 Game Gear / Lynx）与黑白单色却统治十年的 Game Boy，再对比「弹窗十步强迫点下一步的新手引导」与「马力欧 1-1 关零文字直觉教学」。",
       "figures": ["横井军平 (Gunpei Yokoi)", "宫本茂 (Shigeru Miyamoto)"],
-      "concepts": ["枯萎技术的水平思考", "以人为本的交互乐趣", "约束激发创意", "玩具思维"],
-      "keywords": ["Nintendo", "Gunpei Yokoi", "withered technology", "Game Boy"],
+      "concepts": ["枯萎技术的水平思考", "零文字直觉引导", "约束激发玩法", "玩具思维"],
+      "keywords": ["Nintendo", "Gunpei Yokoi", "Game Boy", "Super Mario 1-1"],
       "entry_points": [
+        {
+          "type": "video",
+          "title": "拉片解析：Super Mario Bros. World 1-1（如何在前 15 秒不用文字教会全部核心机制）",
+          "note": "任何做交互与产品的人看一遍都会拍案叫绝的直觉设计教科书"
+        },
         {
           "type": "book",
           "title": "《横井军平游戏馆》",
-          "note": "极好读的访谈录，看一个在厂里修机器的小工程师如何发明出改变游戏史的玩法哲学"
-        },
-        {
-          "type": "video",
-          "title": "视频解析：超级马力欧 1-1 关——不用一行新手教程教会全世界怎么玩",
-          "note": "不到 10 分钟，产品经理必看的「直觉引导」神级范本"
+          "note": "极好读的访谈录，充满一线造物者的务实巧思与幽默"
         }
       ],
-      "discussion_prompt": "在大家都在卷参数、卷最新模型的时代，「拿成熟便宜的技术做绝妙组合」为什么反而经常打败堆料怪兽？",
-      "connections": ["life-01", "mus-05", "eng-04"]
+      "discussion_prompt": "在人人都拼最新参数和最大算力的赛道里，「拿最便宜成熟的技术做意料之外的组合」需要怎样的逆向勇气与用户洞察？",
+      "connections": [
+        { "target": "eng-04", "bridge": "正如阿波罗制导计算机在几十 KB 内存里逼出了最可靠的容错架构，横井军平在廉价硬件限制里逼出了最纯粹的交互乐趣。" },
+        { "target": "life-01", "bridge": "马力欧与围棋一样，把核心规则压到极少、让玩家在几秒内上手，却在后续组合里留出无穷探索深度。" }
+      ]
     }
   ]
 }

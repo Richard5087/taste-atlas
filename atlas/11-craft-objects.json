@@ -4,127 +4,86 @@
   "category_id": "design-craft",
   "name": "传统器物与精密工艺",
   "name_en": "Traditional Craft & Precision Objects",
-  "tagline": "时间的结晶：火候、木纹、齿轮与双手的极致耐心",
+  "tagline": "火候、木性、金属齿轮与经纬丝线的漫长结晶",
   "entries": [
     {
       "id": "craft-01",
-      "title": "宋代五大名窑与汝窑天青",
-      "title_en": "Song Dynasty Ceramics & Ru Ware",
-      "motif": "极致的减法奢华",
-      "why_beautiful": "彻底舍弃繁缛彩绘，只留下克制到增一分则肥的线条、温润如玉的「雨过天青」单色釉，以及釉面自然开裂的细密冰裂纹——宋瓷把「用最高难度工艺做出最安静外表」的审美推上了千古绝巅。",
-      "figures": ["宋徽宗（审美推手）", "无名宋代官窑与民窑陶工"],
-      "concepts": ["雨过天青", "冰裂开片", "玛瑙入釉", "单色釉极简"],
-      "keywords": ["Song ceramics", "Ru ware", "celadon", "minimalism"],
+      "curation_stage": "seed",
+      "title": "宋代单色釉与波斯/明清彩釉的双峰",
+      "title_en": "Song Monochrome vs Persian & Polychrome Ceramics",
+      "motif": "极素天青与钴蓝彩绘的器物对话",
+      "why_beautiful": "陶瓷史最动人的是两座互为镜像的山峰：北宋汝窑彻底删去彩绘，在胎骨极薄的温碗上以玛瑙入釉烧出「雨过天青」的微温玉感与细密冰裂；而几乎串联起整个亚欧大陆的波斯钴蓝（苏麻离青）沿丝路进入景德镇，催生出元青花、波斯伊兹尼克繁花陶盘与明清斗彩粉彩——一面是克制到尽头的静气，一面是跨文明贸易点燃的华美绚烂。",
+      "contrast": "把北宋汝窑天青莲花温碗（全素无纹、靠收口曲线与失透釉光取胜）、现代工厂批量仿品（弧度僵硬、釉面泛刺眼玻璃贼光）以及 16 世纪奥斯曼伊兹尼克红蓝郁金香陶盘三者并排看——一眼分清「真极简、假极简」与「高级极繁」。",
+      "figures": ["宋代汝窑与龙泉窑无名陶工", "景德镇元明清青花匠师", "波斯与伊兹尼克 (Iznik) 陶艺家"],
+      "concepts": ["雨过天青与冰裂开片", "苏麻离青（波斯钴料）", "伊兹尼克釉下彩", "器型收口与重心"],
+      "keywords": ["Ru ware", "Song ceramics", "blue and white porcelain", "Iznik pottery", "Silk Road"],
       "entry_points": [
         {
           "type": "artwork",
-          "title": "高清赏析：台北故宫「北宋汝窑青瓷莲花式温碗」与大英博物馆「汝窑天青釉洗」",
-          "note": "留意温碗如十瓣盛开莲花的轮廓，没有任何雕花彩绘，全靠形与釉撑住气场"
-        },
-        {
-          "type": "book",
-          "title": "《宋瓷之美》或纪录片《如果国宝会说话》汝窑/建盏单集（每集 5 分钟）",
-          "note": "5 分钟了解为什么一件全素无纹的青瓷水仙盆能被称为瓷器天花板"
+          "title": "对照高清图录：台北故宫「北宋汝窑青瓷莲花式温碗」+ 大英博物馆「大维德元青花云龙象耳瓶」+ 卢浮宫「伊兹尼克郁金香陶盘」",
+          "note": "同是泥土与火焰，跨过极素与极繁两极，看见丝路器物贸易如何共同雕刻人类审美"
         }
       ],
-      "discussion_prompt": "唐三彩浓烈奔放，明清粉彩华贵繁复，夹在中间的宋瓷却极度素净克制。为什么今天做现代极简设计的人，回头看一千年前的宋瓷反而觉得最「当代」？",
-      "connections": ["art-01", "des-02", "typo-04"]
+      "discussion_prompt": "元青花标志性的深邃钴蓝来自波斯矿料，画的却是中国云龙纹，又大量外销到伊斯兰宫廷与欧洲——一件器物本身就是一部微缩全球史。你最喜欢的器物身上带着哪些跨文化的印记？",
+      "connections": [
+        { "target": "art-01", "bridge": "北宋汝窑单色釉的静气与北宋山水画的留白意境生于同一时代美学。" },
+        { "target": "art-02", "bridge": "波斯钴蓝、伊兹尼克红釉与敦煌青金石壁画一样，见证了丝绸之路在色彩与矿物材料上的华丽交融。" },
+        { "target": "des-02", "bridge": "宫廷官窑极尽精微与民艺粗陶顺手耐用，共同划出了器物审美的精雅与质朴两端。" }
+      ]
     },
     {
       "id": "craft-02",
-      "title": "中国传统木作榫卯结构",
-      "title_en": "Traditional Chinese Mortise-and-Tenon Joinery",
-      "motif": "无钉咬合的力学诗",
-      "why_beautiful": "不用一颗铁钉、一滴胶水，仅靠木头自身凹凸咬合的燕尾榫、粽角榫、霸王枨，顺应木材热胀冷缩的呼吸脾气，既能抗震耗能，又能历经数百年拆装完好——这是木工与力学的极致浪漫。",
-      "figures": ["李诫（《营造法式》）", "明清苏作与京作无名木匠"],
-      "concepts": ["刚柔并济", "斗拱抗震", "顺应木性", "可逆拆装"],
-      "keywords": ["mortise and tenon", "Chinese joinery", "Ming furniture", "dougong"],
+      "curation_stage": "seed",
+      "title": "中国传统榫卯与瑞士机械制表",
+      "title_en": "Chinese Mortise-and-Tenon Joinery & Swiss Haute Horlogerie",
+      "motif": "物理咬合与方寸机械浪漫",
+      "why_beautiful": "两种横跨东西方的物理精密美学：中国传统木作不用一颗铁钉，凭燕尾榫、粽角榫与斗拱让木材顺着干湿热胀冷缩自由呼吸，既能抗震耗能又能拆装百年；瑞士独立制表则在直径三厘米的表壳里不用芯片，纯靠发条与数百枚手工倒角打磨的微小齿轮，实现自动识别四年一闰的万年历与抵消重力误差的陀飞轮——连永远藏在表背看不见的夹板倒角都抛光如镜。",
+      "contrast": "对比「用钉子硬钉死、几年后木裂钉锈的廉价家具」与「顺应木性留微隙的明式榫卯」，再对比「走时更准却毫无机械触感的电子石英表」与「方寸间可见擒纵轮滴答搏动的机械表」——感受人类对『物理机制可见之美』的执念。",
+      "figures": ["李诫（《营造法式》）", "阿伯拉罕-路易·宝玑 (Abraham-Louis Breguet)", "菲利普·杜福尔 (Philippe Dufour)"],
+      "concepts": ["顺应木性与抗震斗拱", "擒纵机构 (Escapement)", "陀飞轮与万年历", "看不见之处的匠心润饰"],
+      "keywords": ["mortise and tenon", "Chinese joinery", "horology", "Breguet", "mechanical watch"],
       "entry_points": [
         {
-          "type": "video",
-          "title": "搜索：中国传统榫卯结构 3D 拆解动画（如粽角榫、格角榫、抱肩榫）",
-          "note": "看木块像精密机械谜题一样滑入锁定，极度治愈且令人拍案叫绝"
+          "type": "interactive",
+          "title": "Bartosz Ciechanowski 交互网页《Mechanical Watch》(ciechanow.ski/mechanical-watch)",
+          "note": "可能是互联网上最惊艳的机械科普网页：亲手拖动发条与齿轮，彻底看懂机械表如何计量时间"
         },
         {
-          "type": "book",
-          "title": "王世襄《明式家具珍赏》图录浏览",
-          "note": "看一把明式圈椅如何用纤细流畅的曲线和隐蔽榫卯兼顾舒适与挺拔"
+          "type": "video",
+          "title": "3D 拆解动画：明式家具粽角榫/格角榫咬合结构",
+          "note": "像看立体几何谜题一样直观感受无钉锁定的精巧力学"
         }
       ],
-      "discussion_prompt": "用铁钉硬钉死木头，时间久了铁生锈、木开裂；榫卯却顺着木头干湿伸缩的本性留出微小的活动余地——「顺势咬合」和「强力锁死」，在系统设计里差在哪里？",
-      "connections": ["eng-03", "arch-02", "craft-03"]
+      "discussion_prompt": "顶级制表师会把永远藏在表壳里面、顾客一辈子也看不见的零件背面抛光到镜面。在追求快周转的工作里，哪些「用户看不见的背面」你依然不肯糊弄？",
+      "connections": [
+        { "target": "eng-03", "bridge": "榫卯顺应木材胀缩而非硬锁死，与都江堰顺应江水弯道离心力而非筑高坝硬堵，底层都是「借力顺势」的工程智慧。" },
+        { "target": "bio-02", "bridge": "人类在表壳里花数百年雕琢出微米级擒纵齿轮，却在显微镜下惊觉细胞里早已运转着更精密的纳米级 ATP 合酶马达。" },
+        { "target": "sys-02", "bridge": "高德纳打磨 TeX 代码乃至把版本号逼近 π 的执念，与杜福尔手工抛光齿轮夹板属于同一种不计成本的工匠尊严。" }
+      ]
     },
     {
       "id": "craft-03",
-      "title": "瑞士机械制表与万年历/陀飞轮",
-      "title_en": "Swiss Haute Horlogerie: Perpetual Calendar & Tourbillon",
-      "motif": "方寸间的百年精密",
-      "why_beautiful": "在直径三厘米的表壳里，不用芯片与电池，仅凭发条弹力与数百枚手工倒角打磨的微小齿轮，就能自动识别大小月与四年一闰直至 2100 年，甚至用旋转框架抵消地球重力误差——那是人类把时间变成微型雕塑的巅峰。",
-      "figures": ["阿伯拉罕-路易·宝玑 (Abraham-Louis Breguet)", "菲利普·杜福尔 (Philippe Dufour)"],
-      "concepts": ["擒纵机构", "陀飞轮 (Tourbillon)", "万年历机械记忆", "手工倒角与润饰"],
-      "keywords": ["horology", "mechanical watch", "Breguet", "tourbillon", "perpetual calendar"],
-      "entry_points": [
-        {
-          "type": "video",
-          "title": "动画演示：How a Mechanical Watch Works（如 Bartosz Ciechanowski 交互式网页）",
-          "note": "Ciechanowski 的交互科普网页本身就是神作，可以亲手拖动齿轮看清擒纵机构怎么「滴答」计量时间"
-        },
-        {
-          "type": "video",
-          "title": "搜索：独立制表师 Philippe Dufour 手工打磨齿轮夹板短片",
-          "note": "看一位老人如何用龙胆木棒把一块永远藏在表壳里的金属边缘抛光到镜面"
-        }
-      ],
-      "discussion_prompt": "一块几十元的石英表走时比百万元机械表更准，为什么人们依然为机械表着迷？当一项技艺不再追求实用效率极限，它留下的价值是什么？",
-      "connections": ["craft-02", "eng-02", "sys-02"]
-    },
-    {
-      "id": "craft-04",
-      "title": "日本金缮与侘寂美学",
-      "title_en": "Kintsugi & Wabi-Sabi Aesthetics",
-      "motif": "接纳裂痕的修补艺术",
-      "why_beautiful": "打碎的茶碗不丢弃，也不试图伪装成完好如初，而是用天然生漆黏合、在裂缝处轻轻撒上一线金粉——碎裂的历史没有被羞耻地抹去，反而成为这件器物独一无二的生命印记。",
-      "figures": ["千利休 (Sen no Rikyū)", "室町至江户时代漆艺匠人"],
-      "concepts": ["金缮 (Kintsugi)", "侘寂 (Wabi-Sabi)", "不完美与无常", "修补即新生"],
-      "keywords": ["Kintsugi", "Wabi-Sabi", "repair", "imperfection"],
-      "entry_points": [
-        {
-          "type": "book",
-          "title": "《侘寂：给艺术家、设计师、诗人与哲学家的指南》（伦纳德·科伦）",
-          "note": "不到一百页的小书，精准拆解侘寂与西方现代主义极简的根本区别"
-        },
-        {
-          "type": "artwork",
-          "title": "搜索赏析：本阿弥光悦名碗「不二山」与经典金缮茶碗",
-          "note": "看一道细瘦的金色裂纹如何把一只旧瓷碗变成无法复制的艺术品"
-        }
-      ],
-      "discussion_prompt": "现代消费社会习惯「坏了就换新的」，金缮却说「裂痕是故事的一部分，值得用金粉标出来」。人生或成长里，哪道曾经的裂痕后来反而成了你独特的纹理？",
-      "connections": ["des-03", "phys-04", "psy-04"]
-    },
-    {
-      "id": "craft-05",
-      "title": "织物染缬与人类纤维工艺",
-      "title_en": "Indigo Dyeing, Silk & Tapestry",
-      "motif": "经纬之间的时间",
-      "why_beautiful": "从丝绸之路的云锦缂丝、发酵蓝草缸里的植物靛蓝，到提花织布机上直接启发早期计算机的穿孔卡片——经线与纬线交织出人类最早的「二进制编码」，也把草木与阳光的味道染进了贴身衣物。",
-      "figures": ["约瑟夫·玛丽·雅卡尔 (Joseph Marie Jacquard)", "历代无名织工与染匠"],
-      "concepts": ["通经断纬（缂丝）", "天然蓝染发酵", "雅卡尔提花机与穿孔卡", "纤维触感"],
-      "keywords": ["textiles", "indigo dyeing", "Jacquard loom", "Kesi silk"],
+      "curation_stage": "seed",
+      "title": "雅卡尔提花机与人类织物工艺",
+      "title_en": "The Jacquard Loom & Human Textile Craft",
+      "motif": "经纬之间的最早二进制",
+      "why_beautiful": "早在计算机诞生前一百多年，丝绸织造就已经发明了可编程自动化：1804 年雅卡尔把织锦提花图案打成一连串穿孔纸卡，有孔提经线、无孔落经线——一块织布机瞬间能靠「换一张卡片」织出截然不同的繁复织锦与肖像。从苏州通经断纬的缂丝、西非手工窄条拼接的肯特布 (Kente)、安第斯印加结绳与织锦，到穿孔卡直接启发巴贝奇分析机，纺织是人类把抽象结构织进日常衣物的古老编码。",
+      "contrast": "对比「印在白布表面的平面数码印花（图案只浮在表皮）」与「靠经纬线穿插沉浮、从结构内部长出花纹的织锦/缂丝/肯特布」——后者每一根线既是结构又是画面。",
+      "figures": ["约瑟夫·玛丽·雅卡尔 (Joseph Marie Jacquard)", "阿达·洛芙莱斯 (Ada Lovelace)", "全球无名织工与染匠"],
+      "concepts": ["穿孔卡可编程提花", "通经断纬（缂丝）", "西非肯特布几何编码", "文本与纺织同源 (Text / Textile)"],
+      "keywords": ["Jacquard loom", "textiles", "Kente cloth", "Kesi silk", "punch card"],
       "entry_points": [
         {
           "type": "article",
-          "title": "了解「雅卡尔提花机 (Jacquard Loom)」如何启发巴贝奇分析机与早期计算机",
-          "note": "惊叹于纺织工艺与计算机编程原来共享同一个祖先：经纬提花就是最早的 0 和 1"
-        },
-        {
-          "type": "video",
-          "title": "纪录片短片：日本德岛阿波蓝染或中国苏州缂丝工艺",
-          "note": "看一条白布在发酵蓝缸里反复浸染氧化二十次，才长出深邃如夜空的「胜色」"
+          "title": "查一查 1839 年用 24,000 张穿孔卡织出的《雅卡尔丝绸肖像》与阿达·洛芙莱斯的名言",
+          "note": "洛芙莱斯写下：「分析机编织代数模式，正像雅卡尔织布机编织花朵与树叶」"
         }
       ],
-      "discussion_prompt": "「文本 (text)」「技术 (tech)」和「纺织 (textile)」在词源上本是一家人——思考、写作、编织与编程，本质上是不是都在把细碎丝线织成一张有结构的网？",
-      "connections": ["comp-02", "life-02", "ling-02"]
+      "discussion_prompt": "「文本 (text)」「技术 (tech)」和「纺织 (textile)」在词源上本是一家人——当图案不是画在表面、而是由经纬结构本身编织出来时，这跟软件架构或文章结构有什么相通之处？",
+      "connections": [
+        { "target": "comp-02", "bridge": "雅卡尔提花机的穿孔卡实现了「机器硬件」与「花样程序」的分离，直接启发了巴贝奇与早期通用计算机架构。" },
+        { "target": "life-02", "bridge": "天然植物蓝染缸同样依赖微生物发酵还原氧化，把草木、水土与时间染进纤维深处。" }
+      ]
     }
   ]
 }

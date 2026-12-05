@@ -1,37 +1,29 @@
 ---
 name: taste-atlas-checkin
-description: Handle user discussion, reflection, and achievement unlocking for a Taste Atlas entry. Updates progress.json, saves a concise personal note under notes/, and reports updated completion stats and badges.
+description: Engage in taste critique and reflection on a Taste Atlas entry, distinguish glimpsing from genuine firsthand contrast/practice, update progress.json, and save personal critique notes under notes/.
 ---
 
-# Taste Atlas — Discussion & Check-in Skill
+# Taste Atlas — Critique & Check-in Skill
 
-Turn passive reading into active taste-building and visible achievement progress.
+Help turn passive reading into authentic personal judgment. Avoid gamified stamp-collecting or rewarding one-word check-ins.
 
 ## Workflow
 
-1. **Engage Thoughtfully First**
-   - When the user replies to a Taste Atlas drop with thoughts, questions, pushback, or "tell me more", engage like a sharp, warm interlocutor—not a quizmaster.
-   - If the entry is currently `sent`, advance it to `discussed`:
+1. **Discuss Like a Sharp Interlocutor**
+   - When the user responds with thoughts, disagreement, questions, or impressions from actually watching/listening/reading/comparing, push the conversation deeper: compare concrete details, surface counter-examples, or pull in a connected entry's `bridge`.
+   - Encourage honest pushback: if the user thinks an entry is overrated or misses the mark, record *that* honest critique!
+
+2. **Choose the Honest Status Stage**
+   - `glimpsed` (已初见): User skimmed the drop or chatted briefly without firsthand experience of the work yet.
+   - `experienced` (已亲验对照): User actually looked closely at the artwork, listened to the two recordings, read the primary pages, or ran the A/B contrast exercise and formed a real impression.
+   - `internalized` (已内化评判): User distilled a clear personal critique or actively applied the principle/reference in their own thinking, writing, or making.
+
+3. **Save the User's Real Voice**
+   - Capture the user's authentic observation (1–3 sentences in their own words, never generic praise) and persist:
      ```bash
-     python3 scripts/atlas_cli.py status <entry_id> --set discussed
+     python3 scripts/atlas_cli.py status <entry_id> --set <experienced|internalized> --note "<user's real critique or contrast takeaway>"
      ```
-   - Connect the user's observation to adjacent concepts, concrete examples, or one of the entry's `connections`.
+   - This updates `progress.json` and writes `notes/<entry_id>.md`.
 
-2. **When to Unlock (`unlocked`)**
-   - Unlock immediately when the user signals completion (e.g., "check", "点亮", "解锁", "记一下", "了解了").
-   - If a conversation has naturally reached a rich insight and the entry is still `discussed`, gently ask: "要不要顺手点亮这一项，把你刚才这个想法收进手账？"
-
-3. **Distill & Save the Note**
-   - Summarize the user's authentic takeaway (in 1–3 crisp sentences, preserving their voice rather than generic filler).
-   - Run:
-     ```bash
-     python3 scripts/atlas_cli.py status <entry_id> --set unlocked --note "<concise summary of user's reflection>"
-     ```
-   - This updates `progress.json` and writes/updates `notes/<entry_id>.md`.
-
-4. **Celebrate with Real Progress**
-   - Run `python3 scripts/atlas_cli.py stats` and show a compact celebration block:
-     - Entry unlocked (`title` · `domain`)
-     - Domain progress (e.g. `政治与法理 2/5`) & Overall progress (e.g. `12/105 · 11.4%`)
-     - Any newly unlocked badge from `atlas/index.json` (e.g. `初见微光`, `三界行者`, `一域通明`)
-     - Optional: suggest 1 connected entry ("顺着这条线索，下次可以看看……") without forcing it.
+4. **Offer Next Thread Lightly**
+   - Run `python3 scripts/atlas_cli.py stats` if the user asks for progress, and optionally suggest 1 connected entry with its concrete `bridge` reason — no badges, no streak guilt.

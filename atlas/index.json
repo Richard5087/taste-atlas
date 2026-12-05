@@ -1,90 +1,79 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Taste Atlas",
-  "subtitle": "人类之美品味图谱 — 7 大板块 · 21 个领域 · 105 个经典母题",
+  "subtitle": "人类之美品味图谱 — 7 大板块 · 21 个领域 · 81 个精选母题（起点坐标版）",
   "categories": [
     {
       "id": "math-physics-info",
       "order": 1,
       "name": "数理与信息",
       "name_en": "Mathematics, Physics & Information",
-      "tagline": "宇宙底层的秩序之美：极简符号里藏着必然与诗意"
+      "tagline": "宇宙底层的秩序之美：从直觉与对称到符号极限"
     },
     {
       "id": "visual-spatial-sound",
       "order": 2,
       "name": "感官与空间",
       "name_en": "Visual, Spatial & Sonic Arts",
-      "tagline": "光影、比例、声音与留白，直接击中感官与灵魂"
+      "tagline": "跨越留白与繁复、静默与狂喜的视听造物巅峰"
     },
     {
       "id": "narrative-empathy",
       "order": 3,
       "name": "叙事与共情",
       "name_en": "Narrative & Empathy",
-      "tagline": "极高密度的语言与光影，在有限一生里活过千百种人生"
+      "tagline": "极高密度的语言与光影，在有限一生里照见人心深渊"
     },
     {
       "id": "design-craft",
       "order": 4,
       "name": "设计与工艺",
       "name_en": "Design, Script & Craft",
-      "tagline": "实用与审美的完美平衡，把日常之物做到动人"
+      "tagline": "实用、秩序、材料诚实与双手的漫长打磨"
     },
     {
       "id": "engineering-systems",
       "order": 5,
       "name": "工程与系统",
       "name_en": "Engineering & Systems",
-      "tagline": "在物理极限与残酷约束下，把不可能变成现实的浪漫"
+      "tagline": "在物理极限与残酷约束下，把结构与抽象做到动人"
     },
     {
       "id": "life-mind",
       "order": 6,
       "name": "生命与心智",
       "name_en": "Life & Mind",
-      "tagline": "不用设计师，自然演化与人类心智本身就长出最惊人的精巧"
+      "tagline": "无设计师的自然演化，与人类反观自我的漫长思索"
     },
     {
       "id": "civilization-order",
       "order": 7,
       "name": "文明与秩序",
       "name_en": "Civilization & Order",
-      "tagline": "如何让陌生人彼此协作，又如何在时间深处安顿人性与生活"
+      "tagline": "制度、博弈、历史时间、文字编码与日常风土"
     }
   ],
   "domains": [
     { "id": "mathematics", "order": 1, "category_id": "math-physics-info", "name": "数学", "name_en": "Mathematics", "file": "01-mathematics.json" },
     { "id": "physics", "order": 2, "category_id": "math-physics-info", "name": "物理学", "name_en": "Physics", "file": "02-physics.json" },
     { "id": "computing-info", "order": 3, "category_id": "math-physics-info", "name": "计算与信息", "name_en": "Computing & Information", "file": "03-computing-info.json" },
-    { "id": "painting-photo", "order": 4, "category_id": "visual-spatial-sound", "name": "绘画与摄影", "name_en": "Painting & Photography", "file": "04-painting-photo.json" },
+    { "id": "visual-arts", "order": 4, "category_id": "visual-spatial-sound", "name": "绘画雕塑与摄影", "name_en": "Painting, Sculpture & Photography", "file": "04-visual-arts.json" },
     { "id": "architecture", "order": 5, "category_id": "visual-spatial-sound", "name": "建筑与园林", "name_en": "Architecture & Gardens", "file": "05-architecture.json" },
     { "id": "music", "order": 6, "category_id": "visual-spatial-sound", "name": "音乐", "name_en": "Music", "file": "06-music.json" },
     { "id": "literature", "order": 7, "category_id": "narrative-empathy", "name": "文学与诗歌", "name_en": "Literature & Poetry", "file": "07-literature.json" },
     { "id": "cinema-animation", "order": 8, "category_id": "narrative-empathy", "name": "电影与动画", "name_en": "Cinema & Animation", "file": "08-cinema-animation.json" },
     { "id": "industrial-design", "order": 9, "category_id": "design-craft", "name": "工业与产品设计", "name_en": "Industrial & Product Design", "file": "09-industrial-design.json" },
-    { "id": "typography-script", "order": 10, "category_id": "design-craft", "name": "平面字体与书写", "name_en": "Typography & Calligraphy", "file": "10-typography-script.json" },
-    { "id": "craft-objects", "order": 11, "category_id": "design-craft", "name": "传统器物与精密工艺", "name_en": "Traditional Craft & Objects", "file": "11-craft-objects.json" },
+    { "id": "typography-script", "order": 10, "category_id": "design-craft", "name": "字体书法与可视化", "name_en": "Typography, Calligraphy & Data Viz", "file": "10-typography-script.json" },
+    { "id": "craft-objects", "order": 11, "category_id": "design-craft", "name": "传统器物与精密工艺", "name_en": "Traditional Craft & Precision Objects", "file": "11-craft-objects.json" },
     { "id": "engineering-space", "order": 12, "category_id": "engineering-systems", "name": "大工程与太空探索", "name_en": "Grand Engineering & Space", "file": "12-engineering-space.json" },
-    { "id": "software-systems", "order": 13, "category_id": "engineering-systems", "name": "软件与系统之美", "name_en": "Software & Systems", "file": "13-software-systems.json" },
+    { "id": "software-systems", "order": 13, "category_id": "engineering-systems", "name": "软件与系统", "name_en": "Software & Systems", "file": "13-software-systems.json" },
     { "id": "life-science", "order": 14, "category_id": "life-mind", "name": "生命科学", "name_en": "Life Science", "file": "14-life-science.json" },
-    { "id": "philosophy", "order": 15, "category_id": "life-mind", "name": "哲学与心智", "name_en": "Philosophy", "file": "15-philosophy.json" },
-    { "id": "economics-games", "order": 16, "category_id": "civilization-order", "name": "制度经济与博弈", "name_en": "Economics & Game Theory", "file": "16-economics-games.json" },
-    { "id": "play-everyday", "order": 17, "category_id": "civilization-order", "name": "游戏与生活艺术", "name_en": "Play & Everyday Art", "file": "17-play-everyday.json" },
-    { "id": "politics-law", "order": 18, "category_id": "civilization-order", "name": "政治与法理", "name_en": "Politics & Jurisprudence", "file": "18-politics-law.json" },
+    { "id": "philosophy", "order": 15, "category_id": "life-mind", "name": "哲学与思想", "name_en": "Philosophy", "file": "15-philosophy.json" },
+    { "id": "psychology", "order": 16, "category_id": "life-mind", "name": "心理学", "name_en": "Psychology", "file": "16-psychology.json" },
+    { "id": "politics-law", "order": 17, "category_id": "civilization-order", "name": "政治与法理", "name_en": "Politics & Jurisprudence", "file": "17-politics-law.json" },
+    { "id": "economics-games", "order": 18, "category_id": "civilization-order", "name": "制度经济与博弈", "name_en": "Economics & Game Theory", "file": "18-economics-games.json" },
     { "id": "history", "order": 19, "category_id": "civilization-order", "name": "历史学", "name_en": "History", "file": "19-history.json" },
     { "id": "linguistics", "order": 20, "category_id": "civilization-order", "name": "语言学", "name_en": "Linguistics", "file": "20-linguistics.json" },
-    { "id": "psychology", "order": 21, "category_id": "life-mind", "name": "心理学", "name_en": "Psychology", "file": "21-psychology.json" }
-  ],
-  "achievements": [
-    { "id": "first-spark", "name": "初见微光", "name_en": "First Spark", "rule": "unlocked >= 1", "description": "点亮你的第 1 个 Taste Atlas 经典母题" },
-    { "id": "ten-gems", "name": "拾贝成串", "name_en": "Ten Gems", "rule": "unlocked >= 10", "description": "累计点亮 10 个经典母题" },
-    { "id": "quarter-atlas", "name": "四分之一宇宙", "name_en": "Quarter Atlas", "rule": "unlocked >= 26", "description": "点亮超过 25% 的图谱条目" },
-    { "id": "half-atlas", "name": "半壁风景", "name_en": "Halfway Around", "rule": "unlocked >= 53", "description": "点亮超过一半的人类之美图谱" },
-    { "id": "full-atlas", "name": "全景漫游者", "name_en": "Master of the Atlas", "rule": "unlocked >= 105", "description": "点亮初版全部 105 个经典母题" },
-    { "id": "cross-pillar-3", "name": "三界行者", "name_en": "Cross-Pillar Walker", "rule": "categories_touched >= 3", "description": "在至少 3 个不同大板块中各点亮至少 1 项" },
-    { "id": "renaissance-mind", "name": "文艺复兴人", "name_en": "Renaissance Mind", "rule": "categories_touched >= 7", "description": "在全部 7 大板块中都留下点亮足迹" },
-    { "id": "domain-master", "name": "一域通明", "name_en": "Domain Master", "rule": "domains_completed >= 1", "description": "完整点亮任意 1 个领域的全部母题" },
-    { "id": "polymath-5", "name": "博物学者", "name_en": "Polymath", "rule": "domains_completed >= 5", "description": "完整点亮至少 5 个领域的全部母题" }
+    { "id": "play-terroir", "order": 21, "category_id": "civilization-order", "name": "棋道与风土", "name_en": "Weiqi & Terroir", "file": "21-play-terroir.json" }
   ]
 }

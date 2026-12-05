@@ -4,127 +4,162 @@
   "category_id": "visual-spatial-sound",
   "name": "建筑与园林",
   "name_en": "Architecture & Gardens",
-  "tagline": "凝固的音乐与光影容器：用尺度、材质和路径重塑人的感知",
+  "tagline": "凝固的音乐与光影容器：从罗马穹顶、伊斯兰星纹到拉美浓彩与江南园林",
   "entries": [
     {
       "id": "arch-01",
-      "title": "罗马万神殿",
+      "curation_stage": "seed",
+      "title": "罗马万神殿的穹顶与天光",
       "title_en": "The Pantheon, Rome",
-      "motif": "穹顶与天光",
-      "why_beautiful": "近两千年前建成的世界最大无钢筋混凝土穹顶，内部恰好能放进一颗直径 43.3 米的完美球体；穹顶中央 9 米宽的露天圆洞让阳光变成缓慢移动的巨型日晷，下雨时雨水静静落在大理石地面的微倾排水孔上。",
-      "figures": ["阿波罗多洛斯 (Apollodorus of Damascus，推测)", "哈德良皇帝 (Hadrian)"],
-      "concepts": ["完美球体比例", "阶梯减重混凝土", "穹顶天窗 (Oculus)", "神圣几何"],
-      "keywords": ["Pantheon", "Rome", "dome", "oculus", "proportion"],
+      "motif": "穹顶与宇宙刻度",
+      "why_beautiful": "近两千年前建成的世界最大无钢筋混凝土巨穹，内部高度与直径完全相等（43.3 米），恰好能放进一颗完美球体。罗马工程师从下到上逐层换用越来越轻的骨料（玄武岩→凝灰岩→火山浮石），并在顶部留出一个 9 米宽的露天圆洞——阳光像一根实体光柱缓缓扫过藻井，把整座神殿变成一座丈量四季的巨大日晷。",
+      "contrast": "对比「靠人工灯带打亮的封闭大厅」与「万神殿只开一个露天圆洞，让晴雨阴晴直接成为室内空间主角」：前者永远一成不变，后者每小时都在随太阳呼吸。",
+      "figures": ["大马士革的阿波罗多洛斯 (Apollodorus of Damascus，推测)", "哈德良皇帝 (Hadrian)"],
+      "concepts": ["完美球体比例", "阶梯减重混凝土", "露天圆洞 (Oculus)", "藻井减重"],
+      "keywords": ["Pantheon", "Rome", "dome", "oculus", "concrete"],
       "entry_points": [
         {
           "type": "video",
-          "title": "Smarthistory：The Pantheon（8 分钟建筑史导览）",
-          "note": "看剖面图里那颗隐形的完美球体，以及罗马人怎么越往上掺越轻的火山浮石来减重"
-        },
-        {
-          "type": "article",
-          "title": "搜索「Pantheon Rome light beam」高清摄影",
-          "note": "看不同季节和时辰里，那一束实体感极强的光柱如何丈量整座神殿"
+          "title": "Smarthistory：The Pantheon（8 分钟建筑史解析）",
+          "note": "看剖面图里那颗隐形球体和逐层变轻的混凝土配方，工程与神圣感合二为一"
         }
       ],
-      "discussion_prompt": "万神殿最动人的地方不是繁复雕饰，而是「一个圆洞把整个太阳和四季请进了室内」——极致的建筑是不是本质上在设计「人与自然的接口」？",
-      "connections": ["math-02", "arch-04", "eng-05"]
+      "discussion_prompt": "万神殿的藻井凹格既是绝美装饰，更是为了减轻穹顶自重——当「装饰」和「结构必需」彻底重合时，为什么会让人产生一种无可挑剔的踏实美？",
+      "connections": [
+        { "target": "eng-04", "bridge": "万神殿用阶梯减重混凝土与藻井实现无钢筋巨跨，与现代大跨度桥梁共享「把受力路径直接转化为美」的结构诚实。" },
+        { "target": "arch-06", "bridge": "从万神殿的天窗光柱到巴拉干的彩色天光墙、卒姆托瓦尔斯温泉的顶缝光束，两千年建筑史始终在把自然光当作最昂贵的材料。" }
+      ]
     },
     {
       "id": "arch-02",
-      "title": "苏州园林与空间折叠",
-      "title_en": "Classical Gardens of Suzhou",
-      "motif": "移步换景",
-      "why_beautiful": "在闹市几亩窄地里，通过曲廊、漏窗、假山、借景与欲扬先抑的动线，把一眼看穿的院子「折叠」成走不完的山水长卷——中国古人最早发明了物理世界的非线性漫游体验。",
-      "figures": ["计成（《园冶》作者）", "文震亨（《长物志》）"],
-      "concepts": ["借景", "框景与漏窗", "曲径通幽", "小中见大"],
-      "keywords": ["Suzhou gardens", "spatial folding", "borrowed scenery", "Yuan Ye"],
+      "curation_stage": "seed",
+      "title": "阿尔罕布拉宫与伊斯兰 Girih 准晶体几何",
+      "title_en": "Alhambra & Islamic Girih Quasicrystal Geometry",
+      "motif": "无限繁复的数学圣殿",
+      "why_beautiful": "在西班牙格拉纳达的阿尔罕布拉宫与伊朗伊斯法罕的清真寺穹顶里，伊斯兰匠人用石膏钟乳石穹顶 (Muqarnas) 折射碎光，用五种简单的 Girih 几何瓷砖模块拼出看似周期、实则永不重复的十重对称准晶体纹饰——直到 2007 年物理学家才震惊地发现，15 世纪的伊斯兰工匠比西方数学界发现「彭罗斯准晶体密铺」足足早了五百年。",
+      "contrast": "对比「枯燥机械的方格墙砖重复」与「伊斯兰 Girih 镶嵌（用五块母砖就能拼出既严密咬合又永不枯燥的星辰宇宙）」：真正顶级的极繁不是胡乱堆砌，而是建立在惊人数学秩序上的华丽。",
+      "figures": ["纳斯里德王朝与萨非王朝无名几何匠师", "彼得·卢 (Peter J. Lu，2007 年《Science》发现者)"],
+      "concepts": ["Girih 准晶体密铺", "钟乳石穹顶 (Muqarnas)", "17 种二维对称群", "水庭倒影与声景"],
+      "keywords": ["Alhambra", "Islamic geometry", "Girih tiles", "quasicrystal", "Isfahan"],
       "entry_points": [
         {
-          "type": "book",
-          "title": "童寯《江南园林志》或陈从周《说园》",
-          "note": "《说园》文字极美，几十分钟就能读懂「静观与动观」「水木清华」的造园心法"
+          "type": "video",
+          "title": "TED-Ed：The complex geometry of Islamic design (5 分钟动画)",
+          "note": "看匠人只用一把圆规和无刻度直尺，如何在墙面上生出无穷星芒与花瓣"
         },
         {
-          "type": "video",
-          "title": "纪录片《园林》或网师园/留园平面与实景对照解析",
-          "note": "注意看留园入口那段窄暗曲折的小廊，如何为豁然开朗的主庭蓄势"
+          "type": "artwork",
+          "title": "高清赏析：阿尔罕布拉宫狮子庭院与伊朗谢赫洛特福拉清真寺孔雀穹顶",
+          "note": "看穹顶的孔雀尾羽光影如何随阳光角度变化，华丽到令人屏息"
         }
       ],
-      "discussion_prompt": "留园入口先让你走一段窄暗逼仄的走廊，再突然推开满园山水——这种「先收紧再释放」的节奏设计，在电影、音乐或软件体验里是不是也完全相通？",
-      "connections": ["art-01", "arch-03", "film-01"]
+      "discussion_prompt": "伊斯兰建筑因宗教避讳人物偶像，反而把全部想象力逼进了几何、光影、水声与书法里，逼出了领先数学界五百年的奇迹——严苛的边界限制，是不是常常能催生最极致的创造？",
+      "connections": [
+        { "target": "math-02", "bridge": "阿尔罕布拉宫墙面纹饰覆盖了二维平面几何对称群的绝大多数类型，是抽象群论最绚烂的物质呈现。" },
+        { "target": "math-04", "bridge": "Girih 瓷砖在不同尺度下可自我细分嵌套，与分形几何一样用极少母元生出无穷层次的繁复。" },
+        { "target": "typo-02", "bridge": "伊斯兰建筑常把库法体与三一体书法直接编织进瓷砖几何网格，文字本身成为建筑的结构装饰。" }
+      ]
     },
     {
       "id": "arch-03",
-      "title": "京都枯山水",
-      "title_en": "Japanese Karesansui Rock Gardens",
-      "motif": "一沙一世界",
-      "why_beautiful": "不用一滴水，只用白砂耙出波纹、摆上十五块青苔石，却让站在檐下的人看见大海、岛屿与云雾；更妙的是龙安寺的十五块石头，无论从哪个角度看总有一块被遮挡——提醒人「世间本无全知视角」。",
-      "figures": ["梦窗疏石 (Musō Soseki)", "重森三玲 (Mirei Shigemori)"],
-      "concepts": ["枯山水", "留白与抽象", "不完全之美", "禅宗庭园"],
-      "keywords": ["Karesansui", "Ryoan-ji", "Zen garden", "minimalism"],
+      "curation_stage": "seed",
+      "title": "印度阶梯井与泰姬陵的对称秩序",
+      "title_en": "Indian Stepwells (Chand Baori) & the Taj Mahal",
+      "motif": "向地下雕刻的几何诗",
+      "why_beautiful": "为了在干旱季节抵达深处地下水，公元九世纪的印度拉贾斯坦工匠向地下挖出十三层深坑，用三千五百级精准咬合的三角形石阶围出月亮水井 (Chand Baori)——从上俯瞰宛如埃舍尔的立体几何迷宫，井底气温比地面低五六度，既是水利基础设施，更是避暑聚会的公共剧场。而数百年后的泰姬陵，则把波斯花园、印度白大理石镶嵌与精确光学错觉（四座尖塔刻意微向外倾，既防倒塌砸向主陵，又让远观更显挺拔）推上了纪念建筑的巅峰。",
+      "contrast": "对比「把蓄水池藏在丑陋混凝土箱子里」的现代功能主义，与印度阶梯井把「打水」这一日常苦差做成令人屏息的几何凉亭与社区中心——看懂基础设施也可以拥有最高级的审美尊严。",
+      "figures": ["拉贾斯坦古代石匠", "乌斯塔德·艾哈迈德·拉霍里 (Ustad Ahmad Lahauri，泰姬陵主建筑师)"],
+      "concepts": ["阶梯井 (Baori / Stepwell)", "几何节律与微气候", "波斯四分园 (Charbagh)", "建筑光学微调"],
+      "keywords": ["Chand Baori", "stepwell", "Taj Mahal", "India architecture", "geometry"],
       "entry_points": [
         {
           "type": "artwork",
-          "title": "京都龙安寺石庭俯视图与檐廊平视图对照",
-          "note": "先看游人视角，再看鸟瞰视角，体会那块「永远藏起来的第 15 块石头」的哲思"
-        },
-        {
-          "type": "book",
-          "title": "《阴翳礼赞》（谷崎润一郎）",
-          "note": "极薄的经典随笔，顺带理解东亚建筑里对阴影、微光与素朴材质的迷恋"
+          "title": "高清俯拍赏析：印度拉贾斯坦 Chand Baori 阶梯井与帕坦 Rani ki Vav 女王阶梯井",
+          "note": "看那三千多级对称三角石阶在烈日下切出的锐利黑白阴影节奏，震撼度丝毫不亚于任何宫殿"
         }
       ],
-      "discussion_prompt": "龙安寺故意让你在任何站位都只能看到 14 块石头，把「缺一块」当成设计本身。你觉得什么时候「留缺口、不给满」反而更高级？",
-      "connections": ["art-05", "phil-05", "des-04"]
+      "discussion_prompt": "阶梯井让人每天去打水都要走过一件壮观的几何雕塑。我们今天每天经过的地铁站、桥洞、软件弹窗，为什么大多只讲「能用」却放弃了美感？",
+      "connections": [
+        { "target": "eng-03", "bridge": "与四川都江堰一样，印度阶梯井把关乎生死的水利工程做成了顺应气候、延续千年的公共美学地标。" },
+        { "target": "typo-03", "bridge": "泰姬陵四座宣礼塔刻意微倾、门洞文字越往上刻得越大以抵消仰视透视缩窄，与西文字体设计里的「视觉校准」如出一辙。" }
+      ]
     },
     {
       "id": "arch-04",
-      "title": "安藤忠雄与卒姆托的精神空间",
-      "title_en": "Sacred Spaces of Tadao Ando & Peter Zumthor",
-      "motif": "材质与光影",
-      "why_beautiful": "在现代工业材料的极简语境下，安藤忠雄在清水混凝土墙上切出一道十字光缝，卒姆托用六万块当地片岩叠出雾气氤氲的瓦尔斯温泉——去掉一切浮华装饰，让光、水、回声与体温直接对话。",
-      "figures": ["安藤忠雄 (Tadao Ando)", "彼得·卒姆托 (Peter Zumthor)"],
-      "concepts": ["清水混凝土", "光即建筑材料", "场所精神", "感官氛围 (Atmospheres)"],
-      "keywords": ["Tadao Ando", "Peter Zumthor", "Church of the Light", "Therme Vals"],
+      "curation_stage": "seed",
+      "title": "苏州园林的空间折叠术",
+      "title_en": "Classical Gardens of Suzhou",
+      "motif": "移步换景",
+      "why_beautiful": "在闹市仅仅几亩的逼仄宅地里，造园家绝不让你站在门口一眼看穿全景，而是用窄暗入口、曲折回廊、花窗框景、假山遮挡与把远方古塔拉进院墙的「借景」，把小院子折叠成走不完的山水路径——这是物理世界里最早的非线性节奏体验设计。",
+      "contrast": "对比「进门一眼望到底、气派但五分钟逛完的对称广场」与留园入口「先穿窄暗曲折小廊、再借漏窗隐约透光、最后豁然推开满园池山」的三段式蓄势——直观感受空间节奏如何操纵人的情绪。",
+      "figures": ["计成（《园冶》作者）", "陈从周（近代园林学家）"],
+      "concepts": ["欲扬先抑动线", "借景与框景", "曲径通幽", "动观与静观"],
+      "keywords": ["Suzhou gardens", "Liu Yuan", "spatial choreography", "borrowed scenery"],
       "entry_points": [
         {
           "type": "book",
-          "title": "《氛围 (Atmospheres)》（彼得·卒姆托）",
-          "note": "不到一百页的演讲小书，建筑师细细讲了声音、温度、材质与光线如何共同造就让人心颤的空间"
-        },
-        {
-          "type": "artwork",
-          "title": "搜索赏析：大阪「光之教堂」与瑞士「瓦尔斯温泉浴场 (Therme Vals)」",
-          "note": "感受冰冷的混凝土与石头，在光线和水汽的抚摸下如何变得异常温暖神圣"
+          "title": "陈从周《说园》",
+          "note": "薄薄几万字散文体，一小时读懂中国造园「隔而不绝、小中见大」的心法"
         }
       ],
-      "discussion_prompt": "卒姆托说好建筑像一件乐器，人走进去能听见脚步声、闻到石材气味、感到微风和明暗变化。你记忆里「一走进去就让你安静下来」的空间是哪里？",
-      "connections": ["arch-01", "art-02", "des-02"]
+      "discussion_prompt": "留园最迷人的是入口那段故意收窄压暗的通道——在讲故事、写代码、做产品引导时，你什么时候会刻意「先收紧、再打开」？",
+      "connections": [
+        { "target": "art-01", "bridge": "苏州园林是把宋代山水画的散点透视与步移景换，从二维绢本搬进了可步入的三维砖木池石。" },
+        { "target": "film-01", "bridge": "小津安二郎的榻榻米固定镜头与空镜头留白，与苏州园林的漏窗框景共享同一种「借边框节制地截取世界」的眼光。" }
+      ]
     },
     {
       "id": "arch-05",
-      "title": "高迪与圣家堂的有机几何",
+      "curation_stage": "seed",
+      "title": "高迪圣家堂的悬链线森林",
       "title_en": "Antoni Gaudí & Sagrada Família",
-      "motif": "自然结构",
-      "why_beautiful": "高迪说「直线属于人类，曲线属于上帝」。他把挂满沙袋的倒置悬链绳网当作模拟计算机，让重力自己画出最合理的受力曲线，把哥特教堂变成了树干分叉、彩光如林间光斑的有机森林。",
+      "motif": "自然结构与跨代接力",
+      "why_beautiful": "高迪说「直线属于人类，曲线属于上帝」。为了摆脱传统哥特教堂外部繁琐沉重的飞扶壁，他把挂满铅袋的倒置绳网当作模拟力学计算机——绳索在重力下自然垂出的悬链线，翻转 180 度就是纯受压、最省料的拱券曲线；立柱如巨树分叉撑起彩光树冠，早晨冷蓝、黄昏炽红，整座教堂像一片随太阳呼吸的石造森林。",
+      "contrast": "对比「纯靠厚墙和外置飞扶壁硬撑的传统哥特教堂」与圣家堂内部「用倒置悬链线和双曲抛物面实现的纤细树冠立柱」——力学越顺应自然，空间反而越轻盈奇幻。",
       "figures": ["安东尼·高迪 (Antoni Gaudí)"],
-      "concepts": ["悬链线模型", "双曲抛物面", "仿生结构", "跨世纪接力建造"],
-      "keywords": ["Gaudí", "Sagrada Família", "catenary arch", "organic architecture"],
+      "concepts": ["倒置悬链线力学模型", "双曲抛物面", "仿生分叉立柱", "色彩随日照流转"],
+      "keywords": ["Gaudí", "Sagrada Família", "catenary arch", "organic geometry"],
       "entry_points": [
         {
           "type": "video",
-          "title": "搜索：Sagrada Família 内部树冠立柱与彩窗日落光影实拍",
-          "note": "看晨光穿过冷色蓝绿彩窗、夕阳穿过暖色红橙彩窗，整座教堂随太阳变色"
-        },
-        {
-          "type": "article",
-          "title": "高迪的倒置沙袋悬链线模型（Hanging Chain Model）原理",
-          "note": "惊叹于 19 世纪末没有有限元软件时，建筑师如何借地球重力直接算出最优结构"
+          "title": "搜索：Sagrada Família 内部树冠与日落彩窗光影实拍 + 高迪倒置沙袋绳网模型原理",
+          "note": "一边看 19 世纪末的物理模拟绳网，一边看今天教堂内部被彩光染红的穹顶，奇幻与理性完美重合"
         }
       ],
-      "discussion_prompt": "高迪去世前知道圣家堂至少还要建一百年，只笑说「我的客户并不着急」。在人人追逐短期见效的时代，怎么看待这种跨代接力的长期造物？",
-      "connections": ["math-04", "eng-03", "eng-05"]
+      "discussion_prompt": "高迪把圣家堂设计成「自己活着绝不可能完工，但留给后人清晰几何法则可继续推演的活建筑」——怎样的作品才值得跨越一代人去接力？",
+      "connections": [
+        { "target": "math-04", "bridge": "圣家堂立柱从八边形到十六边形再到分叉树冠的几何过渡，呼应了分形几何里贴近自然生长的有机形态。" },
+        { "target": "eng-03", "bridge": "正如都江堰借水流离心力自己排沙，高迪借地球重力拉着沙袋绳网自己算出最优建筑受力曲线。" }
+      ]
+    },
+    {
+      "id": "arch-06",
+      "curation_stage": "seed",
+      "title": "路易斯·巴拉干的浓烈色彩与卒姆托的石泉空间",
+      "title_en": "Luis Barragán's Color & Peter Zumthor's Stone",
+      "motif": "炽烈色块与素石静谧的两极",
+      "why_beautiful": "现代建筑绝不只等于冰冷的白盒子。墨西哥建筑师巴拉干在骄阳下筑起整面炽烈的洋红、明黄与赭红高墙，让蓝天、静水、阴影与马匹在浓墨重彩里安静对话；瑞士建筑师卒姆托则走向另一极，在阿尔卑斯山谷用六万块当地片岩叠出瓦尔斯温泉，抹去一切艳色，让水汽、石温、回声与头顶窄缝天光直接叩击感官。把两位大师并置来看，你立刻懂得：无论浓烈还是极素，建筑真正的力量在于「把情绪与自然材质做到极致纯粹」。",
+      "contrast": "把巴拉干的「吉拉迪住宅 (Casa Gilardi)」炽烈红黄泳池光廊，与卒姆托的「瓦尔斯温泉 (Therme Vals)」深灰石阵水池并排凝视一分钟——感受极浓与极素如何在「静谧与敬畏」上殊途同归。",
+      "figures": ["路易斯·巴拉干 (Luis Barragán)", "彼得·卒姆托 (Peter Zumthor)"],
+      "concepts": ["情感建筑", "墨西哥浓彩与光影", "场所氛围 (Atmospheres)", "材质与回声"],
+      "keywords": ["Luis Barragán", "Peter Zumthor", "Mexico", "Therme Vals", "color and light"],
+      "entry_points": [
+        {
+          "type": "artwork",
+          "title": "并排赏析：墨西哥城 Casa Gilardi（巴拉干红蓝水厅）与瑞士 Therme Vals（卒姆托石泉）",
+          "note": "一组极炽烈、一组极冷峻，却同样让人一眼就想静下来深呼吸"
+        },
+        {
+          "type": "book",
+          "title": "《氛围 (Atmospheres)》（彼得·卒姆托）",
+          "note": "极薄演讲集，细讲声音、温度、材质与光线如何共同造出让人心颤的建筑"
+        }
+      ],
+      "discussion_prompt": "同样追求让人安静下来的精神空间，巴拉干用了最浓烈的红黄蓝，卒姆托用了最克制的灰石——这是否说明「高级感」从来不取决于颜色多寡，而取决于克制与纯粹度？",
+      "connections": [
+        { "target": "art-02", "bridge": "巴拉干毫不畏惧高饱和色彩与烈日碰撞的底气，与盛唐敦煌壁画的矿物重彩同样打破了「高级只能性冷淡」的迷思。" },
+        { "target": "arch-01", "bridge": "无论巴拉干墙缝里的日光，还是卒姆托温泉顶板的狭缝天光，都承袭了万神殿以自然天光雕刻空间的古老传统。" }
+      ]
     }
   ]
 }
