@@ -1,6 +1,6 @@
 # Taste Atlas
 
-English | [简体中文](README.md)
+English | [简体中文](README.md) | **[Explore the Interactive Atlas →](https://richard5087.github.io/taste-atlas/)**
 
 > A curated atlas of human beauty, craft, and timeless ideas across **7 pillars, 21 domains, and 105 classic motifs**.  
 > In an era when generation and execution grow ever cheaper, Taste Atlas helps you spend time with the finest things humanity has created—and steadily cultivate your own judgment and aesthetic compass.
@@ -59,7 +59,7 @@ See [`atlas/index.json`](atlas/index.json) for the full map and [`atlas/`](atlas
 
 ## How to Use
 
-Open [`index.html`](index.html) directly in any browser to explore all **21 domains, 105 motifs, and 183 cross-domain bridges** as an interactive constellation graph and searchable index (with light/dark themes, reading drawer, and optional local `progress.json` drop-in)—or pair the repository with your own AI Agent to turn the map into a gentle, long-term personal subscription.
+Open the **[Interactive Taste Atlas](https://richard5087.github.io/taste-atlas/)** directly in your browser (or clone the repo and open `index.html` locally) to explore all **21 domains, 105 motifs, and 183 cross-domain bridges** as an interactive constellation graph and searchable index (with light/dark themes, reading drawer, and optional local `progress.json` drop-in)—or pair the repository with your own AI Agent to turn the map into a gentle, long-term personal subscription.
 
 ### Hand It to Your Agent
 
