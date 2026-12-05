@@ -2,58 +2,40 @@
 
 [English](README.en.md) | 简体中文
 
-> 一份开源、与平台解耦、为 AI Agent 原生设计的 **长周期审美与认知订阅图谱**。  
-> 收录横跨 **7 大板块、21 个领域、105 个经典母题** 的人类巅峰之美，帮你通过日常微订阅、对话探索与成就点亮，长周期滋养品味与视野。
+> 一份横跨 **7 大板块、21 个领域、105 个经典母题** 的人类之美图谱。  
+> 在一个生成与执行越来越廉价的时代，带你长周期走近人类最动人的造物与思想，慢慢长出自己的判断力与审美坐标。
 
 ---
 
-## 为什么做 Taste Atlas？
+## 为什么 Taste（品味）越来越重要？
 
-人类在数学、物理、建筑、绘画、音乐、文学、电影、设计、工艺、工程、生命、哲学、政治、历史、语言与心理学里，留下了无数令人震撼的美。但它们往往散落在厚重典籍和碎片信息里——我们「收藏过无数书单」，却很少真正走进它们。
+当工具越来越强大、AI 可以在几秒钟内生成代码、图像、文案与方案，「能不能做出来」的门槛正在迅速归零。真正拉开人与人、作品与作品差距的，重新回到了一个古老而核心的能力——**Taste（品味）**。
 
-**Taste Atlas** 换了一种方式：
-- **先有地图，再慢慢走**：把跨领域的经典浓缩成结构化图谱（领域 → 母题 → 人物 → 概念 → 可立刻体验的经典入口 → 跨界连线）。
-- **把认知变成可点亮的成就**：不靠重型 App，仅靠纯文本状态记录（`未解锁 → 已推送 → 讨论中 → 已点亮`），像集邮一样看着自己的认知版图从 `0 / 105` 一点点亮起来。
-- **主线与惊喜并存**：你可以指定 1～3 个当前主攻领域（例如 70% 权重），再留出 30% 给随机跨界或「关联边游走」（比如刚聊完巴赫复调，下一期顺着对称性连线走进群论或罗马万神殿）。
-- **完全解耦，交给你自己的 Agent 即可运行**：本仓库只包含图谱本体、数据协议、零依赖工具脚本与标准 Agent Skills，不绑定任何聊天软件、框架或云服务。无论你用 Claude Code、Codex、OpenClaw、Cursor，还是自己接在 Slack / Telegram / 飞书 / 邮件上的机器人，直接把仓库交给它就能跑起来。
+Taste 并不是玄学，也不是附庸风雅的标签。本质上，它是**分辨「好」与「平庸」的直觉与判断力**：
+- 面对十个都能跑通的方案，你能不能一眼认出那个最克制、最精准、最经得起时间检验的答案；
+- 面对一件作品、一段文字、一个空间或一套规则，你能不能敏锐察觉多出来的一丝噪音，或恰到好处的一寸留白；
+- 在没有标准答案的创造里，你心里有没有一把足够高的尺子。
+
+史蒂夫·乔布斯曾说，培养品味最好的方式，就是**把自己暴露在人类曾经创造过的最优秀的事物面前**（*exposing yourself to the best things that humans have done*），然后把那些体验带进自己的工作与生活。
+
+更迷人的是，**真正的品味从来不是单一学科的**。看懂宋瓷与宋画的留白，你做界面就会更克制；体会过巴赫复调与麦克斯韦方程的对称，你写系统就会天然追求简洁统一；读懂三权分立或都江堰顺势而为的智慧，你设计规则与协作就会多一层透彻。不同领域巅峰之美在底层是相通的——见得越广、看得越深，这种跨界的审美直觉就越敏锐。
 
 ---
 
-## 快速开始（扔给你的 Agent 一句话即可）
+## 我们的选题原则
 
-把本仓库克隆到本地（或直接把 GitHub 仓库地址发给你的 Agent），然后对它说：
+这份图谱不是包罗万象的百科目录，也不是囤积焦虑的厚重书单。每一个进入 **Taste Atlas** 的条目，都遵循五条克制的筛选原则：
 
-```text
-请阅读这个 taste-atlas 仓库的 AGENTS.md 和 skills/ 目录，
-按 taste-atlas-onboard 流程帮我初始化我的个人 Taste Atlas 学习订阅：
-帮我定学习计划、初始化进度记录，并结合我当前的使用环境配置好定期推送。
-```
-
-如果你想在终端里先手动体验，本仓库自带零依赖 Python 3 CLI（无需 `pip install`）：
-
-```bash
-# 1. 校验图谱数据与跨界连线完整性
-python3 scripts/atlas_cli.py validate
-
-# 2. 初始化你的个人工作区（生成在被 .gitignore 忽略的 workspace/）
-python3 scripts/atlas_cli.py init
-
-# 3. 设定当前主攻领域与随机泛化比例（例如主攻政治与建筑，30% 随机跨界）
-python3 scripts/atlas_cli.py plan --focus politics-law,architecture --serendipity 0.3
-
-# 4. 抽取下一期条目（支持 auto / focus / serendipity / bridge 模式）
-python3 scripts/atlas_cli.py pick
-
-# 5. 查看某一条目的完整资料与跨界连线
-python3 scripts/atlas_cli.py show pol-02
-
-# 6. 记录状态与点亮成就
-python3 scripts/atlas_cli.py status pol-02 --set sent
-python3 scripts/atlas_cli.py status pol-02 --set unlocked --note "以野心对抗野心，把人性算进系统设计"
-
-# 7. 查看总完成度、各领域进度条与已解锁徽章
-python3 scripts/atlas_cli.py stats
-```
+1. **经得起时间，而非追逐一时流行**  
+   优先收录跨越世纪、至今仍在反复滋养后人的经典母题——从两千年前的《几何原本》、万神殿与都江堰，到近代的包豪斯、香农信息论与 Unix 哲学。
+2. **以「美感与结构洞察」为轴，而非教科书章节**  
+   每个条目都必须回答一个核心问题：**它究竟美在哪？** 可能是极简规则涌现出的无限深度（围棋、分形、生命游戏），可能是严苛约束下迸发的优雅（唐诗格律、阿波罗制导、任天堂的水平思考），也可能是直面人性与无常后的悲悯与克制（宋画、小津安二郎、《史记》、宪政制衡）。
+3. **打破学科与文明边界，看见隐秘互文**  
+   将数理、感官、叙事、设计、工程、生命与文明秩序并置在同一张地图里，东西方传统均衡呈现，并为每个条目建立**跨领域连线**——比如从巴赫连向群论对称，从浮世绘连向印象派与德彪西，从三权分立连向博弈论与机制设计。
+4. **可亲身触碰的低摩擦入口**  
+   品味不是背诵词条背出来的，而是靠亲眼放大一幅画、闭眼听完八分钟乐章、读十几页原典或玩一次互动实验「长」出来的。每个条目都精选了 15～30 分钟即可切身感受的经典入口，以及一个触发独立思考的问题。
+5. **多元、归因与留白**  
+   在哲学、历史与政治法理等并无唯一答案的领域，明确归因于不同文明与思想家的经典路径，呈现它们各自的美感与内在张力，保留思考空间，不做武断定论。
 
 ---
 
@@ -69,7 +51,38 @@ python3 scripts/atlas_cli.py stats
 | **六、生命与心智** | `14` 生命科学 · `15` 哲学与心智 · `21` 心理学 |
 | **七、文明与秩序** | `16` 制度经济与博弈 · `17` 游戏与生活艺术 · `18` 政治与法理 · `19` 历史学 · `20` 语言学 |
 
-完整索引见 [`atlas/index.json`](atlas/index.json)，每个领域独立成文件存放在 [`atlas/`](atlas/) 目录下，方便阅读和提交 PR。
+完整索引见 [`atlas/index.json`](atlas/index.json)，21 个领域各自独立成文件存放在 [`atlas/`](atlas/) 目录下，可以直接像翻阅一本索引手册一样阅读，也方便社区补充新条目。
+
+---
+
+## 如何使用
+
+你可以直接浏览 `atlas/` 里的内容，把它当成一份随时翻看的跨学科审美索引；如果想把它变成长期的日常认知订阅，也可以直接交给你的 AI Agent 来陪你慢慢走完这张地图。
+
+### 交给你的 Agent
+
+把仓库克隆到本地（或把仓库链接发给你的 Agent），对它说：
+
+```text
+请阅读这个 taste-atlas 仓库的 AGENTS.md 和 skills/ 目录，
+按 taste-atlas-onboard 流程帮我制定个人学习计划（选定主攻领域、随机跨界比例与节奏），
+并结合我当前的使用环境启动定期推送与讨论记录。
+```
+
+### 命令行工具（可选）
+
+仓库附带了轻量脚本 `scripts/atlas_cli.py`（仅使用 Python 3 标准库），支持在本地初始化个人记录目录、按计划抽取条目、查看详情与统计进度：
+
+```bash
+python3 scripts/atlas_cli.py init
+python3 scripts/atlas_cli.py plan --focus politics-law,architecture --serendipity 0.3
+python3 scripts/atlas_cli.py pick
+python3 scripts/atlas_cli.py show pol-02
+python3 scripts/atlas_cli.py status pol-02 --set unlocked --note "写下你的感悟"
+python3 scripts/atlas_cli.py stats
+```
+
+> 个人学习计划、进度与笔记默认存放在被 `.gitignore` 忽略的 `workspace/` 目录（也可通过环境变量 `TASTE_ATLAS_WORKSPACE` 指定到外部路径），后续拉取上游新增条目互不干扰。更多学习建议与部署方式见 [`docs/methodology.md`](docs/methodology.md) 与 [`docs/deployment-patterns.md`](docs/deployment-patterns.md)。
 
 ---
 
@@ -77,40 +90,19 @@ python3 scripts/atlas_cli.py stats
 
 ```text
 taste-atlas/
-├── LICENSE                       # MIT 协议
-├── README.md                     # 中文文档
-├── README.en.md                  # 英文文档
-├── AGENTS.md                     # 平台无关的 Agent 协作协议与入口
-├── CLAUDE.md                     # Claude Code / 兼容 Agent 的快捷指引
-├── atlas/                        # 图谱本体（index.json + 21 个领域 JSON，共 105 项）
-├── skills/                       # 4 个标准 Agent Skills（遵循 SKILL.md 规范）
-│   ├── taste-atlas-onboard/      # 冷启动：定计划、建工作区、适配触发方式
-│   ├── taste-atlas-daily/        # 单期抽题与 5 分钟精读生成
-│   ├── taste-atlas-checkin/      # 讨论沉淀、点亮成就、生成个人手账
-│   └── taste-atlas-review/       # 周期复盘、进度可视化、调整订阅计划
-├── scripts/
-│   └── atlas_cli.py              # 纯 Python 3 标准库 CLI（校验、抽题、状态、统计、搜索）
-├── templates/                    # 用户个人状态模板（plan / progress / note）
-└── docs/
-    ├── methodology.md            # 长周期审美与认知订阅学习法
-    ├── deployment-patterns.md    # 通用部署模式（CLI / cron / 各类 Agent 与 IM）
-    └── contributing.md           # 如何贡献新领域、新条目与跨界连线
+├── atlas/          # 图谱本体（index.json + 21 个领域 JSON，共 105 个经典母题）
+├── skills/         # 4 个可复用 Agent 流程（onboard / daily / checkin / review）
+├── scripts/        # 轻量命令行工具（校验、抽题、状态记录与进度统计）
+├── templates/      # 个人学习计划、进度与笔记模板
+├── docs/           # 学习方法、通用接入思路与贡献指南
+├── AGENTS.md       # Agent 使用说明
+└── LICENSE         # MIT 协议
 ```
 
 ---
 
-## 上游内容与个人数据解耦
+## 参与贡献 & 协议
 
-用户的个人计划、成就进度与学习手账默认保存在 `workspace/` 目录（已在 `.gitignore` 忽略），或者你也可以通过环境变量 `TASTE_ATLAS_WORKSPACE=/your/private/path` 指定到仓库外部的任意私有目录。
-
-这样做的好处：
-- 随时 `git pull` 获取社区新增的图谱条目，不会与个人进度产生合并冲突。
-- 你可以把个人笔记和进度单独放进自己的私有仓库或 Obsidian 库里长期保存。
-
----
-
-## 参与贡献 & 开源协议
-
-欢迎补充新的经典母题、跨界连线、优质体验入口或多语言翻译！提交前请先阅读 [`docs/contributing.md`](docs/contributing.md) 并运行 `python3 scripts/atlas_cli.py validate`。
+如果你心中有某个跨越时间、曾深深震撼过你的经典作品、思想或跨领域连线，非常欢迎提 PR 一起丰富这张地图。提交前请阅读 [`docs/contributing.md`](docs/contributing.md) 并运行 `python3 scripts/atlas_cli.py validate`。
 
 本项目采用 [MIT License](LICENSE) 开源。
