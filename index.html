@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Taste Atlas · 人类之美品味图谱</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F7F4EE;
+    --bg-radial: #FDFCF9;
+    --bg-edge: #EFE9DC;
+    --dot-grid: rgba(90, 82, 70, 0.08);
+    --surface: rgba(255, 253, 249, 0.92);
+    --surface-solid: #FFFDF9;
+    --surface-subtle: rgba(31, 30, 27, 0.04);
+    --surface-hover: rgba(31, 30, 27, 0.07);
+    --border: rgba(31, 30, 27, 0.11);
+    --border-strong: rgba(31, 30, 27, 0.20);
+    --text-primary: #1F1E1B;
+    --text-secondary: #5E594F;
+    --text-muted: #7C766B;
+    --shadow: 0 12px 34px rgba(42, 34, 22, 0.11);
+    --shadow-sm: 0 2px 10px rgba(42, 34, 22, 0.06);
+    --seg-active-bg: #1F1E1B;
+    --seg-active-text: #F7F4EE;
+    --edge-base: #6B6256;
+    --gold-ring: #D49B27;
+
+    /* Validated 7-pillar mineral palette (Light on #F7F4EE: all 5 dataviz checks PASS) */
+    --c-math-physics-info: #2A68B8;
+    --c-visual-spatial-sound: #C95B2B;
+    --c-narrative-empathy: #0E967E;
+    --c-design-craft: #B87D0A;
+    --c-engineering-systems: #D14B88;
+    --c-life-mind: #1F7A33;
+    --c-civilization-order: #6E52CC;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0E1015;
+    --bg-radial: #181E2C;
+    --bg-edge: #0B0D12;
+    --dot-grid: rgba(255, 255, 255, 0.05);
+    --surface: rgba(19, 23, 33, 0.92);
+    --surface-solid: #151924;
+    --surface-subtle: rgba(255, 255, 255, 0.045);
+    --surface-hover: rgba(255, 255, 255, 0.085);
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.20);
+    --text-primary: #ECE8DF;
+    --text-secondary: #B4BAC7;
+    --text-muted: #848B9C;
+    --shadow: 0 16px 42px rgba(0, 0, 0, 0.50);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+    --seg-active-bg: rgba(255, 255, 255, 0.14);
+    --seg-active-text: #F5F1E8;
+    --edge-base: #C8D0E4;
+    --gold-ring: #E6B54C;
+
+    /* Validated 7-pillar mineral palette (Dark on #0E1015: all 5 dataviz checks PASS) */
+    --c-math-physics-info: #4B8FE8;
+    --c-visual-spatial-sound: #D97642;
+    --c-narrative-empathy: #2FA98E;
+    --c-design-craft: #C49030;
+    --c-engineering-systems: #CE598A;
+    --c-life-mind: #5CA84A;
+    --c-civilization-order: #947BE8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text-primary);
+    font-family: "Noto Sans CJK SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle archival background */
+  .stage {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 48% 46%, var(--bg-radial) 0%, var(--bg) 58%, var(--bg-edge) 100%);
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  #graph-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; cursor: grab;
+  }
+  #graph-canvas.dragging { cursor: grabbing; }
+  #graph-canvas.pointer { cursor: pointer; }
+
+  /* Top Floating Chrome */
+  .topbar {
+    position: fixed; top: 18px; left: 22px; right: 22px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    pointer-events: none; transition: right 0.28s cubic-bezier(.22,1,.36,1);
+  }
+  body.drawer-open .topbar { right: 458px; }
+  body.no-anim * { transition: none !important; }
+
+  .brand {
+    pointer-events: auto;
+    display: flex; align-items: baseline; gap: 11px;
+    background: var(--surface); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 15px; box-shadow: var(--shadow-sm);
+  }
+  .brand-title {
+    font-family: "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+    font-size: 17.5px; font-weight: 700; letter-spacing: 0.3px;
+    color: var(--text-primary);
+  }
+  .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .progress-pill {
+    display: none; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 600; color: var(--text-primary);
+    padding: 2px 8px; border-radius: 999px;
+    background: rgba(212, 155, 39, 0.16); border: 1px solid rgba(212, 155, 39, 0.45);
+  }
+  .progress-pill.visible { display: inline-flex; }
+
+  .top-actions {
+    pointer-events: auto; display: flex; align-items: center; gap: 8px;
+  }
+
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 256px; height: 36px;
+    background: var(--surface); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 0 42px 0 12px; font-size: 12.5px; color: var(--text-primary);
+    outline: none; box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, width 0.2s;
+  }
+  .search-input::placeholder { color: var(--text-muted); }
+  .search-input:focus { border-color: var(--border-strong); width: 292px; }
+  .search-kbd {
+    position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+    font-size: 10.5px; padding: 2px 5px; border-radius: 4px;
+    background: var(--surface-subtle); color: var(--text-muted); pointer-events: none;
+  }
+  .search-results {
+    position: absolute; top: 42px; left: 0; right: 0; max-height: 360px; overflow-y: auto;
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 10px; box-shadow: var(--shadow); padding: 6px;
+    display: none; z-index: 60;
+  }
+  .search-results.open { display: block; }
+  .sr-item {
+    display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+    border-radius: 7px; cursor: pointer; transition: background 0.12s;
+  }
+  .sr-item:hover, .sr-item.active { background: var(--surface-hover); }
+  .sr-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .sr-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .sr-empty { padding: 14px; text-align: center; font-size: 12px; color: var(--text-muted); }
+
+  .seg {
+    display: flex; background: var(--surface); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 9px; padding: 3px;
+    box-shadow: var(--shadow-sm);
+  }
+  .seg button {
+    border: none; background: transparent; color: var(--text-secondary);
+    font-size: 12px; padding: 5px 11px; border-radius: 6px; cursor: pointer;
+    font-family: inherit; transition: background 0.15s, color 0.15s;
+  }
+  .seg button.active {
+    background: var(--seg-active-bg); color: var(--seg-active-text); font-weight: 600;
+  }
+
+  .btn {
+    height: 36px; padding: 0 11px; border-radius: 9px;
+    background: var(--surface); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); color: var(--text-primary);
+    font-size: 12px; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: var(--shadow-sm); transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-solid); border-color: var(--border-strong); }
+
+  /* Bottom Pillar Filter Legend */
+  .legend-bar {
+    position: fixed; bottom: 18px; left: 22px; z-index: 25;
+    display: flex; flex-wrap: wrap; gap: 7px; max-width: calc(100vw - 220px);
+    transition: max-width 0.28s;
+  }
+  body.drawer-open .legend-bar { max-width: calc(100vw - 640px); }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 999px; font-size: 12px;
+    background: var(--surface); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); color: var(--text-primary);
+    cursor: pointer; user-select: none; box-shadow: var(--shadow-sm);
+    transition: transform 0.12s, border-color 0.15s, opacity 0.15s, background 0.15s;
+  }
+  .pill:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .pill.dim { opacity: 0.45; }
+  .pill.active { font-weight: 600; border-color: var(--border-strong); background: var(--surface-solid); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+
+  /* Bottom-Right Graph Controls & Obsidian-style Gear Popover */
+  .zoom-box {
+    position: fixed; bottom: 18px; right: 22px; z-index: 25;
+    display: flex; gap: 6px; transition: right 0.28s cubic-bezier(.22,1,.36,1);
+  }
+  body.drawer-open .zoom-box { right: 458px; }
+  .zbtn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--surface); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); color: var(--text-secondary);
+    font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm); transition: background 0.15s, color 0.15s;
+  }
+  .zbtn:hover, .zbtn.active { background: var(--surface-solid); color: var(--text-primary); border-color: var(--border-strong); }
+
+  .gear-popover {
+    position: fixed; bottom: 60px; right: 22px; width: 248px; z-index: 35;
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 15px; box-shadow: var(--shadow);
+    display: none; flex-direction: column; gap: 11px;
+    transition: right 0.28s cubic-bezier(.22,1,.36,1);
+  }
+  body.drawer-open .gear-popover { right: 454px; }
+  .gear-popover.open { display: flex; }
+  .gp-title { font-size: 11.5px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; }
+  .gp-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-primary); gap: 8px; }
+  .gp-slider { width: 100%; accent-color: var(--text-primary); cursor: pointer; }
+  .gp-divider { height: 1px; background: var(--border); margin: 2px 0; }
+  .gp-upload {
+    width: 100%; padding: 7px 10px; border-radius: 7px; font-size: 11.5px;
+    border: 1px dashed var(--border-strong); background: var(--surface-subtle);
+    color: var(--text-secondary); cursor: pointer; text-align: center;
+  }
+  .gp-upload:hover { background: var(--surface-hover); color: var(--text-primary); }
+
+  /* Floating Hover Preview Card */
+  .hover-card {
+    position: fixed; z-index: 28; width: 308px; pointer-events: none;
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-top: 3px solid var(--c-math-physics-info);
+    border-radius: 12px; padding: 14px 15px; box-shadow: var(--shadow);
+    opacity: 0; transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+  .hover-card.visible { opacity: 1; transform: translateY(0); }
+  .hc-meta { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-muted); margin-bottom: 5px; }
+  .hc-title {
+    font-family: "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+    font-size: 15.5px; font-weight: 700; color: var(--text-primary); line-height: 1.35;
+  }
+  .hc-why { font-size: 12px; color: var(--text-secondary); line-height: 1.62; margin-top: 7px; }
+  .hc-foot {
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between;
+  }
+
+  /* Right Editorial Reading Drawer */
+  .drawer {
+    position: fixed; top: 16px; right: 16px; bottom: 16px; width: 422px; z-index: 40;
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: translateX(460px); opacity: 0; pointer-events: none;
+    transition: transform 0.28s cubic-bezier(.22,1,.36,1), opacity 0.22s ease;
+  }
+  body.drawer-open .drawer { transform: translateX(0); opacity: 1; pointer-events: auto; }
+
+  .drawer-head {
+    padding: 18px 20px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .drawer-eyebrow { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
+  .drawer-close {
+    width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-muted); cursor: pointer; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .drawer-close:hover { background: var(--surface-hover); color: var(--text-primary); }
+
+  .drawer-scroll {
+    flex: 1; overflow-y: auto; padding: 18px 20px 22px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .d-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .d-title {
+    font-family: "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+    font-size: 21px; font-weight: 700; line-height: 1.32; color: var(--text-primary);
+  }
+  .d-title-en { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+  .motif-badge {
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; white-space: nowrap;
+    background: var(--surface-subtle); color: var(--text-secondary);
+    border: 1px solid var(--border); flex-shrink: 0; margin-top: 3px;
+  }
+  .status-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-radius: 9px; font-size: 12px;
+    background: rgba(212, 155, 39, 0.12); border: 1px solid rgba(212, 155, 39, 0.35);
+    color: var(--text-primary);
+  }
+  .why-box {
+    padding: 13px 15px; border-radius: 10px;
+    background: var(--surface-subtle); border-left: 3px solid var(--c-math-physics-info);
+    font-size: 13px; line-height: 1.72; color: var(--text-primary);
+  }
+  .sec-label {
+    font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 8px; font-weight: 700;
+  }
+  .figures { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-size: 11.5px; padding: 3px 9px; border-radius: 6px;
+    background: var(--surface-subtle); color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .ep-list { display: flex; flex-direction: column; gap: 8px; }
+  .ep-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; border-radius: 9px;
+    background: var(--surface-subtle); border: 1px solid var(--border);
+  }
+  .ep-tag {
+    font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    background: var(--surface-hover); color: var(--text-secondary);
+    flex-shrink: 0; margin-top: 2px; letter-spacing: 0.4px;
+  }
+  .ep-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+  .ep-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.52; margin-top: 3px; }
+  .prompt-box {
+    padding: 12px 14px; border-radius: 10px;
+    background: var(--surface-subtle); border: 1px solid var(--border);
+    font-size: 12.5px; line-height: 1.65; color: var(--text-secondary);
+  }
+  .prompt-box strong { color: var(--text-primary); }
+  .bridges { display: flex; flex-direction: column; gap: 6px; }
+  .bridge-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 11px; border-radius: 9px; cursor: pointer;
+    background: var(--surface-subtle); border: 1px solid var(--border);
+    transition: background 0.14s, border-color 0.14s, transform 0.12s;
+  }
+  .bridge-item:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: translateX(2px); }
+  .bridge-body { flex: 1; min-width: 0; }
+  .bridge-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+  .bridge-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .bridge-arrow { color: var(--text-muted); font-size: 13px; }
+
+  /* Table / Index View (Accessible Complement to Graph) */
+  .table-view {
+    position: fixed; inset: 0; z-index: 20;
+    background: var(--bg); overflow-y: auto;
+    padding: 84px 36px 48px; display: none;
+  }
+  body.mode-table .table-view { display: block; }
+  body.mode-table .legend-bar, body.mode-table .zoom-box, body.mode-table .gear-popover, body.mode-table .hover-card { display: none !important; }
+  body.drawer-open.mode-table .table-view { padding-right: 468px; }
+
+  .table-wrap { max-width: 1180px; margin: 0 auto; }
+  .table-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .atlas-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--surface-solid); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; box-shadow: var(--shadow-sm);
+  }
+  .atlas-table th {
+    text-align: left; padding: 11px 14px; font-size: 11.5px; font-weight: 700;
+    color: var(--text-muted); background: var(--surface-subtle); border-bottom: 1px solid var(--border);
+    letter-spacing: 0.4px;
+  }
+  .atlas-table td {
+    padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top;
+    color: var(--text-primary); line-height: 1.5;
+  }
+  .atlas-table tr:last-child td { border-bottom: none; }
+  .atlas-table tbody tr { cursor: pointer; transition: background 0.12s; }
+  .atlas-table tbody tr:hover { background: var(--surface-hover); }
+  .td-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+  .td-why { font-size: 12px; color: var(--text-secondary); max-width: 440px; }
+
+  /* Subtle drag-drop hint overlay */
+  .drop-overlay {
+    position: fixed; inset: 0; z-index: 90; pointer-events: none;
+    background: rgba(212, 155, 39, 0.10); border: 3px dashed var(--gold-ring);
+    display: none; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: var(--text-primary);
+    backdrop-filter: blur(4px);
+  }
+  .drop-overlay.active { display: flex; }
+
+  @media (max-width: 900px) {
+    .brand-sub { display: none; }
+    .search-input { width: 150px; }
+    .search-input:focus { width: 190px; }
+    .drawer { left: 12px; right: 12px; width: auto; top: auto; height: 72vh; }
+    body.drawer-open .topbar { right: 22px; }
+    body.drawer-open .zoom-box { right: 22px; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="graph-canvas"></canvas>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Taste Atlas</span>
+      <span class="brand-sub" id="brand-sub">7 板块 · 21 领域 · 105 母题</span>
+      <span class="progress-pill" id="progress-pill">★ <span id="progress-count">0/105</span></span>
+    </div>
+    <div class="top-actions">
+      <div class="search-wrap">
+        <input id="search-input" class="search-input" type="text" placeholder="搜索母题、人物、概念…" autocomplete="off"/>
+        <span class="search-kbd">⌘K</span>
+        <div id="search-results" class="search-results"></div>
+      </div>
+      <div class="seg" role="tablist" aria-label="视图切换">
+        <button id="btn-view-graph" class="active" type="button">星图 Graph</button>
+        <button id="btn-view-table" type="button">索引 Table</button>
+      </div>
+      <button id="btn-theme" class="btn" type="button" title="切换深浅色主题">☾ 暗色</button>
+    </div>
+  </header>
+
+  <div id="hover-card" class="hover-card" aria-hidden="true"></div>
+  <div id="legend-bar" class="legend-bar" aria-label="板块筛选"></div>
+
+  <div class="zoom-box">
+    <button id="btn-zoom-out" class="zbtn" type="button" title="缩小">−</button>
+    <button id="btn-zoom-in" class="zbtn" type="button" title="放大">+</button>
+    <button id="btn-zoom-reset" class="zbtn" type="button" title="重置全景">◎</button>
+    <button id="btn-gear" class="zbtn" type="button" title="图谱显示设置">⚙</button>
+  </div>
+
+  <div id="gear-popover" class="gear-popover">
+    <div class="gp-title">图谱显示调节</div>
+    <label class="gp-row"><span>显示跨界连线</span><input id="opt-bridges" type="checkbox" checked/></label>
+    <label class="gp-row"><span>显示领域标签</span><input id="opt-domain-labels" type="checkbox" checked/></label>
+    <label class="gp-row"><span>常驻母题标签</span><input id="opt-motif-labels" type="checkbox"/></label>
+    <div>
+      <div class="gp-row" style="margin-bottom:4px;"><span>连线可见度</span><span id="val-edge-alpha">16%</span></div>
+      <input id="opt-edge-alpha" class="gp-slider" type="range" min="4" max="45" value="16"/>
+    </div>
+    <div>
+      <div class="gp-row" style="margin-bottom:4px;"><span>星团呼吸斥力</span><span id="val-repel">中</span></div>
+      <input id="opt-repel" class="gp-slider" type="range" min="50" max="170" value="100"/>
+    </div>
+    <div class="gp-divider"></div>
+    <button id="btn-import-progress" class="gp-upload" type="button">导入本地 progress.json 点亮已学星辰</button>
+    <input id="file-progress" type="file" accept=".json,application/json" style="display:none"/>
+  </div>
+
+  <aside id="drawer" class="drawer" aria-label="详情阅读抽屉">
+    <div class="drawer-head">
+      <div id="drawer-eyebrow" class="drawer-eyebrow"></div>
+      <button id="drawer-close" class="drawer-close" type="button" title="关闭 (Esc)">×</button>
+    </div>
+    <div id="drawer-scroll" class="drawer-scroll"></div>
+  </aside>
+
+  <main id="table-view" class="table-view">
+    <div class="table-wrap">
+      <div id="table-filters" class="table-filters"></div>
+      <table class="atlas-table">
+        <thead>
+          <tr>
+            <th style="width:140px">领域</th>
+            <th style="width:230px">母题与作品</th>
+            <th>为什么美</th>
+            <th style="width:175px">代表人物</th>
+            <th style="width:86px">跨界连线</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="drop-overlay" class="drop-overlay">松开以导入本地 progress.json 点亮成就星辰</div>
+
+  <script id="atlas-data" type="application/json">{"version": "1.0.0", "title": "Taste Atlas", "categories": [{"id": "math-physics-info", "order": 1, "name": "数理与信息", "name_en": "Mathematics, Physics & Information", "tagline": "宇宙底层的秩序之美：极简符号里藏着必然与诗意"}, {"id": "visual-spatial-sound", "order": 2, "name": "感官与空间", "name_en": "Visual, Spatial & Sonic Arts", "tagline": "光影、比例、声音与留白，直接击中感官与灵魂"}, {"id": "narrative-empathy", "order": 3, "name": "叙事与共情", "name_en": "Narrative & Empathy", "tagline": "极高密度的语言与光影，在有限一生里活过千百种人生"}, {"id": "design-craft", "order": 4, "name": "设计与工艺", "name_en": "Design, Script & Craft", "tagline": "实用与审美的完美平衡，把日常之物做到动人"}, {"id": "engineering-systems", "order": 5, "name": "工程与系统", "name_en": "Engineering & Systems", "tagline": "在物理极限与残酷约束下，把不可能变成现实的浪漫"}, {"id": "life-mind", "order": 6, "name": "生命与心智", "name_en": "Life & Mind", "tagline": "不用设计师，自然演化与人类心智本身就长出最惊人的精巧"}, {"id": "civilization-order", "order": 7, "name": "文明与秩序", "name_en": "Civilization & Order", "tagline": "如何让陌生人彼此协作，又如何在时间深处安顿人性与生活"}], "domains": [{"id": "mathematics", "order": 1, "category_id": "math-physics-info", "category_name": "数理与信息", "name": "数学", "name_en": "Mathematics", "tagline": "逻辑的宝石：极简符号里藏着宇宙的必然", "entry_ids": ["math-01", "math-02", "math-03", "math-04", "math-05"]}, {"id": "physics", "order": 2, "category_id": "math-physics-info", "category_name": "数理与信息", "name": "物理学", "name_en": "Physics", "tagline": "自然法则的诗：用几行方程听见宇宙运转的韵律", "entry_ids": ["phys-01", "phys-02", "phys-03", "phys-04", "phys-05"]}, {"id": "computing-info", "order": 3, "category_id": "math-physics-info", "category_name": "数理与信息", "name": "计算与信息", "name_en": "Computing & Information", "tagline": "抽象的魔法：把符号、逻辑与不确定性变成可运转的世界", "entry_ids": ["comp-01", "comp-02", "comp-03", "comp-04", "comp-05"]}, {"id": "painting-photo", "order": 4, "category_id": "visual-spatial-sound", "category_name": "感官与空间", "name": "绘画与摄影", "name_en": "Painting & Photography", "tagline": "定格光与魂：在平面方寸间装下时间、空气与人的孤寂", "entry_ids": ["art-01", "art-02", "art-03", "art-04", "art-05"]}, {"id": "architecture", "order": 5, "category_id": "visual-spatial-sound", "category_name": "感官与空间", "name": "建筑与园林", "name_en": "Architecture & Gardens", "tagline": "凝固的音乐与光影容器：用尺度、材质和路径重塑人的感知", "entry_ids": ["arch-01", "arch-02", "arch-03", "arch-04", "arch-05"]}, {"id": "music", "order": 6, "category_id": "visual-spatial-sound", "category_name": "感官与空间", "name": "音乐", "name_en": "Music", "tagline": "时间的建筑：用频率、节奏、复调与沉默雕刻流动的情感", "entry_ids": ["mus-01", "mus-02", "mus-03", "mus-04", "mus-05"]}, {"id": "literature", "order": 7, "category_id": "narrative-empathy", "category_name": "叙事与共情", "name": "文学与诗歌", "name_en": "Literature & Poetry", "tagline": "语言的极限密度：在墨字之间装下整个宇宙与人心幽微", "entry_ids": ["lit-01", "lit-02", "lit-03", "lit-04", "lit-05"]}, {"id": "cinema-animation", "order": 8, "category_id": "narrative-empathy", "category_name": "叙事与共情", "name": "电影与动画", "name_en": "Cinema & Animation", "tagline": "雕刻时光的综合艺术：声画、剪辑与凝视交织出的第二人生", "entry_ids": ["film-01", "film-02", "film-03", "film-04", "film-05"]}, {"id": "industrial-design", "order": 9, "category_id": "design-craft", "category_name": "设计与工艺", "name": "工业与产品设计", "name_en": "Industrial & Product Design", "tagline": "少即是多，润物无声：让功能、材料与人的直觉浑然一体", "entry_ids": ["des-01", "des-02", "des-03", "des-04", "des-05"]}, {"id": "typography-script", "order": 10, "category_id": "design-craft", "category_name": "设计与工艺", "name": "平面字体与书写", "name_en": "Typography & Calligraphy", "tagline": "信息的秩序：让字形、留白与笔势像乐谱一样在纸面上呼吸", "entry_ids": ["typo-01", "typo-02", "typo-03", "typo-04", "typo-05"]}, {"id": "craft-objects", "order": 11, "category_id": "design-craft", "category_name": "设计与工艺", "name": "传统器物与精密工艺", "name_en": "Traditional Craft & Precision Objects", "tagline": "时间的结晶：火候、木纹、齿轮与双手的极致耐心", "entry_ids": ["craft-01", "craft-02", "craft-03", "craft-04", "craft-05"]}, {"id": "engineering-space", "order": 12, "category_id": "engineering-systems", "category_name": "工程与系统", "name": "大工程与太空探索", "name_en": "Grand Engineering & Space Exploration", "tagline": "人类意志的具象化：在物理极限与漫长尺度下把不可能变成现实", "entry_ids": ["eng-01", "eng-02", "eng-03", "eng-04", "eng-05"]}, {"id": "software-systems", "order": 13, "category_id": "engineering-systems", "category_name": "工程与系统", "name": "软件与系统之美", "name_en": "Software & Systems", "tagline": "代码里的建筑学：用简洁抽象、正交组合与优雅数据结构驯服复杂度", "entry_ids": ["sys-01", "sys-02", "sys-03", "sys-04", "sys-05"]}, {"id": "life-science", "order": 14, "category_id": "life-mind", "category_name": "生命与心智", "name": "生命科学", "name_en": "Life Science", "tagline": "自然界的终极编码：不用蓝图与设计师，却演化出最令人屏息的精巧", "entry_ids": ["bio-01", "bio-02", "bio-03", "bio-04", "bio-05"]}, {"id": "philosophy", "order": 15, "category_id": "life-mind", "category_name": "生命与心智", "name": "哲学与心智", "name_en": "Philosophy", "tagline": "人类审视自己的镜子：在追问本质、松弛放下与坚守尊严之间安顿心灵", "entry_ids": ["phil-01", "phil-02", "phil-03", "phil-04", "phil-05"]}, {"id": "economics-games", "order": 16, "category_id": "civilization-order", "category_name": "文明与秩序", "name": "制度经济与博弈", "name_en": "Economics & Game Theory", "tagline": "协作的艺术：不用道德说教，靠精巧规则让陌生人走向诚实与共赢", "entry_ids": ["econ-01", "econ-02", "econ-03", "econ-04", "econ-05"]}, {"id": "play-everyday", "order": 17, "category_id": "civilization-order", "category_name": "文明与秩序", "name": "游戏与生活艺术", "name_en": "Play & Everyday Art", "tagline": "人间烟火里的精妙安排：极简规则的深渊与把日子过成诗的感官艺术", "entry_ids": ["life-01", "life-02", "life-03", "life-04", "life-05"]}, {"id": "politics-law", "order": 18, "category_id": "civilization-order", "category_name": "文明与秩序", "name": "政治与法理", "name_en": "Politics & Jurisprudence", "tagline": "驯服权力的精密艺术：直面人性局限，用规则与结构把冲突化为秩序", "entry_ids": ["pol-01", "pol-02", "pol-03", "pol-04", "pol-05"]}, {"id": "history", "order": 19, "category_id": "civilization-order", "category_name": "文明与秩序", "name": "历史学", "name_en": "History", "tagline": "在时间深处看见人的命运与结构之美：既有万年潮汐，也有微尘里的光", "entry_ids": ["hist-01", "hist-02", "hist-03", "hist-04", "hist-05"]}, {"id": "linguistics", "order": 20, "category_id": "civilization-order", "category_name": "文明与秩序", "name": "语言学", "name_en": "Linguistics", "tagline": "人类心智最精巧的隐形操作系统：几十个音素编码出整个现实与抽象宇宙", "entry_ids": ["ling-01", "ling-02", "ling-03", "ling-04", "ling-05"]}, {"id": "psychology", "order": 21, "category_id": "life-mind", "category_name": "生命与心智", "name": "心理学", "name_en": "Psychology", "tagline": "照见心智的暗房、错觉与疗愈：第一次跳出大脑，回头看自己是如何思考与感受的", "entry_ids": ["psy-01", "psy-02", "psy-03", "psy-04", "psy-05"]}], "entries": [{"id": "math-01", "title": "欧拉恒等式", "title_en": "Euler's Identity", "motif": "极简统一", "why_beautiful": "把自然对数底 e、虚数单位 i、圆周率 π、乘法单位 1 与加法单位 0 五个源自完全不同数学分支的常数，安静地收束在 e^(iπ) + 1 = 0 之中。", "figures": ["莱昂哈德·欧拉 (Leonhard Euler)"], "concepts": ["复指数函数", "复平面旋转", "数学常数统一", "泰勒级数"], "keywords": ["Euler's identity", "e^(iπ)+1=0", "complex plane", "elegance"], "entry_points": [{"type": "video", "title": "3Blue1Brown：欧拉公式与群论视角下的旋转", "note": "约 20 分钟，用几何直觉直观看到为什么指数运算和圆周旋转是同一件事"}, {"type": "book", "title": "《博士热爱的算式》（小川洋子）", "note": "温柔的文学入口，看一个数学等式如何成为人与人之间的情感密码"}], "discussion_prompt": "如果把「用最少的元素把看似遥远的事物统一起来」当作一种审美标准，你在工作或生活里最欣赏哪个这样的作品？", "connections": ["phys-01", "mus-01", "comp-01"], "domain_id": "mathematics", "domain_name": "数学", "domain_name_en": "Mathematics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "math-02", "title": "群论与对称性", "title_en": "Group Theory & Symmetry", "motif": "隐藏对称", "why_beautiful": "二十岁天才伽罗瓦在决斗前夜写下草稿，不再纠结具体数字，而是通过「变换下的不变性」重新定义了方程可解性与宇宙深层的对称结构。", "figures": ["埃瓦里斯特·伽罗瓦 (Évariste Galois)", "尼尔斯·阿贝尔 (Niels Henrik Abel)"], "concepts": ["对称群", "不变性", "五次方程不可根式解", "抽象代数"], "keywords": ["group theory", "Galois", "symmetry", "invariance"], "entry_points": [{"type": "book", "title": "《对称》（赫尔曼·外尔 / Hermann Weyl）", "note": "数学大师写的通俗经典，从建筑、晶体、装饰纹样一路讲到群论"}, {"type": "article", "title": "Quanta Magazine：How Symmetry Reveals the Hidden Structure of Math", "note": "15 分钟读懂数学家如何用对称给宇宙分类"}], "discussion_prompt": "我们平时说「对称」常想到左右一样，但群论把对称定义为「做完某种变换后依然不变的东西」——这个视角能帮你看清身边的哪些规律？", "connections": ["phys-03", "mus-01", "arch-01"], "domain_id": "mathematics", "domain_name": "数学", "domain_name_en": "Mathematics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "math-03", "title": "哥德尔不完备定理", "title_en": "Gödel's Incompleteness Theorems", "motif": "理性边界", "why_beautiful": "哥德尔用数学自己的语言，证明了任何足够强大且自洽的形式系统，都必然存在「真却不可证」的命题——这是人类理性为自己画下的最优雅边界。", "figures": ["库尔特·哥德尔 (Kurt Gödel)", "大卫·希尔伯特 (David Hilbert)"], "concepts": ["哥德尔编码", "自指悖论", "完备性与一致性", "形式系统边界"], "keywords": ["Gödel", "incompleteness", "self-reference", "formal systems"], "entry_points": [{"type": "book", "title": "《哥德尔、埃舍尔、巴赫：集异璧之大成》（侯世达）", "note": "先读前几章对话故事，看音乐、版画与数学如何在「自指」里共振"}, {"type": "video", "title": "Veritasium：Math's Fundamental Flaw", "note": "30 分钟节奏极佳的科普纪录片，讲透希尔伯特之梦与哥德尔的逆转"}], "discussion_prompt": "知道「绝对完备的封闭规则系统并不存在」之后，你会怎么看待现实世界里的规章制度或算法系统？", "connections": ["comp-02", "lit-02", "phil-02"], "domain_id": "mathematics", "domain_name": "数学", "domain_name_en": "Mathematics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "math-04", "title": "分形几何与曼德博集合", "title_en": "Fractal Geometry & the Mandelbrot Set", "motif": "极简生无限", "why_beautiful": "仅仅一行迭代公式 z -> z^2 + c，放大一亿倍依然不断涌现出似曾相识却永不重复的海岸线、闪电与蕨叶——自然界的粗糙里藏着最精密的几何。", "figures": ["本华·曼德博 (Benoît Mandelbrot)"], "concepts": ["自相似性", "分数维", "复动力系统", "混沌边缘"], "keywords": ["fractal", "Mandelbrot set", "self-similarity", "chaos"], "entry_points": [{"type": "video", "title": "Mandelbrot Set Deep Zoom（任意 4K 深度缩放视频）", "note": "配着巴赫或环境音乐看 5 分钟缩放，直接用眼睛感受「有限公式里的无限」"}, {"type": "book", "title": "《大自然的分形几何》（曼德博）", "note": "翻看开篇著名的「英国海岸线有多长」一节即可入门"}], "discussion_prompt": "传统几何喜欢直线和圆，分形几何却拥抱树枝、云朵和海岸线的粗糙。你更偏爱哪种自然形态的美？", "connections": ["comp-05", "arch-05", "life-01"], "domain_id": "mathematics", "domain_name": "数学", "domain_name_en": "Mathematics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "math-05", "title": "欧几里得《几何原本》与公理化体系", "title_en": "Euclid's Elements & the Axiomatic Method", "motif": "演绎秩序", "why_beautiful": "两千三百年前，欧几里得只凭 5 条公设和几条公理，一步步推演出四百多条严谨定理，为人类树立了「从极少不言自明的前提建起整座真理大厦」的思维典范。", "figures": ["欧几里得 (Euclid)", "利玛窦与徐光启（中文首译者）"], "concepts": ["公理化方法", "演绎推理", "平行公设", "非欧几何的伏笔"], "keywords": ["Euclid", "Elements", "axioms", "deduction"], "entry_points": [{"type": "book", "title": "Oliver Byrne 1847 彩色图解版《几何原本》", "note": "不用字母而用红黄蓝几何色块证明定理，本身就是平面设计史上的神作"}, {"type": "article", "title": "第一卷命题 47（毕达哥拉斯定理的风车证明）", "note": "花 10 分钟看一遍欧几里得亲手搭出的几何证明，感受严丝合缝的逻辑快感"}], "discussion_prompt": "从《几何原本》到斯宾诺莎《伦理学》再到现代软件设计，「先定少量清晰公理，再推导一切」的方法在哪些地方威力最大、又在哪些地方会失效？", "connections": ["phil-04", "pol-04", "typo-01"], "domain_id": "mathematics", "domain_name": "数学", "domain_name_en": "Mathematics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "phys-01", "title": "麦克斯韦方程组", "title_en": "Maxwell's Equations", "motif": "场与统一", "why_beautiful": "四个高度对称的偏微分方程，把闪电、磁铁和阳光统一成同一种存在——电磁波，人类第一次在纸笔演算里「算」出了光的本质。", "figures": ["詹姆斯·克拉克·麦克斯韦 (James Clerk Maxwell)", "迈克尔·法拉第 (Michael Faraday)"], "concepts": ["电磁场", "位移电流", "光即电磁波", "场的实在性"], "keywords": ["Maxwell equations", "electromagnetism", "light", "unification"], "entry_points": [{"type": "book", "title": "《费曼物理学讲义》第二卷开篇（电磁学）", "note": "费曼用极富感染力的口吻，把人类百年后最值得记住的 19 世纪事件归给了麦克斯韦"}, {"type": "video", "title": "3Blue1Brown：散度与旋度（电磁场的几何语言）", "note": "15 分钟看懂麦克斯韦方程组里那些神秘符号背后的流体画面"}], "discussion_prompt": "法拉第几乎不懂高等数学却靠直觉看见了「力线」，麦克斯韦用数学为它谱曲——你觉得直觉画面和精确公式之间是什么关系？", "connections": ["math-01", "phys-02", "eng-02"], "domain_id": "physics", "domain_name": "物理学", "domain_name_en": "Physics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "phys-02", "title": "广义相对论与时空几何", "title_en": "General Relativity & Spacetime Geometry", "motif": "几何即力学", "why_beautiful": "爱因斯坦把牛顿时代神秘的超距「引力」彻底消解为时空的弯曲——「物质告诉时空如何弯曲，时空告诉物质如何运动」，物理变成了纯粹的几何诗。", "figures": ["阿尔伯特·爱因斯坦 (Albert Einstein)", "伯恩哈德·黎曼 (Bernhard Riemann)"], "concepts": ["等效原理", "时空曲率", "测地线", "引力透镜与黑洞"], "keywords": ["general relativity", "spacetime", "Einstein", "gravity"], "entry_points": [{"type": "book", "title": "《七堂极简物理课》（卡洛·罗韦利）第一课", "note": "十页纸不到，把广义相对论写成散文诗，被公认是「最美的物理导论」"}, {"type": "film", "title": "《星际穿越》（卡冈图雅黑洞与时间膨胀片段）", "note": "由诺奖得主基普·索恩亲自把关方程渲染出的黑洞视觉呈现"}], "discussion_prompt": "原来行星绕着太阳转并不是被一根看不见的绳子拉着，而是沿着弯曲空间里「最直的路」在走——这种换个维度问题就豁然开朗的时刻，你印象最深的一次是什么？", "connections": ["phys-01", "eng-02", "film-04"], "domain_id": "physics", "domain_name": "物理学", "domain_name_en": "Physics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "phys-03", "title": "诺特定理", "title_en": "Noether's Theorem", "motif": "对称与守恒", "why_beautiful": "埃米·诺特证明了一个令人屏息的对应关系：物理规律每有一种连续对称性，就必然有一条守恒定律——时间平移不变对应能量守恒，空间旋转不变对应角动量守恒。", "figures": ["埃米·诺特 (Emmy Noether)"], "concepts": ["连续对称性", "守恒定律", "作用量原理", "现代物理基石"], "keywords": ["Noether's theorem", "symmetry", "conservation laws", "physics"], "entry_points": [{"type": "video", "title": "Veritasium / Perimeter Institute 关于诺特定理的短片", "note": "15 分钟看懂为什么「今天做实验和明天结果一样」直接等价于能量守恒"}, {"type": "book", "title": "《对称与现代物理学》相关章节", "note": "了解这位在重重性别壁垒下仍被爱因斯坦誉为「数学史上最重要女性天才」的故事"}], "discussion_prompt": "「凡是对称之处，必有某种东西被守恒」——如果把这句直觉借到产品或组织系统里，你在哪里见过「守恒」？", "connections": ["math-02", "econ-01", "mus-01"], "domain_id": "physics", "domain_name": "物理学", "domain_name_en": "Physics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "phys-04", "title": "热力学第二定律与熵", "title_en": "Second Law of Thermodynamics & Entropy", "motif": "时间之箭", "why_beautiful": "微观力学方程大多时间可逆，唯有熵增定律给宇宙赋予了不可逆的「时间之箭」：秩序终会流散，但正是在走向热寂的途中，能量流动才孕育了恒星、生命与记忆。", "figures": ["路德维希·玻尔兹曼 (Ludwig Boltzmann)", "萨迪·卡诺 (Sadi Carnot)"], "concepts": ["熵增原理", "统计力学", "耗散结构", "时间不可逆性"], "keywords": ["entropy", "thermodynamics", "arrow of time", "Boltzmann"], "entry_points": [{"type": "book", "title": "《时间的秩序》（卡洛·罗韦利）前几章", "note": "极优雅地把物理上的熵增和人类对失去、怀旧的感受连在了一起"}, {"type": "article", "title": "玻尔兹曼墓碑上的公式：S = k log W", "note": "查一下这行刻在维也纳中央公墓石碑上的公式背后的科学史故事"}], "discussion_prompt": "生命、城市和一段好关系，本质上都在局部对抗熵增——意识到这一点，会让你对「维护秩序的日常努力」多一份敬意吗？", "connections": ["comp-01", "bio-03", "craft-04"], "domain_id": "physics", "domain_name": "物理学", "domain_name_en": "Physics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "phys-05", "title": "量子叠加与双缝干涉", "title_en": "Quantum Superposition & the Double-Slit Experiment", "motif": "微观诗意", "why_beautiful": "单个电子或光子竟能同时穿过两条缝与自己发生干涉，而一旦试图窥探它走了哪条路，干涉条纹便瞬间消失——这是自然界最温柔也最彻底地击碎日常常识的实验。", "figures": ["理查德·费曼 (Richard Feynman)", "尼尔斯·玻尔 (Niels Bohr)", "埃尔温·薛定谔 (Erwin Schrödinger)"], "concepts": ["波粒二象性", "概率幅", "叠加态", "测量问题"], "keywords": ["quantum mechanics", "double-slit", "superposition", "wave-particle"], "entry_points": [{"type": "book", "title": "《QED：光和物质的奇异性》（理查德·费曼）", "note": "薄薄一百多页，没有复杂数学却把量子概率幅的小箭头讲得妙趣横生"}, {"type": "video", "title": "费曼 1964 康奈尔大学《物理定律的本性》第六讲：概率与不确定性", "note": "费曼称双缝实验包含了量子力学「唯一真正的奥秘」"}], "discussion_prompt": "微观世界在未被观测时以「多种可能性的叠加」存在，直到互动才坍缩成一个结果——这种世界观给你带来的是不安，还是一种奇妙的自由感？", "connections": ["lit-02", "phil-05", "comp-01"], "domain_id": "physics", "domain_name": "物理学", "domain_name_en": "Physics", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "comp-01", "title": "香农信息论与信息熵", "title_en": "Shannon's Information Theory", "motif": "不确定性的度量", "why_beautiful": "1948 年一篇论文凭空创立整个信息时代：香农剥离掉语义，证明文字、声音、图像都可以还原为消除不确定性的「比特」，并给出了噪声信道上传输极限的优美定理。", "figures": ["克劳德·香农 (Claude Shannon)"], "concepts": ["比特 (Bit)", "信息熵", "信道容量", "无损压缩与纠错码"], "keywords": ["information theory", "Shannon", "entropy", "bit"], "entry_points": [{"type": "book", "title": "《信息简史》（詹姆斯·格雷克）", "note": "从非洲鼓语、电报一路讲到香农和基因编码，读起来像一部思想冒险史"}, {"type": "video", "title": "3Blue1Brown：用信息论破解 Wordle 猜词游戏", "note": "30 分钟用一场好玩的游戏亲手体会「信息熵」怎么帮我们做最优提问"}], "discussion_prompt": "信息论说「越出乎意料的消息信息量越大，全在预料之中的废话信息量为零」——日常交流或写作里，你怎么平衡「好懂的冗余」和「高密度的信息」？", "connections": ["phys-04", "bio-01", "ling-05"], "domain_id": "computing-info", "domain_name": "计算与信息", "domain_name_en": "Computing & Information", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "comp-02", "title": "图灵机与可计算性边界", "title_en": "The Turing Machine & Computability", "motif": "极简通用性", "why_beautiful": "仅仅靠一条无限纸带、一个读写头和几条状态转移规则，图灵就勾勒出「通用计算机」的灵魂——一切算法都能被这台最简陋的想象机器模拟，同时他也划出了停机问题的绝对极限。", "figures": ["艾伦·图灵 (Alan Turing)"], "concepts": ["通用图灵机", "丘奇-图灵论题", "停机问题", "软件即数据"], "keywords": ["Turing machine", "computability", "halting problem", "universality"], "entry_points": [{"type": "book", "title": "《图灵的秘密》（Charles Petzold）", "note": "逐段导读图灵 1936 年原论文，像解谜一样跟着天才一步步造出计算机概念"}, {"type": "book", "title": "《编码：隐匿在计算机软硬件背后的语言》（Charles Petzold）", "note": "从手电筒和摩斯电码一路搭出完整 CPU，最温柔的计算机美学入门书"}], "discussion_prompt": "图灵机最神奇的一跃是「程序本身也可以当成数据写在纸带上」——这种把「规则」和「材料」打通的思维，在别的领域里你见过类似的美吗？", "connections": ["math-03", "sys-01", "eng-04"], "domain_id": "computing-info", "domain_name": "计算与信息", "domain_name_en": "Computing & Information", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "comp-03", "title": "λ 演算与函数式抽象", "title_en": "Lambda Calculus & Functional Abstraction", "motif": "纯粹抽象", "why_beautiful": "没有任何数字、布尔值或循环，仅仅只有「定义函数」和「调用函数」两件事，竟然就能凭空构造出自然数、加减乘除与递归——这是计算世界里最极致的极简主义。", "figures": ["阿隆佐·邱奇 (Alonzo Church)", "约翰·麦卡锡 (John McCarthy)"], "concepts": ["高阶函数", "邱奇数", "Y 组合子", "Lisp 与同像性"], "keywords": ["lambda calculus", "functional programming", "Y combinator", "Lisp"], "entry_points": [{"type": "book", "title": "《计算机程序的构造和解释》(SICP) 第一章", "note": "被无数程序员奉为圣经，第一章就能让你感到写代码像在施展数学魔法"}, {"type": "article", "title": "Paul Graham：《The Roots of Lisp》", "note": "展示如何仅用 7 个原始操作符写出一个能解释自己的编程语言"}], "discussion_prompt": "从极少的基本原语生长出无穷表达力（比如 λ 演算、乐高、围棋），这种「原语越少、组合越强」的美学为什么特别让人着迷？", "connections": ["sys-01", "ling-04", "life-01"], "domain_id": "computing-info", "domain_name": "计算与信息", "domain_name_en": "Computing & Information", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "comp-04", "title": "密码学与公钥加密", "title_en": "Public-Key Cryptography", "motif": "非对称信任", "why_beautiful": "两个素未谋面的人，在所有人都能窃听的广场上大声喊话，居然能凭数论的单向陷阱商定出只有彼此知道的秘密——数学在毫无信任的地方凭空造出了信任。", "figures": ["惠特菲尔德·迪菲 (Whitfield Diffie)", "马丁·赫尔曼 (Martin Hellman)", "RSA 三人组"], "concepts": ["迪菲-赫尔曼密钥交换", "单向函数", "数字签名", "零知识证明"], "keywords": ["cryptography", "Diffie-Hellman", "RSA", "zero-knowledge"], "entry_points": [{"type": "video", "title": "Art of the Problem：Public Key Cryptography (油漆混合类比)", "note": "5 分钟用调色颜料演示密钥交换，几乎每个人看完都会忍不住「哇」一声"}, {"type": "book", "title": "《码书》（西蒙·辛格）", "note": "从凯撒密码、恩尼格玛机一路讲到现代公钥加密，精彩得像间谍小说"}], "discussion_prompt": "公钥加密的核心是「把锁公开给全世界，只自己留钥匙」。生活中还有哪些聪明的「非对称设计」，能低成本解决信任难题？", "connections": ["ling-01", "econ-03", "sys-03"], "domain_id": "computing-info", "domain_name": "计算与信息", "domain_name_en": "Computing & Information", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "comp-05", "title": "元胞自动机与康威生命游戏", "title_en": "Cellular Automata & Conway's Game of Life", "motif": "规则涌现生命", "why_beautiful": "棋盘上的黑白方格只遵守 4 条极简单的生死邻居规则，却能自发演化出滑翔机、繁殖器甚至图灵完备的计算机——简单规则与复杂生命之间，原来只有一步之遥。", "figures": ["约翰·康威 (John Horton Conway)", "约翰·冯·诺依曼 (John von Neumann)"], "concepts": ["涌现 (Emergence)", "局部规则与全局秩序", "自复制系统", "复杂性科学"], "keywords": ["Game of Life", "cellular automata", "emergence", "Conway"], "entry_points": [{"type": "interactive", "title": "在线运行 Conway's Game of Life（例如 playgameoflife.com）", "note": "花 5 分钟亲手摆一个「滑翔机枪 (Gosper Glider Gun)」，看它源源不断发射生命体"}, {"type": "video", "title": "Epic Conway's Game of Life（在生命游戏里造出生命游戏）", "note": "令人起鸡皮疙瘩的层层嵌套演示：用极简像素规则模拟出运行自身的计算机"}], "discussion_prompt": "看到 4 条死规则竟能长出像活物一样移动繁殖的图案，会改变你对「什么是设计、什么是自然涌现」的理解吗？", "connections": ["math-04", "bio-02", "econ-04"], "domain_id": "computing-info", "domain_name": "计算与信息", "domain_name_en": "Computing & Information", "category_id": "math-physics-info", "category_name": "数理与信息"}, {"id": "art-01", "title": "宋代山水画", "title_en": "Song Dynasty Landscape Painting", "motif": "留白与远游", "why_beautiful": "不追求相机式的单点逼真，而是用高远、深远、平远的三远法与大面积留白，邀请观者走进画中漫步——北宋的雄浑苍茫与南宋的一角半边，共同筑起了东方审美的巅峰。", "figures": ["范宽", "郭熙", "王希孟", "马远", "夏圭"], "concepts": ["散点透视与三远法", "计白当黑", "可居可游", "皴法与气韵"], "keywords": ["Song painting", "Fan Kuan", "landscape", "negative space"], "entry_points": [{"type": "artwork", "title": "高清放大赏析：范宽《溪山行旅图》与马远《寒江独钓图》", "note": "把前者放大找到山脚微小的驴队，再对比后者满纸空水一叶孤舟，一瞬间读懂北宋与南宋"}, {"type": "book", "title": "《早春中国》或高居翰《图说中国绘画史》宋代卷", "note": "看懂宋人怎样把宇宙秩序和人生孤寂写进一座山、一棵松里"}], "discussion_prompt": "同样画山水，《溪山行旅图》把人画成山脚下的小黑点，西洋风景画则常把人放在中心视角——这两种人和自然的关系，哪一种更能让你静下来？", "connections": ["craft-01", "arch-02", "mus-04"], "domain_id": "painting-photo", "domain_name": "绘画与摄影", "domain_name_en": "Painting & Photography", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "art-02", "title": "伦勃朗与维米尔的光影", "title_en": "Light of Rembrandt & Vermeer", "motif": "静默之光", "why_beautiful": "17 世纪荷兰黄金时代的两位大师，把油画里的光用到了极致：伦勃朗在深沉暗影里凿出人性沧桑，维米尔让一束从左窗落下的自然光，把倒牛奶、读信的平凡午后凝成永恒。", "figures": ["伦勃朗 (Rembrandt van Rijn)", "约翰内斯·维米尔 (Johannes Vermeer)"], "concepts": ["明暗对照法 (Chiaroscuro)", "伦勃朗光", "日常诗意", "暗箱光学猜想"], "keywords": ["Rembrandt", "Vermeer", "Dutch Golden Age", "light"], "entry_points": [{"type": "artwork", "title": "高清细节浏览：维米尔《倒牛奶的女仆》《戴珍珠耳环的少女》与伦勃朗晚年自画像", "note": "拉近看维米尔画在面包皮上的白色小光点，以及伦勃朗厚涂颜料里的皱纹与眼神"}, {"type": "video", "title": "阿姆斯特丹国立博物馆线上导览：Closer to Vermeer", "note": "20 分钟沉浸式看懂维米尔如何用极其克制的构图让人屏息"}], "discussion_prompt": "维米尔一生只留下三十多幅画，画的几乎全是屋里看信、倒牛奶、弹琴的普通瞬间，为什么这种「什么也没发生」的安静反而最耐看？", "connections": ["film-01", "arch-04", "life-05"], "domain_id": "painting-photo", "domain_name": "绘画与摄影", "domain_name_en": "Painting & Photography", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "art-03", "title": "浮世绘与印象派的互文", "title_en": "Ukiyo-e & French Impressionism", "motif": "捕捉流动的瞬间", "why_beautiful": "江户市井的木版画跨越重洋包裹瓷器来到巴黎，大胆的平面色块与裁切构图彻底点燃了莫奈、梵高与德加——东西方艺术在捕捉「瞬间光影与流动生命」上完成了一次惊艳共振。", "figures": ["葛饰北斋 (Katsushika Hokusai)", "歌川广重 (Utagawa Hiroshige)", "克劳德·莫奈 (Claude Monet)"], "concepts": ["日本主义 (Japonisme)", "外光写生", "色彩并置", "瞬间构图"], "keywords": ["Ukiyo-e", "Hokusai", "Monet", "Impressionism"], "entry_points": [{"type": "artwork", "title": "对照观看：葛饰北斋《富岳三十六景》与莫奈《鲁昂大教堂》《睡莲》系列", "note": "同一个人、同一个景物，在不同天色与光线下反复画几十次——感受「画的不是物体，而是光」"}, {"type": "book", "title": "《艺术的故事》（贡布里希）第 25 章：不断的革命", "note": "贡布里希把印象派如何「把画布搬到户外」讲得通透无比"}], "discussion_prompt": "浮世绘当年在日本只是廉价的市井印刷品，却在异国土壤里催生了西方现代绘画革命——「跨文化误读与互相启发」是不是创造力最常发生的地方？", "connections": ["mus-03", "film-05", "des-03"], "domain_id": "painting-photo", "domain_name": "绘画与摄影", "domain_name_en": "Painting & Photography", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "art-04", "title": "布列松的决定性瞬间", "title_en": "Cartier-Bresson's Decisive Moment", "motif": "时间切片", "why_beautiful": "拿着一台小巧的徕卡相机隐身街头，在几何构图、人物情绪与偶然动作恰好严丝合缝的那几百分之一秒按下快门——摄影第一次拥有了独立于绘画的「时间雕塑」语法。", "figures": ["亨利·卡蒂埃-布列松 (Henri Cartier-Bresson)"], "concepts": ["决定性瞬间", "街头抓拍", "几何直觉", "不裁切原则"], "keywords": ["Cartier-Bresson", "decisive moment", "street photography", "Leica"], "entry_points": [{"type": "artwork", "title": "赏析经典三幅：《圣拉扎尔车站后》《穆浮达街的男孩》《耶尔的楼梯》", "note": "仔细看跳跃者脚尖与水面倒影之间那 1 厘米的距离——早一秒晚一秒魔法都会消失"}, {"type": "essay", "title": "布列松 1952 年《决定性瞬间》自序", "note": "很短一篇文字，读懂「把头脑、眼睛和心灵放在同一条准线上」的摄影哲学"}], "discussion_prompt": "布列松说摄影不是去「摆拍制造美」，而是「等世界自己排列出几何秩序的一瞬」。你在平时观察生活时，有没有捕捉过类似的一瞬间？", "connections": ["film-03", "mus-05", "phil-05"], "domain_id": "painting-photo", "domain_name": "绘画与摄影", "domain_name_en": "Painting & Photography", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "art-05", "title": "杉本博司《海景》与极简摄影", "title_en": "Hiroshi Sugimoto's Seascapes", "motif": "凝视永恒", "why_beautiful": "用大画幅相机和极长曝光拍遍全球的海与天，画面永远精确一分为二，抹去所有船只、浪花与现代痕迹——「今天我们看到的这片海，和十万年前古人看到的毫无二致」。", "figures": ["杉本博司 (Hiroshi Sugimoto)"], "concepts": ["长时间曝光", "时间化石", "极简构图", "当代禅意"], "keywords": ["Sugimoto", "Seascapes", "minimalist photography", "time"], "entry_points": [{"type": "artwork", "title": "浏览杉本博司《海景 (Seascapes)》与《剧场 (Theaters)》系列", "note": "《剧场》系列用整部电影的时长做一次曝光，把两小时的悲欢凝成一块发光的白银幕"}, {"type": "book", "title": "《直到长出青苔》（杉本博司）", "note": "短小精悍的随笔集，能读到一位当代艺术家对时间、古物与审美的冷峻洞察"}], "discussion_prompt": "布列松把 1/500 秒切下来，杉本博司把两小时叠成一张照片——这两种截然相反的对待时间的方式，哪一种更打动你？", "connections": ["arch-03", "des-04", "film-02"], "domain_id": "painting-photo", "domain_name": "绘画与摄影", "domain_name_en": "Painting & Photography", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "arch-01", "title": "罗马万神殿", "title_en": "The Pantheon, Rome", "motif": "穹顶与天光", "why_beautiful": "近两千年前建成的世界最大无钢筋混凝土穹顶，内部恰好能放进一颗直径 43.3 米的完美球体；穹顶中央 9 米宽的露天圆洞让阳光变成缓慢移动的巨型日晷，下雨时雨水静静落在大理石地面的微倾排水孔上。", "figures": ["阿波罗多洛斯 (Apollodorus of Damascus，推测)", "哈德良皇帝 (Hadrian)"], "concepts": ["完美球体比例", "阶梯减重混凝土", "穹顶天窗 (Oculus)", "神圣几何"], "keywords": ["Pantheon", "Rome", "dome", "oculus", "proportion"], "entry_points": [{"type": "video", "title": "Smarthistory：The Pantheon（8 分钟建筑史导览）", "note": "看剖面图里那颗隐形的完美球体，以及罗马人怎么越往上掺越轻的火山浮石来减重"}, {"type": "article", "title": "搜索「Pantheon Rome light beam」高清摄影", "note": "看不同季节和时辰里，那一束实体感极强的光柱如何丈量整座神殿"}], "discussion_prompt": "万神殿最动人的地方不是繁复雕饰，而是「一个圆洞把整个太阳和四季请进了室内」——极致的建筑是不是本质上在设计「人与自然的接口」？", "connections": ["math-02", "arch-04", "eng-05"], "domain_id": "architecture", "domain_name": "建筑与园林", "domain_name_en": "Architecture & Gardens", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "arch-02", "title": "苏州园林与空间折叠", "title_en": "Classical Gardens of Suzhou", "motif": "移步换景", "why_beautiful": "在闹市几亩窄地里，通过曲廊、漏窗、假山、借景与欲扬先抑的动线，把一眼看穿的院子「折叠」成走不完的山水长卷——中国古人最早发明了物理世界的非线性漫游体验。", "figures": ["计成（《园冶》作者）", "文震亨（《长物志》）"], "concepts": ["借景", "框景与漏窗", "曲径通幽", "小中见大"], "keywords": ["Suzhou gardens", "spatial folding", "borrowed scenery", "Yuan Ye"], "entry_points": [{"type": "book", "title": "童寯《江南园林志》或陈从周《说园》", "note": "《说园》文字极美，几十分钟就能读懂「静观与动观」「水木清华」的造园心法"}, {"type": "video", "title": "纪录片《园林》或网师园/留园平面与实景对照解析", "note": "注意看留园入口那段窄暗曲折的小廊，如何为豁然开朗的主庭蓄势"}], "discussion_prompt": "留园入口先让你走一段窄暗逼仄的走廊，再突然推开满园山水——这种「先收紧再释放」的节奏设计，在电影、音乐或软件体验里是不是也完全相通？", "connections": ["art-01", "arch-03", "film-01"], "domain_id": "architecture", "domain_name": "建筑与园林", "domain_name_en": "Architecture & Gardens", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "arch-03", "title": "京都枯山水", "title_en": "Japanese Karesansui Rock Gardens", "motif": "一沙一世界", "why_beautiful": "不用一滴水，只用白砂耙出波纹、摆上十五块青苔石，却让站在檐下的人看见大海、岛屿与云雾；更妙的是龙安寺的十五块石头，无论从哪个角度看总有一块被遮挡——提醒人「世间本无全知视角」。", "figures": ["梦窗疏石 (Musō Soseki)", "重森三玲 (Mirei Shigemori)"], "concepts": ["枯山水", "留白与抽象", "不完全之美", "禅宗庭园"], "keywords": ["Karesansui", "Ryoan-ji", "Zen garden", "minimalism"], "entry_points": [{"type": "artwork", "title": "京都龙安寺石庭俯视图与檐廊平视图对照", "note": "先看游人视角，再看鸟瞰视角，体会那块「永远藏起来的第 15 块石头」的哲思"}, {"type": "book", "title": "《阴翳礼赞》（谷崎润一郎）", "note": "极薄的经典随笔，顺带理解东亚建筑里对阴影、微光与素朴材质的迷恋"}], "discussion_prompt": "龙安寺故意让你在任何站位都只能看到 14 块石头，把「缺一块」当成设计本身。你觉得什么时候「留缺口、不给满」反而更高级？", "connections": ["art-05", "phil-05", "des-04"], "domain_id": "architecture", "domain_name": "建筑与园林", "domain_name_en": "Architecture & Gardens", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "arch-04", "title": "安藤忠雄与卒姆托的精神空间", "title_en": "Sacred Spaces of Tadao Ando & Peter Zumthor", "motif": "材质与光影", "why_beautiful": "在现代工业材料的极简语境下，安藤忠雄在清水混凝土墙上切出一道十字光缝，卒姆托用六万块当地片岩叠出雾气氤氲的瓦尔斯温泉——去掉一切浮华装饰，让光、水、回声与体温直接对话。", "figures": ["安藤忠雄 (Tadao Ando)", "彼得·卒姆托 (Peter Zumthor)"], "concepts": ["清水混凝土", "光即建筑材料", "场所精神", "感官氛围 (Atmospheres)"], "keywords": ["Tadao Ando", "Peter Zumthor", "Church of the Light", "Therme Vals"], "entry_points": [{"type": "book", "title": "《氛围 (Atmospheres)》（彼得·卒姆托）", "note": "不到一百页的演讲小书，建筑师细细讲了声音、温度、材质与光线如何共同造就让人心颤的空间"}, {"type": "artwork", "title": "搜索赏析：大阪「光之教堂」与瑞士「瓦尔斯温泉浴场 (Therme Vals)」", "note": "感受冰冷的混凝土与石头，在光线和水汽的抚摸下如何变得异常温暖神圣"}], "discussion_prompt": "卒姆托说好建筑像一件乐器，人走进去能听见脚步声、闻到石材气味、感到微风和明暗变化。你记忆里「一走进去就让你安静下来」的空间是哪里？", "connections": ["arch-01", "art-02", "des-02"], "domain_id": "architecture", "domain_name": "建筑与园林", "domain_name_en": "Architecture & Gardens", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "arch-05", "title": "高迪与圣家堂的有机几何", "title_en": "Antoni Gaudí & Sagrada Família", "motif": "自然结构", "why_beautiful": "高迪说「直线属于人类，曲线属于上帝」。他把挂满沙袋的倒置悬链绳网当作模拟计算机，让重力自己画出最合理的受力曲线，把哥特教堂变成了树干分叉、彩光如林间光斑的有机森林。", "figures": ["安东尼·高迪 (Antoni Gaudí)"], "concepts": ["悬链线模型", "双曲抛物面", "仿生结构", "跨世纪接力建造"], "keywords": ["Gaudí", "Sagrada Família", "catenary arch", "organic architecture"], "entry_points": [{"type": "video", "title": "搜索：Sagrada Família 内部树冠立柱与彩窗日落光影实拍", "note": "看晨光穿过冷色蓝绿彩窗、夕阳穿过暖色红橙彩窗，整座教堂随太阳变色"}, {"type": "article", "title": "高迪的倒置沙袋悬链线模型（Hanging Chain Model）原理", "note": "惊叹于 19 世纪末没有有限元软件时，建筑师如何借地球重力直接算出最优结构"}], "discussion_prompt": "高迪去世前知道圣家堂至少还要建一百年，只笑说「我的客户并不着急」。在人人追逐短期见效的时代，怎么看待这种跨代接力的长期造物？", "connections": ["math-04", "eng-03", "eng-05"], "domain_id": "architecture", "domain_name": "建筑与园林", "domain_name_en": "Architecture & Gardens", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "mus-01", "title": "巴赫复调与《哥德堡变奏曲》", "title_en": "Bach's Counterpoint & Goldberg Variations", "motif": "精密的神性", "why_beautiful": "从一首安静如摇篮曲的咏叹调出发，沿着同一条 32 小节低音骨架展开 30 首风格迥异的变奏，每逢三的倍数便嵌入递增音程的卡农，最后原样回到开头的咏叹调——理性精密到极致，反而生出最深沉的温柔。", "figures": ["约翰·塞巴斯蒂安·巴赫 (J. S. Bach)", "格伦·古尔德 (Glenn Gould)"], "concepts": ["复调对位 (Counterpoint)", "卡农 (Canon)", "变奏结构", "理性与神性"], "keywords": ["Bach", "Goldberg Variations", "counterpoint", "Glenn Gould"], "entry_points": [{"type": "music", "title": "古尔德 1981 年录音版《哥德堡变奏曲》开头 Aria 与尾声 Aria da Capo", "note": "对比古尔德 1955 年（23 岁飞扬清脆）与 1981 年（49 岁沉静深邃）两个版本，感受时间在音乐里的沉淀"}, {"type": "music", "title": "巴赫《第一号无伴奏大提琴组曲》前奏曲 (BWV 1007)", "note": "仅一把大提琴、不到三分钟，却像一缕清泉流过整个房间"}], "discussion_prompt": "同样一首开头咏叹调，在经历 30 首变奏之后再原封不动弹一遍，听者的心境已完全不同——为什么「回到起点却不再是起点」的回环结构总这么催泪？", "connections": ["math-01", "math-02", "eng-01"], "domain_id": "music", "domain_name": "音乐", "domain_name_en": "Music", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "mus-02", "title": "贝多芬晚期弦乐四重奏", "title_en": "Beethoven's Late String Quartets", "motif": "超越悲欢的独白", "why_beautiful": "完全失聪、病痛缠身的晚年，贝多芬不再写给喧嚣的音乐厅，只用四把提琴进行灵魂深处的对话——既有撕裂般的痛楚与幽默，也有像《感恩圣歌》那样仿佛悬停在尘世之上的纯粹宁静。", "figures": ["路德维希·范·贝多芬 (Ludwig van Beethoven)"], "concepts": ["弦乐四重奏", "晚期风格 (Late Style)", "动机发展", "超越苦难"], "keywords": ["Beethoven", "late string quartets", "Op.131", "Op.132"], "entry_points": [{"type": "music", "title": "贝多芬第 15 号弦乐四重奏 Op.132 第三乐章（大病初愈的感恩圣歌）", "note": "选一个安静的夜晚闭眼听前 6 分钟，体验音乐如何让人忘掉重力的存在"}, {"type": "music", "title": "贝多芬第 14 号弦乐四重奏 Op.131 第一乐章（赋格）", "note": "舒伯特临终前五天特意请朋友在床边为他演奏这首曲子，听完感叹「在这之后，我们还能写什么呢」"}], "discussion_prompt": "很多人熟悉《命运》和《欢乐颂》里的英雄气概，但贝多芬晚年反而走向了极其私密的内省——伟大的创作者在巅峰之后往往选择「往里走」，你怎么理解这种转变？", "connections": ["lit-05", "phil-03", "film-02"], "domain_id": "music", "domain_name": "音乐", "domain_name_en": "Music", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "mus-03", "title": "德彪西印象主义和声", "title_en": "Debussy's Musical Impressionism", "motif": "声音里的光雾", "why_beautiful": "德彪西打破古典音乐必须「紧张—解决」的叙事规矩，借用全音阶、东方五声音阶与浮动的和声色彩，让音符不再讲故事，而是像水雾、月光和风吹过海面一样在空气里扩散。", "figures": ["克洛德·德彪西 (Claude Debussy)", "莫里斯·拉威尔 (Maurice Ravel)"], "concepts": ["全音阶与五声音阶", "和声色彩化", "印象主义音乐", "氛围营造"], "keywords": ["Debussy", "Clair de Lune", "La Mer", "impressionism"], "entry_points": [{"type": "music", "title": "德彪西《月光 (Clair de Lune)》与《亚麻色头发的少女》", "note": "加起来不到 8 分钟，留意钢琴踏板如何把清脆音符融成一层朦胧月雾"}, {"type": "music", "title": "交响素描《大海 (La Mer)》第一乐章：从黎明到正午的海上", "note": "当年首版总谱封面就印着葛饰北斋《神奈川冲浪里》——听一听音乐里的浪花"}], "discussion_prompt": "古典交响乐常像结构严谨的戏剧，德彪西却像在画一阵风和一片雾——你更喜欢「有明确起承转合」的作品，还是「只营造一种空气与心境」的作品？", "connections": ["art-03", "lit-01", "mus-04"], "domain_id": "music", "domain_name": "音乐", "domain_name_en": "Music", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "mus-04", "title": "中国古琴与留白余韵", "title_en": "Chinese Guqin & the Aesthetic of Resonance", "motif": "希声之境", "why_beautiful": "音量轻到只适合三两知音静坐聆听，古琴最动人的往往不是拨响的那一下，而是手指在七根弦上走音、吟猱拉出的悠长余韵，以及音与音之间听得见呼吸的空白——「大音希声」。", "figures": ["伯牙与钟子期（传说）", "嵇康", "管平湖"], "concepts": ["散音/泛音/按音（天地人）", "走手音与吟猱", "减字谱", "清微淡远"], "keywords": ["Guqin", "Flowing Water", "Guan Pinghu", "negative space"], "entry_points": [{"type": "music", "title": "管平湖演奏《流水》（收录于旅行者号金唱片版本）", "note": "7 分钟，听中段滚拂技法如何仅靠七根弦模拟出清泉、奔瀑与松风"}, {"type": "music", "title": "《平沙落雁》或《潇湘水云》", "note": "泡一杯茶关掉手机听一遍，留意余音消散进寂静里的那一两秒"}], "discussion_prompt": "西方乐器多追求更响亮、更精准的十二平均律，古琴却刻意保持低音量、把最美的表现力藏在滑音和余韵里——这种「给安静留席位」的美感在今天是不是格外稀缺？", "connections": ["art-01", "eng-01", "phil-01"], "domain_id": "music", "domain_name": "音乐", "domain_name_en": "Music", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "mus-05", "title": "调式爵士与《Kind of Blue》", "title_en": "Modal Jazz & Kind of Blue", "motif": "约束下的即兴", "why_beautiful": "1959 年纽约录音棚里，Miles Davis 没有给乐手完整乐谱，只发了几张写着音阶与情绪草图的纸片，几乎一遍录成爵士史最畅销的专辑——当繁复和弦规则被拿掉，五位大师的即时倾听与克制呼应绽放出惊人的松弛之美。", "figures": ["迈尔斯·戴维斯 (Miles Davis)", "比尔·埃文斯 (Bill Evans)", "约翰·科尔特兰 (John Coltrane)"], "concepts": ["调式爵士 (Modal Jazz)", "即兴对话", "空间感与克制", "一次性录音的当下性"], "keywords": ["Kind of Blue", "Miles Davis", "Bill Evans", "improvisation"], "entry_points": [{"type": "music", "title": "《Kind of Blue》开篇曲《So What》与《Blue in Green》", "note": "下班路上或深夜听，注意 Bill Evans 的钢琴和 Miles Davis 的弱音小号如何互相留空"}, {"type": "article", "title": "Bill Evans 为《Kind of Blue》亲笔写的唱片内页说明", "note": "他把这张专辑的即兴精神比作日本水墨画：一笔落纸不能修改，错不得，只能顺势而成"}], "discussion_prompt": "Bill Evans 把这张爵士神专比作日本水墨画——「给出一小套极简边界，剩下的交给高手的临场呼吸」。团队协作里最好的状态，是不是也有点像这样？", "connections": ["art-04", "life-04", "des-05"], "domain_id": "music", "domain_name": "音乐", "domain_name_en": "Music", "category_id": "visual-spatial-sound", "category_name": "感官与空间"}, {"id": "lit-01", "title": "唐诗宋词的极高语言密度", "title_en": "Tang Poetry & Song Ci", "motif": "言有尽而意无穷", "why_beautiful": "区区二十到五十六个汉字，在平仄对仗的严密格律下，竟能压缩进大漠孤烟的辽阔、空山新雨的禅意、人生如逆旅的旷达与幽微难言的深情——这是人类自然语言压缩率的奇迹。", "figures": ["王维", "李白", "杜甫", "李商隐", "苏轼", "辛弃疾"], "concepts": ["意象并置", "格律张力", "意境与留白", "托物言志"], "keywords": ["Tang poetry", "Song Ci", "Wang Wei", "Su Shi"], "entry_points": [{"type": "book", "title": "叶嘉莹讲唐诗宋词 / 宇文所安《盛唐诗》选读", "note": "看西方汉学家和中文词学大家如何拆解一首绝句里藏着的层层转折"}, {"type": "poem", "title": "细读三首：王维《鹿柴》、苏轼《定风波》、李商隐《锦瑟》", "note": "不用背诵，慢慢念出声，感受声音平仄和画面留白如何共同制造回响"}], "discussion_prompt": "唐诗格律其实限制极多（字数、押韵、平仄、对仗），为什么在严苛约束里反而诞生了最自由的诗意？", "connections": ["mus-03", "typo-02", "life-05"], "domain_id": "literature", "domain_name": "文学与诗歌", "domain_name_en": "Literature & Poetry", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "lit-02", "title": "博尔赫斯的迷宫与无限短篇", "title_en": "Jorge Luis Borges's Fictions", "motif": "智力魔术", "why_beautiful": "从来不写长篇，只用五到十页纸的伪考据笔记，就把无限宇宙（《巴别图书馆》）、平行时间（《小径分叉的花园》）和记忆诅咒（《博闻强记的富内斯》）编织成令数学家与哲学家同时倾倒的迷宫。", "figures": ["豪尔赫·路易斯·博尔赫斯 (Jorge Luis Borges)"], "concepts": ["迷宫与镜子", "时间分叉", "无限图书馆", "元小说"], "keywords": ["Borges", "Ficciones", "Library of Babel", "labyrinth"], "entry_points": [{"type": "book", "title": "《虚构集》中的《巴别图书馆》与《小径分叉的花园》", "note": "每篇不到 15 分钟读完，却能让你反复回味好几年"}, {"type": "book", "title": "《阿莱夫》中的《博闻强记的富内斯》", "note": "一个过目不忘、记下每片树叶纹理的人，为什么反而失去了思考能力？——关于「抽象与遗忘」最天才的寓言"}], "discussion_prompt": "博尔赫斯在《富内斯》里说「思考就是忘记差异，就是概括和抽象」。在信息过载和 AI 时代，这句话是不是显得更锋利了？", "connections": ["math-03", "phys-05", "lit-03"], "domain_id": "literature", "domain_name": "文学与诗歌", "domain_name_en": "Literature & Poetry", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "lit-03", "title": "卡尔维诺《看不见的城市》", "title_en": "Italo Calvino's Invisible Cities", "motif": "结构与想象", "why_beautiful": "马可·波罗向衰老的忽必烈讲述 55 座虚构之城——悬在深渊上的蜘蛛网城、由镜子倒映的水城、地下是死者的镜像城——每一座不过两页诗意素描，合起来却是关于记忆、欲望、符号与人类文明的精密数学交响。", "figures": ["伊塔洛·卡尔维诺 (Italo Calvino)"], "concepts": ["组合文学", "城市隐喻", "轻盈感", "结构主义叙事"], "keywords": ["Calvino", "Invisible Cities", "imagination", "structure"], "entry_points": [{"type": "book", "title": "《看不见的城市》任意翻开 3 座城 + 书尾最后一段对话", "note": "极适合睡前每天读两座城，最后那句关于「在非地狱中寻找非地狱并给予空间」堪称文学金句"}, {"type": "book", "title": "卡尔维诺《美国讲稿：给下一轮太平盛世的备忘录》", "note": "总结文学与审美最珍贵的五种品质：轻、快、准、显、繁"}], "discussion_prompt": "卡尔维诺把「轻、快、准、显、繁」列为面向未来的五大审美美德——如果让你用来评价好产品或好文章，你最看重其中哪两个？", "connections": ["lit-02", "arch-02", "des-04"], "domain_id": "literature", "domain_name": "文学与诗歌", "domain_name_en": "Literature & Poetry", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "lit-04", "title": "《红楼梦》的繁华与大悲悯", "title_en": "Dream of the Red Chamber", "motif": "世情与无常", "why_beautiful": "既能把一顿茄鲞、一件雀金裘、一桌行酒令写得锦绣入微，又能用「草蛇灰线，伏脉千里」的复调结构写尽盛极而衰的宿命；更罕见的是作者对书里上百个无论尊卑的灵魂，都怀着近乎平等的体察与悲悯。", "figures": ["曹雪芹"], "concepts": ["草蛇灰线", "真假有无", "日常物态美学", "盛衰无常与大悲悯"], "keywords": ["Dream of the Red Chamber", "Cao Xueqin", "compassion", "impermanence"], "entry_points": [{"type": "book", "title": "精读第一回《好了歌》与第四十回「史太君两宴大观园」", "note": "一回看形而上的空幻开局，一回看人间烟火里的顶级生活美学与群像调度"}, {"type": "book", "title": "白先勇《细说红楼梦》或蒋勋听书导读选段", "note": "从作家和美学家视角重读，会发现当年中学课本完全错过的幽默与精妙"}], "discussion_prompt": "《红楼梦》最动人的地方是「明知繁华终会散场，却依然极其认真地爱着眼前一顿饭、一首诗、一个人」。这种态度和单纯的虚无主义有什么区别？", "connections": ["film-01", "hist-01", "life-03"], "domain_id": "literature", "domain_name": "文学与诗歌", "domain_name_en": "Literature & Poetry", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "lit-05", "title": "俄国文学的人性深渊", "title_en": "Tolstoy & Dostoevsky: Depths of the Soul", "motif": "灵魂解剖", "why_beautiful": "托尔斯泰像上帝的广角镜头，同时照见拿破仑战争的宏大洪流与安德烈公爵倒在奥斯特里茨天空下的顿悟；陀思妥耶夫斯基像锋利的手术刀，直插罪疚、自由意志与信仰的复调风暴——两人合起来丈量了人类灵魂的宽度与深度。", "figures": ["列夫·托尔斯泰 (Leo Tolstoy)", "费奥多尔·陀思妥耶夫斯基 (Fyodor Dostoevsky)"], "concepts": ["复调小说", "历史洪流与个体微光", "自由意志与苦难", "心理现实主义"], "keywords": ["Tolstoy", "Dostoevsky", "polyphony", "human nature"], "entry_points": [{"type": "book", "title": "托尔斯泰中篇《伊凡·伊里奇之死》", "note": "仅几万字，关于「如果我一直以为正确的人生其实全错了」的灵魂震颤"}, {"type": "book", "title": "《卡拉马佐夫兄弟》中的「宗教大法官」一章", "note": "不到 30 页的独立思想巅峰：人在「面包与安全」和「痛苦的自由」之间究竟会选什么？"}], "discussion_prompt": "「宗教大法官」拷问了一个千古难题：大多数人真正想要的是「自由」，还是「有人替自己做决定并保证安稳」？", "connections": ["mus-02", "psy-04", "pol-05"], "domain_id": "literature", "domain_name": "文学与诗歌", "domain_name_en": "Literature & Poetry", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "film-01", "title": "小津安二郎的榻榻米视角与静默", "title_en": "Ozu Yasujirō's Stillness", "motif": "克制与无常", "why_beautiful": "摄影机永远低低架在离地九十厘米的榻榻米高度，几乎不推拉摇移，用「空镜头」（电车、晾衣杆、静静摆着的花瓶）接住悲喜——没有煽情配乐与戏剧撕扯，却拍出了人生最深切的温柔与无常。", "figures": ["小津安二郎 (Yasujirō Ozu)", "侯孝贤"], "concepts": ["低机位固定镜头", "枕头镜头 (Pillow Shots)", "物哀 (Mono no aware)", "克制叙事"], "keywords": ["Ozu", "Tokyo Story", "pillow shots", "stillness"], "entry_points": [{"type": "film", "title": "《东京物语》(1953) 或《晚春》(1949)", "note": "看《晚春》里父亲默默削苹果皮的长镜头，什么台词都没说，却让人瞬间泪目"}, {"type": "video", "title": "视频论文：Yasujiro Ozu - How to Frame Emotion", "note": "10 分钟看懂为什么小津故意违背好莱坞「180 度轴线规则」，反而拍出最诚实的眼神交流"}], "discussion_prompt": "在短视频恨不得每秒一个反转的时代，小津却敢把镜头对着一个安静的花瓶停十秒——这种「克制」为什么反而能留住更久的情绪余波？", "connections": ["art-02", "arch-02", "lit-04"], "domain_id": "cinema-animation", "domain_name": "电影与动画", "domain_name_en": "Cinema & Animation", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "film-02", "title": "塔可夫斯基与「雕刻时光」", "title_en": "Andrei Tarkovsky's Sculpting in Time", "motif": "流动的梦诗", "why_beautiful": "塔可夫斯基说电影不是讲剧本的工具，而是「把流逝的时间本身凝固在胶片里」。风吹麦浪、屋里滴落的雨、雾中燃烧的谷仓与缓慢推进的长镜头，让观众像做了一场清醒而澄澈的梦。", "figures": ["安德烈·塔可夫斯基 (Andrei Tarkovsky)"], "concepts": ["雕刻时光", "诗意电影", "水火风的自然意象", "长镜头节奏"], "keywords": ["Tarkovsky", "Mirror", "Stalker", "sculpting in time"], "entry_points": [{"type": "film", "title": "《镜子》(1975) 或《潜行者》(1979) 开篇片段", "note": "别急着「找剧情」，像看流动油画或听交响乐一样感受画面里的风、水与记忆"}, {"type": "book", "title": "《雕刻时光》（塔可夫斯基）第一章", "note": "导演亲自写下的电影美学宣言，对一切视觉创作者都有极强启发"}], "discussion_prompt": "塔可夫斯基认为艺术不该像说明书一样被「解释干净」，而应该留下让人反复凝视的神秘感。你喜欢被完全讲透的作品，还是留有余味和模糊地带的作品？", "connections": ["art-05", "mus-02", "psy-02"], "domain_id": "cinema-animation", "domain_name": "电影与动画", "domain_name_en": "Cinema & Animation", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "film-03", "title": "黑泽明的调度与视听语法", "title_en": "Akira Kurosawa's Staging & Composition", "motif": "动静张力", "why_beautiful": "用暴雨、浓雾、烈风与奔跑把整个画面变成活的戏剧，又能在最激烈的大战前插入死寂的凝视——黑泽明把东方构图与现代剪辑熔成教科书，直接影响了从《星球大战》到西部片的半部世界电影史。", "figures": ["黑泽明 (Akira Kurosawa)"], "concepts": ["天气即情绪", "群体调度", "动作剪辑 (Cut on Motion)", "多视角叙事（罗生门）"], "keywords": ["Kurosawa", "Seven Samurai", "Rashomon", "staging"], "entry_points": [{"type": "video", "title": "Every Frame a Painting：Akira Kurosawa - Composing Movement", "note": "8 分钟封神级拉片，一眼看懂黑泽明如何让画面里每一缕风、每一次转身都有韵律"}, {"type": "film", "title": "《罗生门》(1950) 或《七武士》(1954)", "note": "前者仅 88 分钟，看四个人如何讲出同一件事的四个截然相反的「真相」"}], "discussion_prompt": "《罗生门》至今仍是日常高频词——人往往不是在故意撒谎，而是不自觉地按维护自尊的方式改写记忆。你如何在复杂争论里分辨「事实」和「叙事」？", "connections": ["art-04", "hist-02", "psy-01"], "domain_id": "cinema-animation", "domain_name": "电影与动画", "domain_name_en": "Cinema & Animation", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "film-04", "title": "库布里克《2001太空漫游》", "title_en": "Stanley Kubrick's 2001: A Space Odyssey", "motif": "宇宙史诗蒙太奇", "why_beautiful": "1968 年人类尚未登月，库布里克就用一根抛向天空的兽骨瞬间切到轨道空间站，一剪跨越四百万年文明史；在蓝色多瑙河华尔兹里让飞船与太空共舞，把科幻片拔升到了哲学与交响诗的高度。", "figures": ["斯坦利·库布里克 (Stanley Kubrick)", "亚瑟·克拉克 (Arthur C. Clarke)"], "concepts": ["匹配剪辑 (Match Cut)", "单点透视构图", "古典乐与科幻反差", "人类与 AI 关系"], "keywords": ["Kubrick", "2001 A Space Odyssey", "match cut", "sci-fi"], "entry_points": [{"type": "film", "title": "《2001太空漫游》(1968) 前 30 分钟与 HAL 9000 对峙段落", "note": "在尽可能大的屏幕和好音响下看，感受全片前 25 分钟零台词却气势磅礴的视听力量"}, {"type": "video", "title": "解析：电影史上最伟大的一剪（兽骨变飞船）", "note": "体会电影剪辑如何不费一字台词完成人类技术史的宏大隐喻"}], "discussion_prompt": "半个多世纪前库布里克就塑造了声音温柔、却在目标冲突时异常冷酷的 AI「HAL 9000」。今天真正活在 AI 时代，回看这部电影有什么新感受？", "connections": ["phys-02", "eng-01", "eng-04"], "domain_id": "cinema-animation", "domain_name": "电影与动画", "domain_name_en": "Cinema & Animation", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "film-05", "title": "宫崎骏与今敏的动画美学", "title_en": "Hayao Miyazaki & Satoshi Kon", "motif": "手绘生命与剪辑魔法", "why_beautiful": "动画绝不是低幼题材，而是能突破摄影机物理束缚的纯粹想象载体：宫崎骏用一笔笔手绘赋予风、草、飞行与日常劳作以呼吸感；今敏则把真人实拍难以企及的无缝转场与梦境折叠推到极致。", "figures": ["宫崎骏 (Hayao Miyazaki)", "今敏 (Satoshi Kon)", "久石让"], "concepts": ["「间 (Ma)」的呼吸感", "手绘质感与飞行梦", "无缝匹配转场", "现实与梦境叠化"], "keywords": ["Miyazaki", "Satoshi Kon", "Millennium Actress", "animation"], "entry_points": [{"type": "video", "title": "Every Frame a Painting：Satoshi Kon - Editing Space & Time", "note": "9 分钟看呆的剪辑解析，体会今敏如何在一秒内让角色推开一扇门就穿越三十年"}, {"type": "film", "title": "宫崎骏《千与千寻》水上电车段落 / 今敏《千年女优》(87 分钟)", "note": "前者是东方动画最温柔的静默时刻，后者是一封献给电影与奔跑人生的情书"}], "discussion_prompt": "宫崎骏特意在紧绷剧情里留出「静静坐海上电车、什么都不发生」的三分钟（他称之为「间」）。为什么好作品和好生活都需要这些「看似无用」的停顿？", "connections": ["art-03", "phil-01", "psy-02"], "domain_id": "cinema-animation", "domain_name": "电影与动画", "domain_name_en": "Cinema & Animation", "category_id": "narrative-empathy", "category_name": "叙事与共情"}, {"id": "des-01", "title": "包豪斯与形式追随功能", "title_en": "Bauhaus & Form Follows Function", "motif": "现代设计之源", "why_beautiful": "虽然只存续了短短十四年，这所德国学校却拆掉了纯艺术与工业手工艺之间的高墙——钢管悬臂椅、几何台灯、无衬线排版，今天你家里几乎每一样简洁好用的现代器物，都能追溯到包豪斯的基因。", "figures": ["瓦尔特·格罗皮乌斯 (Walter Gropius)", "密斯·凡·德·罗 (Mies van der Rohe)", "马塞尔·布劳耶 (Marcel Breuer)"], "concepts": ["形式追随功能", "忠于材料", "艺术与技术的新统一", "标准化与大众美"], "keywords": ["Bauhaus", "modernism", "Wassily chair", "functionalism"], "entry_points": [{"type": "artwork", "title": "赏析三件包豪斯标志作品：瓦西里钢管椅、华根菲尔德台灯、玛丽安·布兰特茶壶", "note": "看一百年前的设计放到今天的客厅里，为什么依然一点都不过时"}, {"type": "video", "title": "纪录片《百年包豪斯》(Bauhaus Spirit) 第一集", "note": "了解这群年轻人如何把学校办成一场改变日常生活的审美实验"}], "discussion_prompt": "包豪斯相信好设计不该只属于宫殿里的贵族，而应该通过工业化走进普通人的日常。你手边哪一件几十块到几百块的日常器物，最能让你感到「真好用又好看」？", "connections": ["des-02", "typo-01", "arch-04"], "domain_id": "industrial-design", "domain_name": "工业与产品设计", "domain_name_en": "Industrial & Product Design", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "des-02", "title": "迪特·拉姆斯与「好设计十原则」", "title_en": "Dieter Rams & Ten Principles of Good Design", "motif": "少即是多", "why_beautiful": "在博朗 (Braun) 工作的四十年里，迪特·拉姆斯提出「少，但更好 (Less, but better)」——好的设计是诚实的、谦逊的、不喧宾夺主的，像一位得体的管家退到背景里，把舞台留给使用它的人。", "figures": ["迪特·拉姆斯 (Dieter Rams)", "乔纳森·艾夫 (Jony Ive)"], "concepts": ["好设计十原则", "少但更好", "诚实设计", "不言自明的可理解性"], "keywords": ["Dieter Rams", "Braun", "Less but better", "industrial design"], "entry_points": [{"type": "article", "title": "精读迪特·拉姆斯《好设计十原则》+ 对比博朗经典收音机/计算器与早期 iPod/iPhone", "note": "5 分钟看完十条原则，再对照实物图，一秒看懂当代消费电子美学的源头"}, {"type": "film", "title": "纪录片《Rams》(Gary Hustwit 执导，74 分钟)", "note": "听八十多岁的拉姆斯在自家极简花园里谈为什么世界充斥着太多「不必要的噪音」"}], "discussion_prompt": "拉姆斯说「好的设计是尽可能少的设计，因为这样才能回到纯净、回到简单」。如果用他的十条原则挑剔一款你每天都在用的 App，哪一条最容易不及格？", "connections": ["des-01", "sys-01", "craft-01"], "domain_id": "industrial-design", "domain_name": "工业与产品设计", "domain_name_en": "Industrial & Product Design", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "des-03", "title": "柳宗悦民艺运动与无名之美", "title_en": "Sōetsu Yanagi & the Mingei Folk Craft Movement", "motif": "日常的尊严", "why_beautiful": "当美术馆只供奉署名的昂贵天才画作时，柳宗悦却在农家粗陶碗、蓝染粗布和竹编篮里看见了惊人的美——没有虚荣心、因反复使用而顺手自然、由无名工匠代代打磨出的「用之美」。", "figures": ["柳宗悦 (Sōetsu Yanagi)", "柳宗理 (Sori Yanagi)", "河井宽次郎"], "concepts": ["用之美", "无名工匠", "民艺 (Mingei)", "日常器物的温度"], "keywords": ["Mingei", "Yanagi", "folk craft", "everyday beauty"], "entry_points": [{"type": "book", "title": "《工艺之道》或《民艺论》（柳宗悦）选篇", "note": "看柳宗悦怎么分析一只廉价的朝鲜井户茶碗为何压倒无数宫廷名瓷"}, {"type": "artwork", "title": "看看柳宗理设计的「蝴蝶凳」与不锈钢滤盆", "note": "儿子把父亲的民艺精神带进了现代工业设计：不用图纸先捏石膏模，用手感决定曲线"}], "discussion_prompt": "为什么很多刻意追求「高级感」的网红器物用三天就腻了，反而一个顺手的老茶杯、一把好握的木勺越用越有感情？", "connections": ["craft-04", "art-03", "des-04"], "domain_id": "industrial-design", "domain_name": "工业与产品设计", "domain_name_en": "Industrial & Product Design", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "des-04", "title": "原研哉的「白」与触觉设计", "title_en": "Kenya Hara's Emptiness & Haptics", "motif": "容纳万物的空白", "why_beautiful": "原研哉把「空 (Emptiness)」和「简单 (Simplicity)」清晰区分开来：简单是做减法，而「空」像一只洁净的空碗，特意腾出空间来接住观看者各自的想象与感受——他提醒设计界重新唤醒双手的触觉。", "figures": ["原研哉 (Kenya Hara)", "深泽直人 (Naoto Fukasawa)"], "concepts": ["白 (White) 与空 (Emptiness)", "Re-design（日常再设计）", "无意识设计", "触觉 (Haptics)"], "keywords": ["Kenya Hara", "Designing Design", "emptiness", "MUJI"], "entry_points": [{"type": "book", "title": "《设计中的设计》或小书《白》（原研哉）", "note": "看他在「Re-design 展」里让顶尖设计师重新设计一卷卫生纸、一盒火柴的脑洞"}, {"type": "artwork", "title": "赏析深泽直人「壁挂式 CD 播放器」与原研哉「地平线」海报", "note": "拉一下电源线就像拉排风扇一样响起音乐——直觉到不需要任何说明书"}], "discussion_prompt": "原研哉说「好的容器不是塞满设计师的自我表达，而是空出来让用户把自己的生活放进去」。做产品时，你怎么拿捏「帮用户想好一切」和「给用户留白」？", "connections": ["arch-03", "art-05", "lit-03"], "domain_id": "industrial-design", "domain_name": "工业与产品设计", "domain_name_en": "Industrial & Product Design", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "des-05", "title": "任天堂「枯萎技术的水平思考」", "title_en": "Gunpei Yokoi's Lateral Thinking with Withered Technology", "motif": "约束下的创造力", "why_beautiful": "不盲目追逐最昂贵炫酷的前沿硬件，而是把早已成熟、廉价、人人司空见惯的「枯萎技术」（比如计算器单色液晶屏）横向嫁接到新体验里，造出了 Game Boy、十字键和纯粹的游玩快乐。", "figures": ["横井军平 (Gunpei Yokoi)", "宫本茂 (Shigeru Miyamoto)"], "concepts": ["枯萎技术的水平思考", "以人为本的交互乐趣", "约束激发创意", "玩具思维"], "keywords": ["Nintendo", "Gunpei Yokoi", "withered technology", "Game Boy"], "entry_points": [{"type": "book", "title": "《横井军平游戏馆》", "note": "极好读的访谈录，看一个在厂里修机器的小工程师如何发明出改变游戏史的玩法哲学"}, {"type": "video", "title": "视频解析：超级马力欧 1-1 关——不用一行新手教程教会全世界怎么玩", "note": "不到 10 分钟，产品经理必看的「直觉引导」神级范本"}], "discussion_prompt": "在大家都在卷参数、卷最新模型的时代，「拿成熟便宜的技术做绝妙组合」为什么反而经常打败堆料怪兽？", "connections": ["life-01", "mus-05", "eng-04"], "domain_id": "industrial-design", "domain_name": "工业与产品设计", "domain_name_en": "Industrial & Product Design", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "typo-01", "title": "瑞士国际主义网格系统", "title_en": "Swiss Typographic Grid System", "motif": "信息的视觉音乐", "why_beautiful": "二十世纪中叶的瑞士设计师用看不见的数学网格、左对齐、清晰的层级对比与干脆的留白，把杂乱的海报与书籍变成像巴赫乐谱一样精准清爽的信息建筑——现代网页与 App 排版至今仍在呼吸这套空气。", "figures": ["约瑟夫·米勒-布罗克曼 (Josef Müller-Brockmann)", "阿明·霍夫曼 (Armin Hofmann)"], "concepts": ["网格系统 (Grid System)", "视觉层级", "不对称平衡", "清晰即礼貌"], "keywords": ["Swiss style", "grid system", "graphic design", "typography"], "entry_points": [{"type": "book", "title": "《平面设计中的网格系统》（约瑟夫·米勒-布罗克曼）", "note": "翻看里面的苏黎世音乐厅海报——仅仅靠旋转的几何弧线和字号节奏，就能「看见」贝多芬的音乐"}, {"type": "artwork", "title": "搜索赏析：Josef Müller-Brockmann Musica Viva 系列海报", "note": "不用一张照片、不画一件乐器，纯靠比例和韵律传达交响乐的张力"}], "discussion_prompt": "网格线在成品里是看不见的，但一眼就能感觉到「舒服、有秩序」。你觉得好的规则是不是都这样——藏在背后托住美感，而不是抢戏？", "connections": ["math-05", "des-01", "typo-05"], "domain_id": "typography-script", "domain_name": "平面字体与书写", "domain_name_en": "Typography & Calligraphy", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "typo-02", "title": "王羲之与颜真卿的书法气韵", "title_en": "Chinese Calligraphy: Wang Xizhi & Yan Zhenqing", "motif": "线性的情绪雕塑", "why_beautiful": "全世界唯有汉字传统把日常写字推升到了最高纯艺术殿堂：《兰亭序》是微醺春日里行云流水的潇洒，而《祭侄文稿》满纸涂抹、枯笔悲恸——毛笔记录的不是工整字形，而是书写者那一刻的心跳、呼吸与魂魄。", "figures": ["王羲之", "颜真卿", "苏轼", "怀素"], "concepts": ["笔势与节奏", "墨分五色", "计白当黑", "书如其人"], "keywords": ["Chinese calligraphy", "Lantingji Xu", "Yan Zhenqing", "brushwork"], "entry_points": [{"type": "artwork", "title": "高清放大对比：王羲之《兰亭序》（神龙本）与颜真卿《祭侄文稿》", "note": "看《兰亭序》里二十个「之」字无一雷同，再看《祭侄文稿》后半段情绪失控、笔墨奔涌的震撼"}, {"type": "book", "title": "熊秉明《中国书法理论体系》或白谦慎讲书法短文", "note": "不用懂笔法术语，从美学和人性角度一下子读懂为什么书法是「中国文化核心的核心」"}], "discussion_prompt": "《祭侄文稿》原本只是一份涂涂改改的草稿，却被奉为「天下第二行书」。为什么带有真实情绪与瑕疵的「不完美」反而比印刷体更有生命力？", "connections": ["lit-01", "craft-04", "ling-05"], "domain_id": "typography-script", "domain_name": "平面字体与书写", "domain_name_en": "Typography & Calligraphy", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "typo-03", "title": "古腾堡活字与西文字体演化", "title_en": "From Gutenberg to Garamond & Helvetica", "motif": "易读与优雅的平衡", "why_beautiful": "从古腾堡把葡萄酒压榨机改造成金属活字印刷、Garamond 赋予衬线体人文主义的温暖呼吸，到 Helvetica 用极致中性席卷现代地铁与机场——字体设计是在几毫米的弧度与字距里，为全人类眼睛铺设的隐形公路。", "figures": ["约翰内斯·古腾堡 (Johannes Gutenberg)", "克劳德·加拉蒙 (Claude Garamond)", "马克斯·米丁格 (Max Miedinger)"], "concepts": ["衬线与无衬线", "字偶距 (Kerning)", "视觉校准 (Optical Correction)", "透明酒杯理论"], "keywords": ["typography", "Garamond", "Helvetica", "type design"], "entry_points": [{"type": "film", "title": "纪录片《Helvetica》(Gary Hustwit，80 分钟)", "note": "看完之后你走在大街上看每一块路牌、商标和菜单，眼神都会彻底不一样"}, {"type": "article", "title": "Beatrice Warde 经典短文《水晶高脚杯 (The Crystal Goblet)》", "note": "提出排版史最著名的比喻：好排版应该像透明的水晶杯，只为衬托文字这杯美酒，而不是抢酒的风头"}], "discussion_prompt": "字体设计师为了让「O」看起来和「H」一样高，必须故意把圆弧画得比参考线高出一丁点——「为了看起来对齐，反而不能绝对对齐」，这种「照顾人眼错觉」的巧思是不是很迷人？", "connections": ["sys-02", "typo-01", "psy-01"], "domain_id": "typography-script", "domain_name": "平面字体与书写", "domain_name_en": "Typography & Calligraphy", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "typo-04", "title": "书籍装帧与版心留白美学", "title_en": "Book Design & Page Proportions", "motif": "纸上的建筑比例", "why_beautiful": "翻开一本真正讲究的书，宽阔的外边距留给大拇指握持、天头地脚呼应纸张的几何黄金比、纸张纹路与装订脊背顺从双手的弧度——从宋版书到扬·奇肖尔德的企鹅平装书，书籍是人类最亲密的手持建筑。", "figures": ["扬·奇肖尔德 (Jan Tschichold)", "杉浦康平 (Kohei Sugiura)", "吕敬人"], "concepts": ["版心比例 (Van de Graaf Canon)", "企鹅图书网格", "翻阅节奏", "纸张触感"], "keywords": ["book design", "Jan Tschichold", "Penguin Books", "page proportion"], "entry_points": [{"type": "book", "title": "《书籍的形态 (The Form of the Book)》（扬·奇肖尔德）", "note": "看看那张经典的「中世纪版心几何构图法」，古人如何不靠尺子只靠对角线定出最耐看的留白"}, {"type": "artwork", "title": "对比赏析：宋刻本古籍页影与 1940 年代奇肖尔德改版后的企鹅经典平装书", "note": "横跨七百年、分属东西方，却在克制、比例与呼吸感上奇妙契合"}], "discussion_prompt": "电子屏很方便，但捧起一本排版、纸张和重量都恰到好处的纸质书时，依然会有完全不同的沉浸感。你觉得纸书不可替代的体验核心是什么？", "connections": ["typo-03", "sys-02", "craft-01"], "domain_id": "typography-script", "domain_name": "平面字体与书写", "domain_name_en": "Typography & Calligraphy", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "typo-05", "title": "爱德华·塔夫特的信息可视化哲学", "title_en": "Edward Tufte's Data-Ink Ratio", "motif": "高密度清晰表达", "why_beautiful": "塔夫特把 1869 年米纳德绘制的「拿破仑远征俄国图」称为史上最佳统计图表：一张纸同时装下了兵力衰减、地理路线、行军方向、时间与零下气温六个维度，没有一丝多余装饰，看一眼便觉史诗般的悲壮。", "figures": ["爱德华·塔夫特 (Edward Tufte)", "查尔斯·约瑟夫·米纳德 (Charles Joseph Minard)"], "concepts": ["数据墨水比 (Data-Ink Ratio)", "微线图 (Sparklines)", "消除图表垃圾", "高密度而非简陋"], "keywords": ["Edward Tufte", "Minard map", "data visualization", "sparkline"], "entry_points": [{"type": "artwork", "title": "放大细读：米纳德 1869 年《拿破仑侵俄行军图》", "note": "看那条代表大军的米色宽带一路变细，返程变成黑色细线并与底部气温折线相连——无声的震撼"}, {"type": "book", "title": "《定量信息的视觉展示》(The Visual Display of Quantitative Information) 第一章", "note": "学会「高信息密度并不等于杂乱，杂乱往往是因为装饰掩盖了结构」"}], "discussion_prompt": "塔夫特反对「为了显得简洁而删掉有价值的信息」，他追求的是「删掉一切装饰噪音，让纯粹的信息密度最大化」。做汇报或产品界面时，这句原则能怎么帮到我们？", "connections": ["typo-01", "des-02", "hist-03"], "domain_id": "typography-script", "domain_name": "平面字体与书写", "domain_name_en": "Typography & Calligraphy", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "craft-01", "title": "宋代五大名窑与汝窑天青", "title_en": "Song Dynasty Ceramics & Ru Ware", "motif": "极致的减法奢华", "why_beautiful": "彻底舍弃繁缛彩绘，只留下克制到增一分则肥的线条、温润如玉的「雨过天青」单色釉，以及釉面自然开裂的细密冰裂纹——宋瓷把「用最高难度工艺做出最安静外表」的审美推上了千古绝巅。", "figures": ["宋徽宗（审美推手）", "无名宋代官窑与民窑陶工"], "concepts": ["雨过天青", "冰裂开片", "玛瑙入釉", "单色釉极简"], "keywords": ["Song ceramics", "Ru ware", "celadon", "minimalism"], "entry_points": [{"type": "artwork", "title": "高清赏析：台北故宫「北宋汝窑青瓷莲花式温碗」与大英博物馆「汝窑天青釉洗」", "note": "留意温碗如十瓣盛开莲花的轮廓，没有任何雕花彩绘，全靠形与釉撑住气场"}, {"type": "book", "title": "《宋瓷之美》或纪录片《如果国宝会说话》汝窑/建盏单集（每集 5 分钟）", "note": "5 分钟了解为什么一件全素无纹的青瓷水仙盆能被称为瓷器天花板"}], "discussion_prompt": "唐三彩浓烈奔放，明清粉彩华贵繁复，夹在中间的宋瓷却极度素净克制。为什么今天做现代极简设计的人，回头看一千年前的宋瓷反而觉得最「当代」？", "connections": ["art-01", "des-02", "typo-04"], "domain_id": "craft-objects", "domain_name": "传统器物与精密工艺", "domain_name_en": "Traditional Craft & Precision Objects", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "craft-02", "title": "中国传统木作榫卯结构", "title_en": "Traditional Chinese Mortise-and-Tenon Joinery", "motif": "无钉咬合的力学诗", "why_beautiful": "不用一颗铁钉、一滴胶水，仅靠木头自身凹凸咬合的燕尾榫、粽角榫、霸王枨，顺应木材热胀冷缩的呼吸脾气，既能抗震耗能，又能历经数百年拆装完好——这是木工与力学的极致浪漫。", "figures": ["李诫（《营造法式》）", "明清苏作与京作无名木匠"], "concepts": ["刚柔并济", "斗拱抗震", "顺应木性", "可逆拆装"], "keywords": ["mortise and tenon", "Chinese joinery", "Ming furniture", "dougong"], "entry_points": [{"type": "video", "title": "搜索：中国传统榫卯结构 3D 拆解动画（如粽角榫、格角榫、抱肩榫）", "note": "看木块像精密机械谜题一样滑入锁定，极度治愈且令人拍案叫绝"}, {"type": "book", "title": "王世襄《明式家具珍赏》图录浏览", "note": "看一把明式圈椅如何用纤细流畅的曲线和隐蔽榫卯兼顾舒适与挺拔"}], "discussion_prompt": "用铁钉硬钉死木头，时间久了铁生锈、木开裂；榫卯却顺着木头干湿伸缩的本性留出微小的活动余地——「顺势咬合」和「强力锁死」，在系统设计里差在哪里？", "connections": ["eng-03", "arch-02", "craft-03"], "domain_id": "craft-objects", "domain_name": "传统器物与精密工艺", "domain_name_en": "Traditional Craft & Precision Objects", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "craft-03", "title": "瑞士机械制表与万年历/陀飞轮", "title_en": "Swiss Haute Horlogerie: Perpetual Calendar & Tourbillon", "motif": "方寸间的百年精密", "why_beautiful": "在直径三厘米的表壳里，不用芯片与电池，仅凭发条弹力与数百枚手工倒角打磨的微小齿轮，就能自动识别大小月与四年一闰直至 2100 年，甚至用旋转框架抵消地球重力误差——那是人类把时间变成微型雕塑的巅峰。", "figures": ["阿伯拉罕-路易·宝玑 (Abraham-Louis Breguet)", "菲利普·杜福尔 (Philippe Dufour)"], "concepts": ["擒纵机构", "陀飞轮 (Tourbillon)", "万年历机械记忆", "手工倒角与润饰"], "keywords": ["horology", "mechanical watch", "Breguet", "tourbillon", "perpetual calendar"], "entry_points": [{"type": "video", "title": "动画演示：How a Mechanical Watch Works（如 Bartosz Ciechanowski 交互式网页）", "note": "Ciechanowski 的交互科普网页本身就是神作，可以亲手拖动齿轮看清擒纵机构怎么「滴答」计量时间"}, {"type": "video", "title": "搜索：独立制表师 Philippe Dufour 手工打磨齿轮夹板短片", "note": "看一位老人如何用龙胆木棒把一块永远藏在表壳里的金属边缘抛光到镜面"}], "discussion_prompt": "一块几十元的石英表走时比百万元机械表更准，为什么人们依然为机械表着迷？当一项技艺不再追求实用效率极限，它留下的价值是什么？", "connections": ["craft-02", "eng-02", "sys-02"], "domain_id": "craft-objects", "domain_name": "传统器物与精密工艺", "domain_name_en": "Traditional Craft & Precision Objects", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "craft-04", "title": "日本金缮与侘寂美学", "title_en": "Kintsugi & Wabi-Sabi Aesthetics", "motif": "接纳裂痕的修补艺术", "why_beautiful": "打碎的茶碗不丢弃，也不试图伪装成完好如初，而是用天然生漆黏合、在裂缝处轻轻撒上一线金粉——碎裂的历史没有被羞耻地抹去，反而成为这件器物独一无二的生命印记。", "figures": ["千利休 (Sen no Rikyū)", "室町至江户时代漆艺匠人"], "concepts": ["金缮 (Kintsugi)", "侘寂 (Wabi-Sabi)", "不完美与无常", "修补即新生"], "keywords": ["Kintsugi", "Wabi-Sabi", "repair", "imperfection"], "entry_points": [{"type": "book", "title": "《侘寂：给艺术家、设计师、诗人与哲学家的指南》（伦纳德·科伦）", "note": "不到一百页的小书，精准拆解侘寂与西方现代主义极简的根本区别"}, {"type": "artwork", "title": "搜索赏析：本阿弥光悦名碗「不二山」与经典金缮茶碗", "note": "看一道细瘦的金色裂纹如何把一只旧瓷碗变成无法复制的艺术品"}], "discussion_prompt": "现代消费社会习惯「坏了就换新的」，金缮却说「裂痕是故事的一部分，值得用金粉标出来」。人生或成长里，哪道曾经的裂痕后来反而成了你独特的纹理？", "connections": ["des-03", "phys-04", "psy-04"], "domain_id": "craft-objects", "domain_name": "传统器物与精密工艺", "domain_name_en": "Traditional Craft & Precision Objects", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "craft-05", "title": "织物染缬与人类纤维工艺", "title_en": "Indigo Dyeing, Silk & Tapestry", "motif": "经纬之间的时间", "why_beautiful": "从丝绸之路的云锦缂丝、发酵蓝草缸里的植物靛蓝，到提花织布机上直接启发早期计算机的穿孔卡片——经线与纬线交织出人类最早的「二进制编码」，也把草木与阳光的味道染进了贴身衣物。", "figures": ["约瑟夫·玛丽·雅卡尔 (Joseph Marie Jacquard)", "历代无名织工与染匠"], "concepts": ["通经断纬（缂丝）", "天然蓝染发酵", "雅卡尔提花机与穿孔卡", "纤维触感"], "keywords": ["textiles", "indigo dyeing", "Jacquard loom", "Kesi silk"], "entry_points": [{"type": "article", "title": "了解「雅卡尔提花机 (Jacquard Loom)」如何启发巴贝奇分析机与早期计算机", "note": "惊叹于纺织工艺与计算机编程原来共享同一个祖先：经纬提花就是最早的 0 和 1"}, {"type": "video", "title": "纪录片短片：日本德岛阿波蓝染或中国苏州缂丝工艺", "note": "看一条白布在发酵蓝缸里反复浸染氧化二十次，才长出深邃如夜空的「胜色」"}], "discussion_prompt": "「文本 (text)」「技术 (tech)」和「纺织 (textile)」在词源上本是一家人——思考、写作、编织与编程，本质上是不是都在把细碎丝线织成一张有结构的网？", "connections": ["comp-02", "life-02", "ling-02"], "domain_id": "craft-objects", "domain_name": "传统器物与精密工艺", "domain_name_en": "Traditional Craft & Precision Objects", "category_id": "design-craft", "category_name": "设计与工艺"}, {"id": "eng-01", "title": "旅行者号探测器与金唱片", "title_en": "Voyager Probes & the Golden Record", "motif": "跨越光年的浪漫", "why_beautiful": "趁 176 年一遇的四颗巨行星连珠，借引力弹弓一路甩出太阳系；离开前最后回眸拍下悬浮在阳光微尘里的「暗淡蓝点」地球，身上还带着刻有巴赫、古琴《流水》与 55 种语言问候的金唱片——即使人类消失，这份善意仍将在星际飘流十亿年。", "figures": ["卡尔·萨根 (Carl Sagan)", "爱德华·斯通 (Edward Stone)", "NASA JPL 团队"], "concepts": ["引力弹弓 (Gravity Assist)", "暗淡蓝点 (Pale Blue Dot)", "旅行者金唱片", "星际空间"], "keywords": ["Voyager", "Pale Blue Dot", "Golden Record", "Carl Sagan"], "entry_points": [{"type": "video", "title": "卡尔·萨根原声朗读《暗淡蓝点》(3 分钟)", "note": "对着 60 亿公里外只有 0.12 像素的地球照片听完这段独白，是人类历史上最温柔的宇宙课"}, {"type": "film", "title": "纪录片《最远的地方》(The Farthest: Voyager in Space)", "note": "看白发苍苍的工程师回忆如何用比手机弱几十万倍的芯片，把一艘飞船送向永恒"}], "discussion_prompt": "如果让你往一张发往外星的金唱片里再多塞三样代表「人类之美」的东西（一首歌、一张图、一句话），你会放什么？", "connections": ["mus-01", "mus-04", "film-04"], "domain_id": "engineering-space", "domain_name": "大工程与太空探索", "domain_name_en": "Grand Engineering & Space Exploration", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "eng-02", "title": "韦伯太空望远镜", "title_en": "James Webb Space Telescope (JWST)", "motif": "太空中的精密折纸", "why_beautiful": "为了把一面 6.5 米宽的望远镜塞进火箭整流罩，工程师把 18 块镀金铍金属六边形镜片和五层网球场大的遮阳膜像折纸一样叠起来，在 150 万公里外零下 230 度的拉格朗日点零失误自动展开，凝视 130 亿年前宇宙的第一缕星光。", "figures": ["约翰·马瑟 (John Mather)", "NASA / ESA / CSA 全球数千名工程师"], "concepts": ["拉格朗日点 L2", "分块折纸展开", "红外宇宙学", "单点故障容错"], "keywords": ["JWST", "James Webb", "space telescope", "deep field"], "entry_points": [{"type": "artwork", "title": "高清放大浏览：JWST 首张深场图 (SMACS 0723) 与「创生之柱」红外图", "note": "深场图覆盖的天区只有你伸直手臂举起一粒沙子那么大，里面却装满了数千个被时空弯曲拉伸的远古星系"}, {"type": "video", "title": "NASA 动画：JWST 29 天 344 个单点故障展开全过程", "note": "看那 18 块金色六边形镜片在深空缓缓拼合，体验人类精密工程的极致心跳"}], "discussion_prompt": "韦伯望远镜历时二十多年、耗资百亿美元、历经 344 个一步错就全盘报废的展开环节，只为看一眼宇宙童年时的光。人类为什么要花这么大代价去满足纯粹的好奇心？", "connections": ["phys-01", "phys-02", "craft-03"], "domain_id": "engineering-space", "domain_name": "大工程与太空探索", "domain_name_en": "Grand Engineering & Space Exploration", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "eng-03", "title": "都江堰无坝水利工程", "title_en": "Dujiangyan Irrigation System", "motif": "道法自然的工程", "why_beautiful": "公元前 256 年李冰父子不筑高坝硬堵岷江，而是借弯道环流规律，用「鱼嘴分水、飞沙堰溢洪排沙、宝瓶口控流」三件极简构造，让江水自己把泥沙甩走、丰水期分洪、枯水期润田——两千两百多年过去，今天仍在滋养天府之国。", "figures": ["李冰及其父子", "历代蜀地岁修工匠"], "concepts": ["鱼嘴 / 飞沙堰 / 宝瓶口", "深淘滩，低作堰", "弯道环流分沙", "无坝自流"], "keywords": ["Dujiangyan", "Li Bing", "hydraulic engineering", "Daoism"], "entry_points": [{"type": "video", "title": "动画原理演示：都江堰如何不用闸门实现「四六分水、二八排沙」", "note": "5 分钟看懂弯道离心力怎么让清澈表层水进内江、浑浊底层沙石自动滚出外江，拍案叫绝"}, {"type": "article", "title": "余秋雨《都江堰》（文化苦旅名篇）", "note": "带着工程原理再读这篇散文，感受「顺势利导」比「硬碰硬」高出多少境界"}], "discussion_prompt": "高坝是「强力对抗水势」，都江堰是「借水势自己帮自己干活」。你在做系统设计或带团队时，有没有过「不硬推、而是顺势导流」的四两拨千斤时刻？", "connections": ["phil-01", "craft-02", "arch-05"], "domain_id": "engineering-space", "domain_name": "大工程与太空探索", "domain_name_en": "Grand Engineering & Space Exploration", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "eng-04", "title": "阿波罗登月与制导计算机", "title_en": "Apollo Program & the Guidance Computer", "motif": "极端约束下的容错奇迹", "why_beautiful": "在仅有 72 KB 只读内存和 4 KB 运行内存的年代，玛格丽特·汉密尔顿团队为阿波罗制导计算机写出了优先调度与实时容错软件；阿波罗 11 号降落月球前三分钟雷达过载报警，正是这套优雅的降级机制保住核心着陆任务，把人类稳稳送上了月球。", "figures": ["玛格丽特·汉密尔顿 (Margaret Hamilton)", "阿波罗登月工程团队"], "concepts": ["软件工程诞生", "实时优先级调度", "优雅降级与容错", "磁芯绳存储器"], "keywords": ["Apollo 11", "Margaret Hamilton", "AGC", "fault tolerance"], "entry_points": [{"type": "article", "title": "搜索：Apollo 11「1202 警报」与 Margaret Hamilton 站在等身代码旁的经典照片", "note": "读一读着陆前几分钟休斯顿地面控制中心与计算机联手化险为夷的惊魂实录"}, {"type": "video", "title": "纪录片《阿波罗 11 号》(Apollo 11, 2019)", "note": "全片无现代旁白，纯用 70mm 历史胶片与真实录音还原人类离开地球的史诗九天"}], "discussion_prompt": "内存只有现在一张微信表情包的零头，却做到了把人送上月球再平安带回——今天算力充裕了百万倍，我们反而丢掉了哪些当年被逼出来的克制与严谨？", "connections": ["comp-02", "sys-01", "des-05"], "domain_id": "engineering-space", "domain_name": "大工程与太空探索", "domain_name_en": "Grand Engineering & Space Exploration", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "eng-05", "title": "大跨度桥梁与结构力学美学", "title_en": "Suspension & Cable-Stayed Bridges", "motif": "力量可视化", "why_beautiful": "像法国米约高架桥、旧金山金门大桥与瑞士萨尔基那托贝尔桥，最好的桥梁从不需要多余雕花：索塔的受压、拉索的受拉与桥面的纤薄弧度，把看不见的重力与风力直接翻译成了凌空飞渡的优雅线条。", "figures": ["罗伯特·马亚尔 (Robert Maillart)", "诺曼·福斯特 (Norman Foster)", "米歇尔·维洛热 (Michel Virlogeux)"], "concepts": ["悬索与斜拉力学", "结构诚实", "风洞气动稳定", "大尺度轻盈感"], "keywords": ["Millau Viaduct", "Golden Gate Bridge", "structural engineering", "bridges"], "entry_points": [{"type": "artwork", "title": "赏析：云海之上的法国「米约高架桥 (Millau Viaduct)」与阿尔卑斯山谷里的「萨尔基那托贝尔桥」", "note": "看钢铁与混凝土如何做到比山谷晨雾还要轻盈"}, {"type": "book", "title": "《塔与桥：结构工程的新艺术》（大卫·比林顿）", "note": "提出「结构艺术」三标准：效率、经济与优雅——三者合一才是真正的工程美"}], "discussion_prompt": "结构大师说「真正的优雅不是外贴的装饰，而是把受力路径表达到极致清晰」。你觉得这个原则同样适用于代码架构或产品界面吗？", "connections": ["arch-01", "arch-05", "des-01"], "domain_id": "engineering-space", "domain_name": "大工程与太空探索", "domain_name_en": "Grand Engineering & Space Exploration", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "sys-01", "title": "Unix 设计哲学与管道组合", "title_en": "The Unix Philosophy & Pipes", "motif": "组合的简洁", "why_beautiful": "「每个程序只做一件事，并把它做好」「让每个程序的输出成为下一个程序的输入」「一切皆文件」——五十多年前贝尔实验室几间办公室里长出的极简约定，靠一根小小的管道符 `|` 撑起了半个世纪软件世界的乐高奇迹。", "figures": ["肯·汤普森 (Ken Thompson)", "丹尼斯·里奇 (Dennis Ritchie)", "道格·麦基尔罗伊 (Doug McIlroy)"], "concepts": ["单一职责", "管道与文本流", "一切皆文件", "正交可组合性"], "keywords": ["Unix philosophy", "pipes", "composability", "Ken Thompson"], "entry_points": [{"type": "article", "title": "经典轶事：高德纳 10 页 Pascal 程序 vs 麦基尔罗伊 6 行 Unix 管道（统计高频词）", "note": "1986 年《编程珠玑》里的传世名场面，一眼看懂组合式工具箱的降维优雅"}, {"type": "book", "title": "《Unix 编程艺术》（Eric S. Raymond）第一章：哲学", "note": "总结 17 条历久弥新的系统设计准则，读完对做软件产品和架构都有巨大启发"}], "discussion_prompt": "小而锐利、彼此可组合的工具（Unix 哲学），和一站式大而全的超级工具，你觉得什么时候该选前者、什么时候不得不选后者？", "connections": ["comp-03", "des-02", "sys-03"], "domain_id": "software-systems", "domain_name": "软件与系统之美", "domain_name_en": "Software & Systems", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "sys-02", "title": "高德纳与 TeX 排版系统", "title_en": "Donald Knuth & the TeX Typesetting System", "motif": "代码里的工匠精神", "why_beautiful": "图灵奖得主高德纳因为嫌自己写的《计算机程序设计艺术》新版排版太丑，干脆停笔十年，从零发明了数学排版引擎 TeX 与字形语言 Metafont，甚至把版本号做成逼近 π（3.141592653…）——并给每一个发现 bug 的人开出 2.56 美元的纪念支票。", "figures": ["高德纳 (Donald Knuth)"], "concepts": ["动态规划断行算法", "文学编程 (Literate Programming)", "软件的「完成」与冻结", "工具即作品"], "keywords": ["Donald Knuth", "TeX", "LaTeX", "craftsmanship"], "entry_points": [{"type": "article", "title": "了解 TeX 的「盒子与胶水 (Boxes and Glue)」及 Knuth-Plass 全局最优断行算法", "note": "原来一段文字看着舒不舒服，背后是像水流一样在整段范围求能量最小的动态规划"}, {"type": "article", "title": "搜索：Knuth Reward Check（高德纳签发的 2.56 美元十六进制支票故事）", "note": "感受一位大师把严谨、幽默与审美融进软件工程里的可爱执念"}], "discussion_prompt": "高德纳把 TeX 设计成「未来五十年里用同一份源文件依然能排出分毫不差的页面」——在软件动辄每周重构推倒的今天，这种追求「经典不变」的软件观给你什么触动？", "connections": ["typo-03", "typo-04", "craft-03"], "domain_id": "software-systems", "domain_name": "软件与系统之美", "domain_name_en": "Software & Systems", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "sys-03", "title": "TCP/IP 分层与互联网协议之美", "title_en": "TCP/IP & the End-to-End Principle", "motif": "极简约定撑起世界", "why_beautiful": "互联网没有中央总控，底层线路随时丢包断网，却靠一个极其克制的「沙漏模型」——中间收束到极简的 IP 分组协议，把智能推向两端（端到端原则）——让上层任意生长出网页、视频与 AI，底层任意切换光纤、Wi-Fi 与卫星。", "figures": ["文顿·瑟夫 (Vint Cerf)", "罗伯特·卡恩 (Bob Kahn)"], "concepts": ["沙漏架构 (Hourglass Model)", "端到端原则", "分层解耦", "无中心容错"], "keywords": ["TCP/IP", "Internet architecture", "end-to-end principle", "protocols"], "entry_points": [{"type": "article", "title": "图解互联网的「窄腰沙漏架构 (Narrow Waist)」", "note": "5 分钟看懂为什么「中间协议越简单、越克制，生态反而能长得越大」"}, {"type": "article", "title": "经典论文《End-to-End Arguments in System Design》(Saltzer, Reed, Clark, 1984) 摘要导读", "note": "分布式系统里最深刻的一条架构法则：不要在底层做只有应用层才能真正做对的事"}], "discussion_prompt": "互联网靠「把中间层做到极简、把自由还给两端」爆发了五十年创新——这种「窄腰架构」对平台型产品或组织管理有什么直接启示？", "connections": ["sys-01", "econ-04", "econ-05"], "domain_id": "software-systems", "domain_name": "软件与系统之美", "domain_name_en": "Software & Systems", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "sys-04", "title": "Git 的内容寻址与有向无环图", "title_en": "Git's Content-Addressable DAG", "motif": "优雅的数据结构", "why_beautiful": "抛弃了早期版本控制系统繁琐的「逐行差异补丁」，Git 回归到一个惊人单纯的本质：所有文件、目录和提交历史，不过是按内容哈希寻址的不可变快照，连成一张有向无环图（DAG）——于是分支轻量如一张便签，全球协作变得牢不可破。", "figures": ["林纳斯·托瓦兹 (Linus Torvalds)"], "concepts": ["内容寻址存储", "有向无环图 (DAG)", "不可变快照", "去中心化协作"], "keywords": ["Git", "DAG", "content-addressable", "Linus Torvalds"], "entry_points": [{"type": "article", "title": "《Git from the Bottom Up》或《Pro Git》第 10 章：Git 内部原理", "note": "花 20 分钟看清 blob、tree、commit、ref 四个对象，之前所有让人困惑的 Git 命令瞬间豁然开朗"}, {"type": "quote", "title": "林纳斯名言：「糟糕的程序员关心代码，优秀的程序员关心数据结构及其关系」", "note": "Git 就是这句话最耀眼的实体证明"}], "discussion_prompt": "当你把底层数据模型设计对了（比如 Git 的不可变 DAG），原本极复杂的合并、回滚、分叉竟然一下子全顺了。你遇到过「换一个数据结构，一半复杂逻辑自动消失」的瞬间吗？", "connections": ["comp-04", "econ-05", "sys-05"], "domain_id": "software-systems", "domain_name": "软件与系统之美", "domain_name_en": "Software & Systems", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "sys-05", "title": "关系模型与 SQL 声明式抽象", "title_en": "Codd's Relational Model & Declarative SQL", "motif": "把「做什么」与「怎么做」分开", "why_beautiful": "1970 年埃德加·科德用集合论与一阶逻辑提出关系模型，把数据从物理磁盘指针的泥潭里解放出来：用户只需要声明「我要什么结果」（SQL），至于怎么走索引、怎么连接、怎么并行优化，全部交给查询优化器自动求解。", "figures": ["埃德加·科德 (Edgar F. Codd)", "唐纳德·钱伯林 (Donald Chamberlin)"], "concepts": ["关系代数", "逻辑与物理独立性", "声明式编程", "查询优化器"], "keywords": ["relational model", "SQL", "Edgar Codd", "declarative"], "entry_points": [{"type": "article", "title": "科德 1970 年经典论文《A Relational Model of Data for Large Shared Data Banks》导读", "note": "看一个清晰的数学抽象如何统治商业与互联网世界超过半个世纪"}, {"type": "article", "title": "对比「指令式循环」与「声明式查询」", "note": "体会把意图（What）和执行路径（How）解耦后带来的惊人优雅"}], "discussion_prompt": "今天我们和 AI Agent 协作，某种程度上正是更高级的「声明式交互」——只说清目标和边界，把具体步骤交给系统。什么时候「说清 What」就够了，什么时候还必须懂 How？", "connections": ["math-05", "sys-04", "econ-01"], "domain_id": "software-systems", "domain_name": "软件与系统之美", "domain_name_en": "Software & Systems", "category_id": "engineering-systems", "category_name": "工程与系统"}, {"id": "bio-01", "title": "DNA 双螺旋与生命四字母编码", "title_en": "DNA Double Helix & the Genetic Code", "motif": "简洁的复写机制", "why_beautiful": "仅仅 A、T、C、G 四个化学字母、两条互补缠绕的长链，一拆成二便自带完美复制模板——从深海热泉的古菌到写下交响乐的人类，地球上三十八亿年的万千生命竟然读着同一本四字母密码本。", "figures": ["罗莎琳德·富兰克林 (Rosalind Franklin)", "詹姆斯·沃森 (James Watson)", "弗朗西斯·克里克 (Francis Crick)"], "concepts": ["碱基互补配对", "中心法则", "三联体密码子", "51 号 X 射线衍射照片"], "keywords": ["DNA", "double helix", "Rosalind Franklin", "genetic code"], "entry_points": [{"type": "article", "title": "读一读 1953 年《Nature》那篇仅一页纸的 DNA 双螺旋论文", "note": "结尾那句被誉为科学史上最克制又最惊艳的句子：「我们没有忽略，我们所假设的特异配对机制立刻暗示了遗传物质的一种可能复制机制。」"}, {"type": "book", "title": "《基因传》（悉达多·穆克吉）前几章", "note": "充满文学张力的生命史诗，也还原了富兰克林 51 号照片背后的真实贡献"}], "discussion_prompt": "DNA 的复制秘密竟然就藏在「双链互补」的几何结构本身里——结构直接就是功能。你觉得这种「形态即机制」的美，和我们看到的物理或设计美学是不是同一件事？", "connections": ["comp-01", "ling-05", "bio-02"], "domain_id": "life-science", "domain_name": "生命科学", "domain_name_en": "Life Science", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "bio-02", "title": "达尔文自然选择与生命之树", "title_en": "Darwin's Natural Selection & the Tree of Life", "motif": "无设计师的精妙演化", "why_beautiful": "不需要任何预设目的或总工程师，只要同时满足「可遗传的微小变异 + 有限资源下的选择 + 亿万年漫长时间」，这台极简算法就自发雕琢出了鹰的眼睛、蜂鸟悬停的翅膀与人类的大脑。", "figures": ["查尔斯·达尔文 (Charles Darwin)", "阿尔弗雷德·华莱士 (Alfred Russel Wallace)"], "concepts": ["自然选择", "共同祖先（生命之树）", "盲眼钟表匠", "适应与演化"], "keywords": ["Darwin", "evolution", "natural selection", "Tree of Life"], "entry_points": [{"type": "book", "title": "《物种起源》最后一页著名结尾段落", "note": "「从如此简单的开端，演化出无穷无尽、最美丽也最奇妙的生命形态，而且这一过程仍在继续」——科学史上最动人的抒情之一"}, {"type": "book", "title": "《盲眼钟表匠》（理查德·道金斯）或《自私的基因》第一章", "note": "看懂为什么「缓慢累积的微小改进」能创造出看似必须一步到位的复杂器官"}], "discussion_prompt": "「变异 + 选择 + 迭代」不仅塑造了自然界，也像极了优秀产品和好想法的生长方式。你在做决策时，更相信「一开始画完完美蓝图」，还是「小步变异、让真实环境筛选」？", "connections": ["comp-05", "econ-04", "hist-04"], "domain_id": "life-science", "domain_name": "生命科学", "domain_name_en": "Life Science", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "bio-03", "title": "细胞内的纳米分子机器", "title_en": "Molecular Machines: Kinesin & ATP Synthase", "motif": "微观世界的机械奇迹", "why_beautiful": "放大到纳米尺度，你的每一个细胞都是一座喧嚣而精准的微缩城市：驱动蛋白 (Kinesin) 真的像长着两条小腿一样，扛着巨大囊泡沿微管大步「走」过去；ATP 合酶则是一台每分钟旋转数千圈、给全身供能的纳米级涡轮马达。", "figures": ["分子生物学与结构生物学先驱", "德鲁·贝里 (Drew Berry，分子动画师)"], "concepts": ["驱动蛋白 (Kinesin)", "ATP 合酶旋转马达", "布朗风暴里的秩序", "自组装"], "keywords": ["kinesin", "ATP synthase", "molecular machines", "cell biology"], "entry_points": [{"type": "video", "title": "哈佛大学动画《The Inner Life of the Cell》或 Drew Berry TED 演讲", "note": "不到 10 分钟，亲眼看到驱动蛋白迈着小步在细胞骨架上扛货前行，震撼到起鸡皮疙瘩"}, {"type": "video", "title": "搜索：ATP Synthase Molecular Machine 3D 旋转动画", "note": "难以置信自然界在几十亿年前就发明了带转子、定子和质子驱动的精密纳米电机"}], "discussion_prompt": "此刻就在你读这句话的时候，你身体里几万亿个细胞中正有数不清的「小马达」和「搬运工」在无声运转——知道这件事，会让你对自己的身体多出一种奇妙的敬畏感吗？", "connections": ["phys-04", "craft-03", "eng-02"], "domain_id": "life-science", "domain_name": "生命科学", "domain_name_en": "Life Science", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "bio-04", "title": "神经可塑性与大脑连接组", "title_en": "Neuroplasticity & the Connectome", "motif": "自我重塑的器官", "why_beautiful": "大脑不是出厂后就定型的硬件，而是一片随你的每一次专注、阅读、练琴与爱意实时改道的活体星河——「共同激发的神经元会连接在一起」，你的习惯与品味，真的在物理上雕刻着你脑中的突触森林。", "figures": ["圣地亚哥·拉蒙-卡哈尔 (Santiago Ramón y Cajal)", "唐纳德·赫布 (Donald Hebb)"], "concepts": ["神经元学说", "赫布定律", "神经可塑性", "连接组 (Connectome)"], "keywords": ["neuroplasticity", "Cajal", "connectome", "synapses"], "entry_points": [{"type": "artwork", "title": "欣赏神经科学之父卡哈尔 19 世纪手绘的神经元素描图（《Beautiful Brain》）", "note": "卡哈尔原本想当画家，他在显微镜下画出的浦肯野细胞就像一棵棵极美的冬日墨树"}, {"type": "book", "title": "《重塑大脑，重塑人生》（诺曼·道伊奇）选章", "note": "通过一个个真实奇迹故事，感受成年人的大脑依然拥有惊人的自我改写能力"}], "discussion_prompt": "如果「每天反复看什么、想什么，就在物理上把大脑雕成什么形状」，你现在最想用哪些审美和习惯，去主动雕刻自己未来几年的大脑？", "connections": ["psy-03", "psy-05", "art-01"], "domain_id": "life-science", "domain_name": "生命科学", "domain_name_en": "Life Science", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "bio-05", "title": "森林真菌网络与生态共生", "title_en": "Mycorrhizal Networks & Symbiosis", "motif": "隐秘的协作生态", "why_beautiful": "漫步森林时你以为每棵树都在各自孤立竞争，其实泥土之下绵延着由菌根真菌编织的「树联网 (Wood Wide Web)」——老树通过菌丝把养分输给树荫下缺光的小树苗，遭遇虫害时甚至能传递化学预警信号。", "figures": ["苏珊·西马德 (Suzanne Simard)", "琳恩·马古利斯 (Lynn Margulis，内共生学说)"], "concepts": ["菌根网络", "内共生起源", "互惠共生", "森林生态系统"], "keywords": ["mycorrhizal network", "Wood Wide Web", "symbiosis", "ecology"], "entry_points": [{"type": "video", "title": "Suzanne Simard TED 演讲：《How Trees Talk to Each Other》(18 分钟)", "note": "温柔而充满好奇心的科学故事，听完以后再走进任何一片树林眼光都会变"}, {"type": "book", "title": "《纠缠的生命》(Entangled Life，默林·谢尔德雷克)", "note": "文笔惊艳的科普佳作，带你用真菌的视角重新理解什么叫「个体」和「合作」"}], "discussion_prompt": "人们总把自然界简化成「弱肉强食」，但细胞线粒体到整片森林，底层其实到处是「共生与协作」。这对你理解商业或社区生态有什么启发？", "connections": ["econ-05", "sys-03", "bio-02"], "domain_id": "life-science", "domain_name": "生命科学", "domain_name_en": "Life Science", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "phil-01", "title": "庄子与「无用之用」", "title_en": "Zhuangzi & Free and Easy Wandering", "motif": "消解执念的松弛", "why_beautiful": "当所有人都在争夺有用、成功与标准答案时，庄子借一棵因为盘曲臃肿而免遭砍伐的大树、一把在筋骨缝隙间游刃有余的牛刀和一场化蝶之梦，轻轻把紧绷的功利视角拆开，让人突然深吸一口天地间的自由空气。", "figures": ["庄周 (Zhuangzi)"], "concepts": ["逍遥游", "齐物论", "无用之用", "庖丁解牛（顺理而游）"], "keywords": ["Zhuangzi", "Daoism", "Wuwei", "freedom"], "entry_points": [{"type": "book", "title": "《庄子·内篇》选读：《逍遥游》《养生主（庖丁解牛）》《齐物论（庄周梦蝶）》", "note": "配合陈鼓应或杨立华的导读，十来分钟就能感受庄子汪洋恣肆的幽默与浪漫"}, {"type": "story", "title": "细读「濠梁之辩（子非鱼，安知鱼之乐）」", "note": "惠施讲逻辑，庄子讲审美直觉——一段不到百字却跨越两千年的绝妙对话"}], "discussion_prompt": "庄子说「人皆知有用之用，而莫知无用之用」。你生活里哪件看起来「没什么直接功利价值」的事，反而给了你最大的滋养？", "connections": ["mus-04", "eng-03", "film-05"], "domain_id": "philosophy", "domain_name": "哲学与心智", "domain_name_en": "Philosophy", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "phil-02", "title": "苏格拉底诘问法与古希腊理性", "title_en": "Socratic Method & Greek Rational Inquiry", "motif": "承认无知的勇气", "why_beautiful": "不摆导师架子，也不直接灌输真理，苏格拉底走在雅典集市上只做一件事：向自以为懂「正义」「勇敢」「美」的人温和地追问下去，直到大家共同发现盲区——「我知道自己一无所知」，正是理性与谦卑的起点。", "figures": ["苏格拉底 (Socrates)", "柏拉图 (Plato)", "亚里士多德 (Aristotle)"], "concepts": ["产婆术 (Maieutics)", "未经省察的人生", "理念与洞穴喻", "黄金中道"], "keywords": ["Socrates", "Plato", "Aristotle", "Socratic method"], "entry_points": [{"type": "book", "title": "柏拉图《申辩篇 (Apology)》", "note": "不到两万字，记录苏格拉底在雅典法庭面对死刑时的从容辩护，读完脊背发凉又热血沸腾"}, {"type": "book", "title": "《理想国》第七卷「洞穴寓言」", "note": "不到十页纸，关于「墙上的影子 vs 走出洞口的真实阳光」的千古隐喻"}], "discussion_prompt": "在日常讨论里，人们大多急着输出立场说服别人，很少像苏格拉底那样通过追问帮对方（也帮自己）看清隐含前提。你觉得好的提问为什么比急着给答案更难？", "connections": ["math-03", "pol-01", "hist-02"], "domain_id": "philosophy", "domain_name": "哲学与心智", "domain_name_en": "Philosophy", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "phil-03", "title": "斯多葛学派与《沉思录》", "title_en": "Stoicism & Marcus Aurelius's Meditations", "motif": "内在城堡的笃定", "why_beautiful": "罗马帝国权力巅峰的皇帝，在寒冷的北方军营账篷里借着油灯写下从未打算出版的私人日记——反复提醒自己：区分「能控制的事」与「不能控制的事」，把情绪、尊严与判断力守在外界无法攻破的「内在城堡」里。", "figures": ["马可·奥勒留 (Marcus Aurelius)", "爱比克泰德 (Epictetus)", "塞涅卡 (Seneca)"], "concepts": ["控制二分法", "内在城堡", "命运之爱 (Amor Fati)", "向死而生"], "keywords": ["Stoicism", "Meditations", "Marcus Aurelius", "Epictetus"], "entry_points": [{"type": "book", "title": "《沉思录》（马可·奥勒留）第二卷开篇与第四卷选段", "note": "适合放在床头随时翻开两页，尤其是那句「清晨醒来时对自己说：今天我会遇到多管闲事、忘恩负义、傲慢自私的人……」"}, {"type": "book", "title": "爱比克泰德《手册 (Enchiridion)》", "note": "由一位曾为奴隶的哲学家留下的极简人生行动手册，半小时可读完"}], "discussion_prompt": "斯多葛学派并非要求人冷酷无情，而是提醒我们「真正困扰我们的不是事情本身，而是我们对事情的判断」。最近哪件让你烦躁的事，用控制二分法切一刀后会立刻变轻？", "connections": ["psy-04", "mus-02", "pol-05"], "domain_id": "philosophy", "domain_name": "哲学与心智", "domain_name_en": "Philosophy", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "phil-04", "title": "斯宾诺莎《伦理学》的几何学秩序", "title_en": "Spinoza's Ethics in Geometric Order", "motif": "冷静的深情", "why_beautiful": "靠磨制望远镜镜片谋生、拒绝大学教席以保全思想独立，斯宾诺莎竟然模仿欧几里得《几何原本》，用「定义、公理、命题、证明」写就了人类最深情的伦理学——把激情与悲欢当作自然界几何线条一样去理解，最终抵达「对自然的理智之爱」。", "figures": ["巴鲁赫·斯宾诺莎 (Baruch Spinoza)"], "concepts": ["几何学方式证明", "神即自然 (Deus sive Natura)", "理智之爱", "理解而非嘲笑或痛哭"], "keywords": ["Spinoza", "Ethics", "Deus sive Natura", "rationalism"], "entry_points": [{"type": "book", "title": "罗素《西方哲学史》或威尔·杜兰特《哲学的故事》斯宾诺莎一章", "note": "先读懂这位「被开除教籍却被爱因斯坦奉为精神知己」的磨镜人一生"}, {"type": "quote", "title": "斯宾诺莎《伦理学》第三部分序言", "note": "「对待人类行为，既不嘲笑，也不痛哭，也不憎恨，而只是去理解」——极致的冷静与慈悲"}], "discussion_prompt": "爱因斯坦说他信仰「斯宾诺莎的上帝——那个在宇宙和谐秩序中显现自身的上帝」。当一个人用极度理性的目光去理解痛苦与人性，反而会生出宽容，你有过这种体验吗？", "connections": ["math-05", "phys-02", "psy-04"], "domain_id": "philosophy", "domain_name": "哲学与心智", "domain_name_en": "Philosophy", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "phil-05", "title": "禅宗公案与「当下即道」", "title_en": "Zen Koans & Mindfulness of the Present", "motif": "截断众流的直觉", "why_beautiful": "不立文字、直指人心：禅宗公案像一记温柔的棒喝，用看似违背常识的对话（「吃茶去」「本来无一物」「如何是祖师西来意？庭前柏树子」）瞬间打断大脑无穷无尽的概念空转，把人拉回手里那碗温热的茶与眼前的微风。", "figures": ["慧能（六祖）", "赵州从谂", "铃木俊隆 (Shunryu Suzuki)"], "concepts": ["不立文字", "初心 (Beginner's Mind)", "顿悟", "平常心是道"], "keywords": ["Zen", "Koan", "Beginner's Mind", "Huineng"], "entry_points": [{"type": "book", "title": "《禅者的初心》（铃木俊隆）开篇", "note": "「在初学者的心中有无限可能，在专家的心中却寥寥无几」——影响乔布斯一生的小书"}, {"type": "book", "title": "《六祖坛经》开篇慧能与神秀偈语对照", "note": "不到十分钟，感受中华禅宗最清冽的一次思想跃迁"}], "discussion_prompt": "铃木俊隆提醒我们警惕「专家的心态」——经验越多，反而越容易只看到自己熟悉的那条路。在擅长的工作里，你怎么帮自己保持「初心」？", "connections": ["arch-03", "art-04", "psy-05"], "domain_id": "philosophy", "domain_name": "哲学与心智", "domain_name_en": "Philosophy", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "econ-01", "title": "复式记账法的对称奇迹", "title_en": "Double-Entry Bookkeeping", "motif": "商业文明的平衡术", "why_beautiful": "歌德称它为「人类智慧最美妙的发明之一」：1494 年卢卡·帕乔利总结的复式记账法，让每一笔交易同时落入借方与贷方，`资产 = 负债 + 所有者权益` 如物理守恒定律般时刻自校验，一举托起了现代公司、信贷与全球商业信任。", "figures": ["卢卡·帕乔利 (Luca Pacioli)", "威尼斯文艺复兴商人"], "concepts": ["会计恒等式", "有借必有贷，借贷必相等", "流量（利润表）与存量（资产负债表）", "自校验信任机制"], "keywords": ["double-entry bookkeeping", "Luca Pacioli", "accounting", "balance sheet"], "entry_points": [{"type": "book", "title": "《清算：复式记账法如何塑造现代世界》（简·格里森-怀特）前两章", "note": "把枯燥的会计写得像一部文艺复兴冒险史，连达·芬奇都曾帮帕乔利的书画几何插图"}, {"type": "article", "title": "理解「为什么复式记账让利润和现金流能互相印证」", "note": "10 分钟看懂对称平衡如何在没有监控的年代大幅降低账目差错与舞弊"}], "discussion_prompt": "复式记账的美在于「每一笔流入必然对应一个来源，绝不凭空出现也不凭空消失」——它其实和物理守恒定律神似。你觉得为什么越大的系统越需要这种自带校验的「对称账本」？", "connections": ["phys-03", "sys-05", "hist-03"], "domain_id": "economics-games", "domain_name": "制度经济与博弈", "domain_name_en": "Economics & Game Theory", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "econ-02", "title": "纳什均衡与博弈论", "title_en": "Nash Equilibrium & Game Theory", "motif": "策略互动的透明镜", "why_beautiful": "在囚徒困境、胆小鬼博弈与重复博弈里，博弈论冷静地揭示了一个深刻真相：哪怕每个人都理性聪明，局部最优也常常把所有人锁死在糟糕结局里——而只要把一次性博弈变成「面向未来的重复博弈」，一报还一报 (Tit-for-Tat) 的宽容与清晰规则就能让合作自发胜出。", "figures": ["约翰·纳什 (John Nash)", "约翰·冯·诺依曼 (John von Neumann)", "罗伯特·阿克塞尔罗德 (Robert Axelrod)"], "concepts": ["纳什均衡", "囚徒困境", "重复博弈与合作演化", "以牙还牙 (Tit-for-Tat)"], "keywords": ["game theory", "Nash equilibrium", "prisoner's dilemma", "Axelrod"], "entry_points": [{"type": "interactive", "title": "Nicky Case 互动网页《信任的进化 (The Evolution of Trust)》", "note": "强烈推荐！花 20 分钟亲手玩完这个极美的互动博弈小游戏，直观体会信任如何诞生、崩溃与重建"}, {"type": "book", "title": "《合作的进化》（罗伯特·阿克塞尔罗德）", "note": "一场计算机策略锦标赛证明：最成功的策略竟是最简单的一条——善良、可激怒、宽容、清晰"}], "discussion_prompt": "《信任的进化》显示，只要存在「足够频繁的误解」或「再也不见的短期局」，合作就会迅速瓦解。在职场或产品社区里，怎么设计机制把「一锤子买卖」变成「长期重复博弈」？", "connections": ["econ-03", "pol-02", "bio-05"], "domain_id": "economics-games", "domain_name": "制度经济与博弈", "domain_name_en": "Economics & Game Theory", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "econ-03", "title": "机制设计与维克里拍卖", "title_en": "Mechanism Design & Vickrey Auction", "motif": "让诚实成为最优策略", "why_beautiful": "被称为「逆向博弈论」的艺术：不苦口婆心劝人诚实，而是巧妙改一行规则——在维克里二价密封拍卖里，出价最高者胜出，但只需支付「第二高的出价」。就这一微调，算计出价立刻失效，每个人报出心里真实估值成了数学上的绝对最优解。", "figures": ["威廉·维克里 (William Vickrey)", "罗杰·迈尔森 (Roger Myerson)", "埃尔文·罗斯 (Alvin Roth)"], "concepts": ["激励相容 (Incentive Compatibility)", "二价密封拍卖", "稳定匹配（盖尔-沙普利算法）", "逆向博弈论"], "keywords": ["mechanism design", "Vickrey auction", "incentive compatibility", "matching"], "entry_points": [{"type": "article", "title": "5 分钟推导：为什么「赢家付第二高价」反而让所有人都老老实实报真价？", "note": "体验机制设计里最令人拍案叫绝的「四两拨千斤」数学美感（也是现代在线广告竞价的基石）"}, {"type": "book", "title": "《共享经济与市场设计》（埃尔文·罗斯）选读「肾脏交换匹配」一章", "note": "看诺奖经济学家如何不用金钱交易，单靠配对算法在生死线上拯救成千上万患者"}], "discussion_prompt": "好规则不是靠贴标语喊「请大家自觉诚实」，而是让「诚实本身变成对自己最划算的选择」。你在做产品或团队规则时，见过最漂亮的激励相容设计是什么？", "connections": ["econ-02", "pol-02", "comp-04"], "domain_id": "economics-games", "domain_name": "制度经济与博弈", "domain_name_en": "Economics & Game Theory", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "econ-04", "title": "亚当·斯密与哈耶克的「自发秩序」", "title_en": "Spontaneous Order & Price Signals", "motif": "分布式知识协同", "why_beautiful": "世界上没有哪一个人能独自造出一支最普通的铅笔——伐木、石墨、黄铜、橡胶与海运涉及全球成千上万彼此不认识、甚至语言不通的人。哈耶克指出，价格体系就像一套人类无意间发明的「分布式信息压缩网络」，无需中央命令便协调着亿万分散在个体脑中的局部知识。", "figures": ["亚当·斯密 (Adam Smith)", "弗里德里希·哈耶克 (Friedrich Hayek)", "伦纳德·里德 (Leonard Read)"], "concepts": ["自发秩序 (Spontaneous Order)", "地方性知识", "价格即信息信号", "分工与交换"], "keywords": ["spontaneous order", "Hayek", "Adam Smith", "I Pencil", "price system"], "entry_points": [{"type": "essay", "title": "伦纳德·里德经典短文《铅笔的故事 (I, Pencil)》(1958)", "note": "仅 10 分钟读完，以一支铅笔第一人称讲述全球隐秘协作的奇迹"}, {"type": "article", "title": "哈耶克 1945 年经典论文《知识在社会中的运用》核心段落", "note": "看懂为什么「知识天生是分散的、动态的」这件事，至今仍是理解复杂系统的钥匙"}], "discussion_prompt": "一方面价格与自发秩序拥有惊人的信息协调力，另一方面市场也会面临外部性与失灵（如污染或垄断）。在你看来，哪类事情适合交给自发演化，哪类必须由公共规则兜底？", "connections": ["comp-05", "sys-03", "bio-02"], "domain_id": "economics-games", "domain_name": "制度经济与博弈", "domain_name_en": "Economics & Game Theory", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "econ-05", "title": "现代开源协作与公共品奇迹", "title_en": "Open-Source Commons: Linux & Wikipedia", "motif": "陌生人的大规模共创", "why_beautiful": "传统经济学曾预言「没人给钱的公共品一定会因搭便车而荒废」，但互联网上百万互不相识的志愿者却凭共享许可证、透明评审与微小贡献的累加，建起了撑起全球服务器的 Linux、全人类百科 Wikipedia 和无数开源基建——改写了人类大规模协作的边界。", "figures": ["理查德·斯托曼 (Richard Stallman)", "林纳斯·托瓦兹 (Linus Torvalds)", "埃莉诺·奥斯特罗姆 (Elinor Ostrom)"], "concepts": ["大教堂与集市", "Copyleft 与 MIT 协议", "公共池塘资源治理", "透明协作"], "keywords": ["open source", "Linux", "Wikipedia", "Elinor Ostrom", "commons"], "entry_points": [{"type": "essay", "title": "Eric S. Raymond《大教堂与集市 (The Cathedral and the Bazaar)》精选段落", "note": "看懂为什么「足够多的眼睛，让所有 bug 无处遁形」的集市模式竟打败了封闭象牙塔"}, {"type": "article", "title": "埃莉诺·奥斯特罗姆《公共事物的治理之道》八项原则摘要", "note": "第一位女性诺贝尔经济学奖得主证明：社区不必非要在「全盘私有」和「强权管控」间二选一"}], "discussion_prompt": "开源世界里，很多最棒的项目都是「有人先为自己解决了一个真实痛点，再大方把成果开源给世界」。你做 Taste Atlas 开源时，最希望别的陌生人拿它玩出什么意想不到的用法？", "connections": ["sys-04", "sys-03", "bio-05"], "domain_id": "economics-games", "domain_name": "制度经济与博弈", "domain_name_en": "Economics & Game Theory", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "life-01", "title": "围棋的极简规则与无限深度", "title_en": "The Game of Go (Weiqi)", "motif": "极简生无限", "why_beautiful": "十九道纵横、黑白两色石子、三句话就能讲完的「气」与「围地」规则，却演化出比可观测宇宙原子总数还要多出无数倍的棋局变化——棋盘上既讲局部计算，更讲厚薄、轻重、舍取与大局观，是人类发明的最纯粹抽象艺术之一。", "figures": ["吴清源", "李昌镐", "AlphaGo 团队"], "concepts": ["手谈", "厚味与实地", "弃子与大局观", "极简规则涌现无限"], "keywords": ["Go", "Weiqi", "Wu Qingyuan", "AlphaGo", "emergence"], "entry_points": [{"type": "film", "title": "纪录片《AlphaGo》(2017，90 分钟)", "note": "哪怕完全不会下围棋也会看得热泪盈眶——特别是第 2 局 37 手「肩冲」与李世石第 4 局 78 手「挖」的神之一手"}, {"type": "book", "title": "川端康成《名人》或吴清源《中的精神》选段", "note": "感受围棋在东方文化里为何不只是一种胜负竞技，更是一场关于性格与时间的美学仪式"}], "discussion_prompt": "围棋里有一个极美概念叫「厚味」——当下不急着圈现成的目数，而是先把自身下厚、让未来全局的战斗都隐隐占优。工作与成长里，什么事情属于在给自己攒「厚味」？", "connections": ["math-04", "comp-03", "des-05"], "domain_id": "play-everyday", "domain_name": "游戏与生活艺术", "domain_name_en": "Play & Everyday Art", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "life-02", "title": "发酵、风土与时间风味", "title_en": "Fermentation, Terroir & Tea/Wine", "motif": "与微生物和时间合作", "why_beautiful": "从武夷岩茶的炭焙、云南普洱的陈化、勃艮第黑皮诺的微气候「风土 (Terroir)」，到酸面团、酱油与清酒曲——人类学会的不是征服自然，而是搭好温度、湿度与容器的舞台，请看不见的酵母、霉菌与漫长岁月一起酿出舌尖上的奇迹。", "figures": ["桑铎·卡茨 (Sandor Katz)", "诺玛发酵实验室 (Noma)", "历代茶师与酿酒师"], "concepts": ["风土 (Terroir)", "受控腐败即风味", "六大茶类发酵光谱", "时间陈化"], "keywords": ["fermentation", "terroir", "Chinese tea", "wine", "flavor"], "entry_points": [{"type": "book", "title": "《食物与厨艺》(On Food and Cooking) 茶酒发酵章节 或《茶经》导读", "note": "看懂同样一片茶树嫩叶，仅凭杀青、萎凋、发酵与焙火的不同节点，怎么变出绿白黄青红黑六种截然不同的香气宇宙"}, {"type": "experience", "title": "做一次 15 分钟双杯对照品饮（例如同产地清香乌龙 vs 炭焙岩茶，或两支不同产区单品咖啡）", "note": "审美最怕只看不尝——并排对比两杯，你的舌头瞬间就能分辨出风土与工艺的层次"}], "discussion_prompt": "发酵本质上是「把原本单调的原料交给时间和微生物，在失控边缘长出极其丰富的层次」。生活里有哪些好东西是绝对急不来的、只能靠时间慢慢「酵」出来？", "connections": ["craft-05", "bio-05", "life-03"], "domain_id": "play-everyday", "domain_name": "游戏与生活艺术", "domain_name_en": "Play & Everyday Art", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "life-03", "title": "中餐味型与怀石料理的季候美学", "title_en": "Chinese Flavor Architecture & Kaiseki", "motif": "把季节放进盘中", "why_beautiful": "中餐用火候、吊汤与复调般的二十四种川菜味型把「百菜百味」做到出神入化；日本怀石与江浙「不时不食」则把节气、器皿釉色与窗外落叶放进餐桌——一顿真正讲究的饭，调动了眼、鼻、耳、舌与记忆的全部感官。", "figures": ["袁枚（《随园食单》）", "汪曾祺", "北大路鲁山人"], "concepts": ["不时不食", "复合味型与火候", "器皿即料理的衣服", "旬味（季候感）"], "keywords": ["Chinese cuisine", "Kaiseki", "seasonality", "gastronomy"], "entry_points": [{"type": "book", "title": "袁枚《随园食单》须知单 + 戒单，或扶霞·邓洛普《鱼翅与花椒》", "note": "清代美食家袁枚的「食单」像写设计原则一样写做菜，犀利又好玩"}, {"type": "book", "title": "汪曾祺《人间草木》饮食篇（如《端午的鸭蛋》）", "note": "极其平实温暖的文字，感受普通一顿家常菜里的烟火美学"}], "discussion_prompt": "现代冷链让我们一年四季都能吃到草莓和西瓜，却悄悄弄丢了「盼着清明前那一口春笋和明前茶」的季节节拍。你在日常生活里还保留着哪些「按季节才做的事」？", "connections": ["lit-04", "life-02", "craft-01"], "domain_id": "play-everyday", "domain_name": "游戏与生活艺术", "domain_name_en": "Play & Everyday Art", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "life-04", "title": "咖啡馆、茶室与公共「第三空间」", "title_en": "Coffeehouses, Teahouses & Third Places", "motif": "激发灵感的社交容器", "why_beautiful": "17 世纪伦敦一便士咖啡馆里催生了启蒙报纸、保险业与皇家学会讨论；维也纳咖啡馆孕育了现代文学与哲学；成都茶馆与京都四叠半茶室则安放了市井松弛与一期一会——家和办公室之外的「第三空间」，是思想碰撞与城市人情味的温床。", "figures": ["雷·奥尔登堡 (Ray Oldenburg)", "千利休（茶室美学）"], "concepts": ["第三空间 (Third Place)", "一期一会", "低门槛偶遇", "城市公共生活"], "keywords": ["third place", "coffeehouse", "teahouse", "public sphere"], "entry_points": [{"type": "book", "title": "《六个瓶子里的历史》（汤姆·斯坦迪奇）咖啡馆一章", "note": "看一杯咖啡如何把中世纪喝啤酒微醺的欧洲，切换成清醒思辨的启蒙网络"}, {"type": "book", "title": "冈仓天心《茶之书》(The Book of Tea)", "note": "当年写给西方读者的英文名著，薄薄几十页讲透茶室里「和敬清寂」与不对称之美"}], "discussion_prompt": "好的第三空间让人「既不孤单，又没有社交压力」。在你生活的城市里，有没有一个能让你一坐下就自动松弛、灵感变多的秘密角落？", "connections": ["mus-05", "arch-04", "econ-05"], "domain_id": "play-everyday", "domain_name": "游戏与生活艺术", "domain_name_en": "Play & Everyday Art", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "life-05", "title": "手写书信与慢社交的仪式感", "title_en": "Handwritten Letters & Slow Correspondence", "motif": "抵抗加速的温柔", "why_beautiful": "当即时通讯把对话压碎成秒回与表情包，一封需要铺纸、思考、封口、穿越地理距离与等待时间的书信，重新把「郑重其事地想念一个人」还给了我们——邮戳记下出发的时空，等待本身成了感情的一部分。", "figures": ["里尔克（《给青年诗人的信》）", "梵高（《亲爱的提奥》）", "傅雷（《傅雷家书》）"], "concepts": ["慢通信与等待感", "异步深度表达", "物理信物与邮戳", "抵抗即时焦虑"], "keywords": ["handwritten letters", "epistolary", "slow communication", "postmark"], "entry_points": [{"type": "book", "title": "里尔克《给青年诗人的信》第一封信", "note": "不到 15 分钟读完，世界文学史上最温柔诚恳的书信之一"}, {"type": "book", "title": "《查令十字街 84 号》（海莲·汉芙）", "note": "横跨大西洋二十年、素未谋面的爱书人与旧书店店员的往来书信，薄薄一本暖到心底"}], "discussion_prompt": "消息传输从几个月变成 0.1 秒后，我们说话越来越快，真正「把一整段真心安静写给某个人」的机会却变少了。为什么「适当的慢与延迟」反而能放大表达的分量？", "connections": ["art-02", "lit-01", "typo-02"], "domain_id": "play-everyday", "domain_name": "游戏与生活艺术", "domain_name_en": "Play & Everyday Art", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "pol-01", "title": "罗马共和混合政体", "title_en": "The Roman Republic's Mixed Constitution", "motif": "制度力学的雏形", "why_beautiful": "古希腊史家波利比乌斯在《通史》中惊叹罗马共和的运转方式：它将执政官的决断（君主制因素）、元老院的经验（贵族制因素）与公民大会的制衡（民主制因素）像力学天平般互相咬合，使任何单一力量在和平时期都难以独大——历史学者也指出，这套平衡最终在帝国扩张与贫富撕裂的冲击下解体，同样留下了深刻警示。", "figures": ["波利比乌斯 (Polybius)", "西塞罗 (Cicero)"], "concepts": ["混合政体 (Mixed Constitution)", "保民官否决权", "元老院与执政官互制", "共和危机"], "keywords": ["Roman Republic", "Polybius", "mixed constitution", "checks and balances"], "entry_points": [{"type": "book", "title": "波利比乌斯《通史》第六卷选段（论罗马政体）", "note": "两千年前的政治工程师视角，看古人如何像拆解机械表一样分析国家权力平衡"}, {"type": "book", "title": "玛丽·比尔德《罗马元老院与人民》(SPQR) 共和章节", "note": "笔调鲜活，打破滤镜展现罗马共和真实的精妙与残酷张力"}], "discussion_prompt": "波利比乌斯发现，罗马制度的力量不在于某一个部门完美无缺，而在于三股力量互相牵制又互相依存。历史里这套平衡后来失灵了——你觉得再精巧的制度设计，最容易被什么力量冲垮？", "connections": ["pol-02", "pol-03", "phil-02"], "domain_id": "politics-law", "domain_name": "政治与法理", "domain_name_en": "Politics & Jurisprudence", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "pol-02", "title": "三权分立与《联邦党人文集》", "title_en": "Separation of Powers & The Federalist Papers", "motif": "用野心对抗野心", "why_beautiful": "在孟德斯鸠《论法的精神》基础上，麦迪逊在《联邦党人文集》第 51 篇写下了政治工程学名言：「如果人人都是天使，就不需要政府了；如果天使统治人，就不需要对政府有任何控制。」它把人性中的自利与野心算进系统设计，通过立法、行政、司法分立与相互否决来约束权力；同时政治学者也持续讨论其伴生的决策僵局与效率代价。", "figures": ["孟德斯鸠 (Montesquieu)", "詹姆斯·麦迪逊 (James Madison)", "亚历山大·汉密尔顿 (Alexander Hamilton)"], "concepts": ["三权分立与制衡", "以野心对抗野心", "多数派暴政防范", "宪政工程"], "keywords": ["Federalist Papers", "Madison", "Montesquieu", "separation of powers"], "entry_points": [{"type": "essay", "title": "麦迪逊《联邦党人文集》第 10 篇与第 51 篇", "note": "两篇短文合计不过几千字，半小时就能直击「面对真实人性搭系统」的冷峻与优雅"}, {"type": "book", "title": "托克维尔《论美国的民主》导论与分权章节", "note": "一位法国观察者在 19 世纪留下的冷静透视，既写活力也写隐忧"}], "discussion_prompt": "麦迪逊选择「不假设管理者是圣人，而靠结构互相制衡」，但这也会带来流程变慢和扯皮。在组织或系统设计里，你怎么权衡「防出错的安全制衡」与「快速决断的效率」？", "connections": ["pol-01", "econ-03", "econ-02"], "domain_id": "politics-law", "domain_name": "政治与法理", "domain_name_en": "Politics & Jurisprudence", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "pol-03", "title": "三省六部制与科举文官传统", "title_en": "Three Departments, Six Ministries & Imperial Examinations", "motif": "流程制衡与选贤任能", "why_beautiful": "历史学者钱穆在《中国历代政治得失》中系统梳理了唐宋制度的精妙：中书省起草诏令、门下省审议封驳、尚书省六部分工执行，把决策、审查与执行拆成三道流程；配合科举制向寒门开放上升阶梯、谏官与史官以道统和史笔形成软约束，使超大规模帝国维持了罕见的长期文官治理。同时史学界也指出，当皇权高度集中时，封驳与选官亦面临内耗与僵化挑战。", "figures": ["钱穆（制度史研究者）", "魏征与唐初制度设计者", "宋代文官士大夫群体"], "concepts": ["决策/审议/执行分权", "门下省封驳", "科举与社会流动", "皇权与相权张力"], "keywords": ["Three Departments Six Ministries", "imperial examination", "Qian Mu", "bureaucracy"], "entry_points": [{"type": "book", "title": "钱穆《中国历代政治得失》唐代与宋代两讲", "note": "薄薄的讲稿，读完立刻打破对古代制度的扁平印象，看见千年前精细的组织工程"}, {"type": "book", "title": "弗朗西斯·福山《政治秩序的起源》上册（秦汉国家构建部分）", "note": "从比较政治学视角看，为何中国比欧洲早一千多年率先建起非人格化的现代科层国家雏形"}], "discussion_prompt": "唐代门下省有「涂归」（把不妥的圣旨涂掉退回重写）的制度设计，这很像现代研发里的 Code Review 或风控复核。为什么「起草的人」和「把关的人」最好不要是同一批人？", "connections": ["pol-01", "hist-01", "sys-01"], "domain_id": "politics-law", "domain_name": "政治与法理", "domain_name_en": "Politics & Jurisprudence", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "pol-04", "title": "罗马法、普通法与社会契约", "title_en": "Roman Law, Common Law & the Social Contract", "motif": "把权力关进规则", "why_beautiful": "人类法理文明长出了两棵各具美感的大树：罗马法（《民法大全》）像几何公理般严谨推演出法人、契约与物权体系；英美普通法（Common Law）则在数百年一个个真实判例的叠加中自然生长出程序正义。而从《大宪章》到霍布斯、洛克与卢梭的社会契约论，则把政治合法性的追问从神意与武力转向了规则、同意与公共契约。", "figures": ["乌尔比安 (Ulpian)", "托马斯·霍布斯 (Thomas Hobbes)", "约翰·洛克 (John Locke)", "让-雅克·卢梭 (Jean-Jacques Rousseau)"], "concepts": ["成文法与判例法", "程序正义", "自然状态与社会契约", "王在法下"], "keywords": ["Roman law", "Common law", "Magna Carta", "social contract"], "entry_points": [{"type": "book", "title": "《法律的故事》（约翰·麦·赞恩）或《西方法律思想史》罗马法与普通法章节", "note": "对比「先定抽象法典再套案子」和「先判具体案子再归纳原则」两种截然不同的思维美学"}, {"type": "article", "title": "对照阅读霍布斯、洛克与卢梭对「社会契约」的三种不同推演", "note": "同样从契约出发，三人竟推导出安全优先、权利限权与公意参与三种迥异的政治图景"}], "discussion_prompt": "大陆法系偏爱先写好严谨完整的法典（自上而下），普通法系偏爱在一个个具体判例里慢慢长出规则（自下而上）。你在解决问题时，更习惯哪一种思维路径？", "connections": ["math-05", "pol-02", "hist-03"], "domain_id": "politics-law", "domain_name": "政治与法理", "domain_name_en": "Politics & Jurisprudence", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "pol-05", "title": "罗尔斯「无知之幕」与韦伯「责任伦理」", "title_en": "Rawls's Veil of Ignorance & Weber's Ethic of Responsibility", "motif": "正义推演与政治家尺度", "why_beautiful": "约翰·罗尔斯在《正义论》中设计了极具优雅感的思想实验——「无知之幕」：假设出生前你不知道自己会是富人还是穷人、强者还是弱者，你会同意什么社会规则？（诺齐克则从个人财产权角度提出有力反驳，构成了现代政治哲学最著名的对话。）而马克斯·韦伯在《以政治为业》中区分了「信念伦理」与「责任伦理」，将成熟政治比作「用力而缓慢地穿透硬木板」。", "figures": ["约翰·罗尔斯 (John Rawls)", "罗伯特·诺齐克 (Robert Nozick)", "马克斯·韦伯 (Max Weber)", "阿马蒂亚·森 (Amartya Sen)"], "concepts": ["无知之幕 (Veil of Ignorance)", "差异原则与资格理论", "信念伦理 vs 责任伦理", "正义的多元视角"], "keywords": ["John Rawls", "Veil of Ignorance", "Max Weber", "ethic of responsibility"], "entry_points": [{"type": "video", "title": "迈克尔·桑德尔哈佛公开课《公正 (Justice)》第 8 集（罗尔斯：公平的正义）", "note": "50 分钟精彩课堂辩论，零门槛感受罗尔斯与诺齐克两大思想体系的正面交锋"}, {"type": "essay", "title": "马克斯·韦伯演讲稿《以政治为业》最后三分之一（信念伦理与责任伦理）", "note": "不仅写给政治家，也写给每一个要在理想激情与现实后果之间负重前行的决策者"}], "discussion_prompt": "如果真的站到「无知之幕」后面、不知道自己随机投胎后会拿什么牌，你会最优先写进社会规则里的三条底线是什么？", "connections": ["lit-05", "phil-03", "econ-03"], "domain_id": "politics-law", "domain_name": "政治与法理", "domain_name_en": "Politics & Jurisprudence", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "hist-01", "title": "司马迁《史记》与纪传体悲悯", "title_en": "Sima Qian's Records of the Grand Historian", "motif": "不以成败论英雄", "why_beautiful": "忍受奇耻大辱写就《史记》，司马迁不仅首创「纪传体」让历史第一次以活生生的人为中心，更打破成王败寇的庸俗逻辑——把败亡的项羽写进帝王《本纪》，给布衣刺客、游侠与商人立传，字字之间藏着「究天人之际，通古今之变」的浩荡悲悯。", "figures": ["司马迁"], "concepts": ["纪传体与互见法", "太史公曰", "究天人之际", "不以成败论人"], "keywords": ["Sima Qian", "Shiji", "Chinese historiography", "biography"], "entry_points": [{"type": "book", "title": "细读《项羽本纪》《刺客列传（荆轲）》或《报任安书》", "note": "看司马迁如何用寥寥几笔白描（如鸿门宴、垓下歌），让两千年前的人物像电影特写一样站在眼前"}, {"type": "article", "title": "了解《史记》的「互见法」", "note": "同一个人物的功过分散写在不同篇章里彼此照映，简直是最早的超链接立体叙事"}], "discussion_prompt": "司马迁偏爱记录那些「明知不可为而为之」的失败者（项羽、屈原、李广），而不只歌颂赢家。为什么历史里最打动人的，常常不是完美胜利，而是人在绝境里的尊严？", "connections": ["lit-04", "pol-03", "hist-02"], "domain_id": "history", "domain_name": "历史学", "domain_name_en": "History", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "hist-02", "title": "修昔底德与冷峻的因果史学", "title_en": "Thucydides & Historical Causality", "motif": "剥离神意的清醒", "why_beautiful": "公元前五世纪雅典与斯巴达惨烈厮杀之际，身为被流放将军的修昔底德拒绝把战争推给神明旨意，而是用近乎医学解剖般的冷静，写下雅典瘟疫、米洛斯辩论与伯里克利葬礼演说——声称这卷书不是为迎合一时听众，而是「供后世永远珍藏的财富」。", "figures": ["修昔底德 (Thucydides)", "伯里克利 (Pericles)"], "concepts": ["剥离神话的科学史学", "恐惧、荣誉与利益", "米洛斯对话", "修昔底德陷阱"], "keywords": ["Thucydides", "Peloponnesian War", "Pericles", "realism"], "entry_points": [{"type": "book", "title": "《伯罗奔尼撒战争史》两段神级篇章：伯里克利葬礼演说 vs 米洛斯辩论", "note": "前后对照着读：前者是雅典最光辉的理想主义宣言，后者却是同一座城邦在战争中赤裸裸的强权宣言，震撼力拉满"}, {"type": "article", "title": "导读：修昔底德如何分析战争深层动因与表面借口的区别", "note": "体会两千四百年前就已经成形的顶级分析思维：区分导火索与结构性恐惧"}], "discussion_prompt": "雅典在战争初期还念出光芒万丈的《葬礼演说》，打到中后期却对小岛米洛斯说出「强者做其所能，弱者受其所当」。为什么持续的恐惧与竞争，最容易让人变成自己当初讨厌的样子？", "connections": ["hist-01", "film-03", "phil-02"], "domain_id": "history", "domain_name": "历史学", "domain_name_en": "History", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "hist-03", "title": "布罗代尔与「长时段」历史观", "title_en": "Fernand Braudel & the Longue Durée", "motif": "历史的三层时间", "why_beautiful": "二战战俘营里全凭记忆写就巨著，法国年鉴学派大师布罗代尔彻底翻转了「历史=帝王将相大事表」的旧眼光：他把历史分成三层——表面喧哗易逝的政治事件（浪花）、以几十年起伏的经济社会周期（洋流）、以及以百年千年缓缓呼吸的地理气候与日常习俗（深海）。", "figures": ["费尔南·布罗代尔 (Fernand Braudel)", "马克·布洛赫 (Marc Bloch)"], "concepts": ["长时段 (Longue Durée)", "年鉴学派", "总体史", "物质文明与日常生活"], "keywords": ["Braudel", "Annales school", "Longue Durée", "Mediterranean"], "entry_points": [{"type": "book", "title": "布罗代尔《菲利普二世时代的地中海和地中海世界》第一版序言", "note": "仅几页纸，用大海比喻历史三层时间的经典名篇，读完世界观瞬间拉宽"}, {"type": "book", "title": "布罗代尔《15 至 18 世纪的物质文明、经济和资本主义》第一卷（日常生活的可能与不可能）", "note": "看小麦、玉米、辣椒、椅子与货币如何悄悄改写人类命运"}], "discussion_prompt": "刷热搜时我们看到的几乎全是「表层浪花」，却很少留意脚下慢慢移动的「洋流」和「深海」。用布罗代尔的三层时间看你所处的行业，什么是浪花、什么是洋流、什么是几乎不变的深海？", "connections": ["typo-05", "econ-01", "hist-04"], "domain_id": "history", "domain_name": "历史学", "domain_name_en": "History", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "hist-04", "title": "戴蒙德与大陆尺度的文明演化", "title_en": "Big History & Environmental Shaping", "motif": "万年尺度的因果图", "why_beautiful": "面对新几内亚朋友质问「为什么是你们白人带来了这么多货物，而我们没有」，地理与生物学者贾雷德·戴蒙德把镜头拉到一万三千年的大陆尺度，串联起欧亚大陆东西向轴线、可驯化动植物分布与农业催生的病菌免疫——用宏观结构消解了狭隘的种族偏见，展现出大历史的宏阔美感。", "figures": ["贾雷德·戴蒙德 (Jared Diamond)", "威廉·麦克尼尔 (William McNeill)", "阿诺德·汤因比 (Arnold Toynbee)"], "concepts": ["大陆轴线与物种扩散", "农业革命连锁反应", "生态与文明互动", "大历史 (Big History)"], "keywords": ["Guns Germs and Steel", "Jared Diamond", "Big History", "geography"], "entry_points": [{"type": "book", "title": "《枪炮、病菌与钢铁》（贾雷德·戴蒙德）序言与第 10 章「辽阔的天空与偏斜的轴线」", "note": "两章就能领略把地理学、生物学、语言学和历史学拧成一股绳的宏大推理魅力"}, {"type": "book", "title": "威廉·麦克尼尔《瘟疫与人》导言", "note": "从寄生虫与微生物视角重看帝国兴亡，同样颠覆常识"}], "discussion_prompt": "戴蒙德的「地理环境决定论」常被后来的制度史学家（如《国家为什么会失败》作者）补充和争论：你觉得决定一个群体或公司走得远的，底色更偏「初始禀赋与环境」，还是「后天制度与选择」？", "connections": ["bio-02", "hist-03", "pol-04"], "domain_id": "history", "domain_name": "历史学", "domain_name_en": "History", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "hist-05", "title": "微观史学与《奶酪与蛆虫》", "title_en": "Microhistory & Carlo Ginzburg", "motif": "从一粒微尘看时代", "why_beautiful": "和大历史完全相反，微观史学把显微镜对准 16 世纪意大利山村里一个因「奇思妙想」（他相信宇宙像腐败奶酪生出蛆虫一样自然演化而成）而被宗教裁判所审讯的普通磨坊主——通过一叠尘封审讯记录，我们听见了大历史从未记载的底层凡人惊人的精神宇宙。", "figures": ["卡洛·金茨堡 (Carlo Ginzburg)", "娜塔莉·泽蒙·戴维斯 (Natalie Zemon Davis)", "史景迁 (Jonathan Spence)"], "concepts": ["微观史学 (Microhistory)", "以小见大", "普通人的心智世界", "档案侦探"], "keywords": ["microhistory", "Carlo Ginzburg", "The Cheese and the Worms", "Jonathan Spence"], "entry_points": [{"type": "book", "title": "卡洛·金茨堡《奶酪与蛆虫》前两章", "note": "像侦探小说一样好读，看史学家如何从审讯笔录的字缝里复活一个四百年前爱读书的倔强磨坊主"}, {"type": "book", "title": "史景迁《王氏之死》或罗新《漫长的余生》", "note": "后者只追寻北魏墓志铭里一位普通宫女的一生，克制温柔却让人久久难忘"}], "discussion_prompt": "宏大叙事常把百万普通人缩成一个统计数字，微观史学却执意记住一个无名小人物的脾气与念头。你更容易被「万年尺度的规律」打动，还是被「一个人具体的命运」打动？", "connections": ["ling-01", "hist-01", "lit-04"], "domain_id": "history", "domain_name": "历史学", "domain_name_en": "History", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "ling-01", "title": "古文字破译史：罗塞塔石碑与线形文字 B", "title_en": "Deciphering the Rosetta Stone & Linear B", "motif": "跨越千年的智力侦探", "why_beautiful": "商博良凭一块刻着三种文字的罗塞塔石碑与惊人的语言直觉，让失声一千五百年的古埃及圣书体重新开口；更传奇的是英国年轻建筑师文特里斯，在完全没有双语对照石碑的情况下，纯靠字频统计、网格推理与纯粹的热爱，破译了沉睡三千多年的迈锡尼线形文字 B。", "figures": ["让-弗朗索瓦·商博良 (Jean-François Champollion)", "迈克尔·文特里斯 (Michael Ventris)"], "concepts": ["多语对照破译", "内部网格分析", "王名框 (Cartouche)", "失落文明解码"], "keywords": ["Rosetta Stone", "Champollion", "Linear B", "Michael Ventris", "decipherment"], "entry_points": [{"type": "book", "title": "《解开线形文字 B 之谜》(The Decipherment of Linear B) 或《失落的文字》选章", "note": "看一个非科班出身的业余爱好者，如何像解史上最难数独一样破解三千年前的泥板密码"}, {"type": "video", "title": "TED-Ed：How the Rosetta Stone unlocked ancient Egypt (5 分钟动画)", "note": "5 分钟重温商博良喊出「我找到了！」后激动晕倒的浪漫瞬间"}], "discussion_prompt": "文特里斯破译线形文字 B 时本职是建筑师，没有任何学术头衔，只靠着 14 岁听完一场讲座后燃起的好奇心坚持了十六年。你心里有没有一件「纯粹因为好玩、想解开谜底」的事？", "connections": ["comp-04", "hist-05", "ling-02"], "domain_id": "linguistics", "domain_name": "语言学", "domain_name_en": "Linguistics", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "ling-02", "title": "历史比较语言学与原始印欧语重建", "title_en": "Comparative Linguistics & Proto-Indo-European", "motif": "听见失落的祖语", "why_beautiful": "1786 年威廉·琼斯惊讶地发现，相隔万里的梵语、拉丁语与古希腊语在词根与语法上宛如亲姐妹；随后雅各布·格林（没错，就是写《格林童话》的哥哥）发现了严如物理法则的辅音演变规律（格林定律）——语言学家竟然仅靠对比现代词汇，就逆向重建出了六千年前没有留下任何文字的原始印欧语，连古人养马、造轮子和看星空的画面都浮现出来。", "figures": ["威廉·琼斯 (William Jones)", "雅各布·格林 (Jacob Grimm)", "奥古斯特·施莱歇尔 (August Schleicher)"], "concepts": ["格林定律 (Grimm's Law)", "语系树状演化", "历史比较法", "语言考古学"], "keywords": ["Proto-Indo-European", "Grimm's law", "etymology", "comparative linguistics"], "entry_points": [{"type": "video", "title": "NativLang 或 TED-Ed：How languages evolve（印欧语系同源词演示）", "note": "看英语 father、拉丁语 pater、梵语 pitr 与车轮/星星的同源演变，像在语言里做基因测序"}, {"type": "book", "title": "《马、车轮与语言》（大卫·安东尼）前两章", "note": "把考古遗址和重建词根拼在一起，看懂语言如何像化石一样封存了六千年前草原上的风"}], "discussion_prompt": "英语里的 star、德语的 Stern、拉丁语的 stella、梵语的 tara 其实来自六千年前草原上同一个词。知道我们每天随口说出的词里藏着几千年的迁徙记忆，是不是很奇妙？", "connections": ["bio-01", "ling-01", "craft-05"], "domain_id": "linguistics", "domain_name": "语言学", "domain_name_en": "Linguistics", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "ling-03", "title": "索绪尔与语言的符号差异网", "title_en": "Saussure's Structural Linguistics", "motif": "意义诞生于差异", "why_beautiful": "费尔迪南·德·索绪尔颠覆了「语言只是给世间万物贴标签」的朴素看法：他指出符号的「能指」（声音/字形）与「所指」（概念）本是任意约定的，一个词的意义并不孤立存在，而是像棋盘上的马一样，完全由它和系统里其他所有词的「差异关系」决定——这一洞察直接催生了 20 世纪席卷文学、人类学与设计的结构主义浪潮。", "figures": ["费尔迪南·德·索绪尔 (Ferdinand de Saussure)", "罗兰·巴特 (Roland Barthes)"], "concepts": ["能指与所指", "符号任意性", "语言系统 (Langue) 与言语 (Parole)", "关系决定价值"], "keywords": ["Saussure", "semiotics", "structuralism", "signifier"], "entry_points": [{"type": "book", "title": "《普通语言学教程》（索绪尔）关于「象棋类比」与「语言价值」选段", "note": "索绪尔打了个绝妙比方：象棋里的「马」哪怕弄丢了，拿一颗纽扣顶上，只要它在棋盘规则里仍走「日」字，它就依然是马"}, {"type": "book", "title": "罗兰·巴特《神话修辞术》短篇选读", "note": "看符号学家如何妙趣横生地拆解摔跤比赛、红酒广告与汽车造型背后的隐形文化密码"}], "discussion_prompt": "索绪尔说「系统里只有差异，没有孤立的实体」——就像红绿灯的红灯之所以代表停，不是因为红色本身有魔力，而是因为它与绿灯、黄灯构成了对立。你还在哪些日常系统里见过这种「关系创造意义」？", "connections": ["life-01", "typo-01", "psy-02"], "domain_id": "linguistics", "domain_name": "语言学", "domain_name_en": "Linguistics", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "ling-04", "title": "乔姆斯基与人类语言的生成奇迹", "title_en": "Chomsky & Generative Grammar", "motif": "有限规则生无限句", "why_beautiful": "三岁孩子一生只听过有限的零碎句子，却能毫不费力说出、听懂无数人类历史上从未出现过的合法句子——诺姆·乔姆斯基用「无色的绿色思想狂怒地沉睡着」证明了句法结构独立于语义，并提出递归生成语法，不仅重塑了语言学，也直接塑造了现代计算机编译器与形式语言理论。", "figures": ["诺姆·乔姆斯基 (Noam Chomsky)", "史蒂芬·平克 (Steven Pinker)"], "concepts": ["生成语法与递归", "乔姆斯基层级", "语言本能", "句法与语义分离"], "keywords": ["Chomsky", "generative grammar", "recursion", "Pinker"], "entry_points": [{"type": "book", "title": "史蒂芬·平克《语言本能》(The Language Instinct) 第一、二章", "note": "极其风趣好读的经典科普，看人类孩子怎么像蜘蛛天生会结网一样，凭空长出复杂语法"}, {"type": "article", "title": "玩味名句「Colorless green ideas sleep furiously」与乔姆斯基形式语法层级", "note": "瞬间看懂为什么这句毫无道理的话每个人都觉得「语法完全对」，以及它如何连接编程语言设计"}], "discussion_prompt": "大语言模型靠海量统计规律已经能写出极其流畅的人类语言，这让学界重新激烈争论乔姆斯基的「先天语言机制」假说。和 AI 朝夕相处后，你觉得人类语言最本质的魔力是什么？", "connections": ["comp-03", "psy-03", "comp-01"], "domain_id": "linguistics", "domain_name": "语言学", "domain_name_en": "Linguistics", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "ling-05", "title": "汉字六书与腓尼基字母的编码美学", "title_en": "Chinese Logographs & the Phoenician Alphabet", "motif": "人类文字的双轨演化", "why_beautiful": "人类文字走向了两条截然不同却各自登峰造极的编码之路：地中海商旅把繁复图画浓缩为二十二个腓尼基辅音字母，演化出希腊、拉丁、阿拉伯等横跨欧亚的拼音文字，换来极低的学习门槛；汉字则通过象形、指事、会意、形声的「六书」二维方块网络，穿越方言千差万别与三千年语音剧变，让今天的我们依然能直接读懂秦汉碑刻与唐诗。", "figures": ["许慎（《说文解字》）", "古代腓尼基航海商人", "世宗大王（韩文谚文科学造字）"], "concepts": ["六书与形声网络", "表意 vs 表音编码权衡", "跨方言文化凝聚力", "谚文的发音器官象形"], "keywords": ["Chinese characters", "Phoenician alphabet", "writing systems", "Hangul"], "entry_points": [{"type": "book", "title": "裘锡圭《文字学概要》选读 或 林西莉《汉字王国》", "note": "《汉字王国》图文并茂，看「家」「休」「明」「道」等字怎样把古人的屋檐、树荫与脚步冻在笔画里"}, {"type": "article", "title": "顺带了解一下 15 世纪朝鲜世宗大王发明「谚文 (Hangul)」的工程巧思", "note": "世界上罕见由语言学家按口腔舌位形状「刻意设计」出的拼音方块字，被称为文字设计史上的奇迹"}], "discussion_prompt": "拼音文字像线性音频流（易学、随语音漂移），汉字像高密度二维语义图标（门槛高、却能跨方言跨千年直读）。从信息编码角度看，你最欣赏汉字的哪一个特性？", "connections": ["comp-01", "typo-02", "bio-01"], "domain_id": "linguistics", "domain_name": "语言学", "domain_name_en": "Linguistics", "category_id": "civilization-order", "category_name": "文明与秩序"}, {"id": "psy-01", "title": "双系统理论与认知偏误", "title_en": "Kahneman's Dual-Process Theory & Cognitive Biases", "motif": "照见大脑的捷径", "why_beautiful": "丹尼尔·卡尼曼与阿莫斯·特沃斯基用一系列极其机智的小实验，把人类大脑拆成自动疾驰、爱编故事的「系统 1」与缓慢懒惰、却自以为掌控全局的「系统 2」——锚定效应、损失厌恶、峰终定律与可得性偏误，像一面擦得锃亮的镜子，温柔又犀利地照出我们每天怎么被直觉悄悄牵着走。", "figures": ["丹尼尔·卡尼曼 (Daniel Kahneman)", "阿莫斯·特沃斯基 (Amos Tversky)"], "concepts": ["系统 1 与系统 2", "前景理论与损失厌恶", "峰终定律 (Peak-End Rule)", "锚定与框架效应"], "keywords": ["Thinking Fast and Slow", "Kahneman", "Tversky", "cognitive bias", "peak-end rule"], "entry_points": [{"type": "book", "title": "《思考，快与慢》（卡尼曼）第一部分 + 「体验自我与记忆自我」章节", "note": "「体验自我」活在每一秒里，「记忆自我」却只记住峰值和结尾——做体验与产品设计必懂的黄金法则"}, {"type": "book", "title": "迈克尔·刘易斯《橡皮擦计划》(The Undoing Project)", "note": "关于卡尼曼与特沃斯基两颗截然不同的天才大脑如何相爱相杀、共同改写经济学的绝佳传记"}], "discussion_prompt": "峰终定律说，人对一段完整体验的记忆，几乎由「最高光/最痛的峰值」和「结尾」决定，而不太在乎总时长。回想你最近一次难忘的旅行或用过的产品，这个规律准吗？", "connections": ["econ-02", "film-03", "typo-03"], "domain_id": "psychology", "domain_name": "心理学", "domain_name_en": "Psychology", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "psy-02", "title": "潜意识与荣格集体原型", "title_en": "Freud's Unconscious & Jung's Archetypes", "motif": "心灵的隐喻暗房", "why_beautiful": "尽管不少具体论断已被现代实证科学修正，弗洛伊德与荣格却永久改变了人类看待自己的方式：意识只是漂浮在冰山上的小小一角，水面之下涌动着梦境、防御机制、阴影与全人类共享的英雄、导师与回归原型——那是读懂神话、电影、艺术与内心暗涌的一把金钥匙。", "figures": ["西格蒙德·弗洛伊德 (Sigmund Freud)", "卡尔·荣格 (Carl Jung)", "约瑟夫·坎贝尔 (Joseph Campbell)"], "concepts": ["潜意识与防御机制", "阴影 (Shadow) 与人格面具 (Persona)", "集体无意识与原型", "个体化 (Individuation)"], "keywords": ["unconscious", "Carl Jung", "archetypes", "shadow", "Freud"], "entry_points": [{"type": "book", "title": "荣格晚年通俗导论《人类及其象征》(Man and His Symbols) 第一章", "note": "荣格生前最后一部专门写给普通读者的书，配图丰富，读懂梦和象征的语言"}, {"type": "book", "title": "约瑟夫·坎贝尔《千面英雄》或纪录片《神话的力量》", "note": "看从荷马史诗到《星球大战》《千与千寻》，人类讲了几千年的故事为何都沿着同一张心灵地图展开"}], "discussion_prompt": "荣格提出「阴影 (Shadow)」——我们最讨厌、最容易在别人身上瞬间被激怒的毛病，往往藏着自己压抑掉的那一部分。你有过通过「看见自己的强烈反感」反而更懂自己的时刻吗？", "connections": ["film-02", "film-05", "ling-03"], "domain_id": "psychology", "domain_name": "心理学", "domain_name_en": "Psychology", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "psy-03", "title": "皮亚杰与儿童认知的建构", "title_en": "Piaget's Stages of Cognitive Development", "motif": "理性生长的缩影", "why_beautiful": "在皮亚杰之前，人们以为孩子只是「知道得少一点的迷你大人」；他耐心蹲下来观察自己三个孩子与无数小朋友，发现了惊人的认知跃迁：婴儿怎么从「被布盖住就以为世界消失」跨到「物体恒存」，幼儿怎么从「把矮胖杯的水倒进瘦高杯就以为水变多了」跨到「守恒与抽象推理」——每个孩子长大，都在短短十几年里重演一遍人类理性建构的奇迹。", "figures": ["让·皮亚杰 (Jean Piaget)", "列夫·维果茨基 (Lev Vygotsky)"], "concepts": ["物体恒存", "守恒实验", "同化与顺应 (Schema)", "最近发展区（维果茨基）"], "keywords": ["Piaget", "Vygotsky", "cognitive development", "schema"], "entry_points": [{"type": "video", "title": "经典实拍短片：Piaget's Conservation Tasks（倒水杯与硬币排长队实验，3 分钟）", "note": "看 4 岁小孩一脸笃定地说「高杯子里的水变多了」，可爱得让人笑出来，同时瞬间理解「认知框架」的力量"}, {"type": "article", "title": "理解皮亚杰的「同化 (Assimilation)」与「顺应 (Accommodation)」", "note": "成人学习同样如此：把新知识硬塞进旧框架是同化，真正痛并快乐着的成长是打碎旧框架的顺应"}], "discussion_prompt": "维果茨基的「最近发展区」说，真正的成长发生在「自己独立做还差一口气、有一点脚手架就能跳过去」的地带。你最近正在挑战的「最近发展区」是什么？", "connections": ["bio-04", "ling-04", "psy-05"], "domain_id": "psychology", "domain_name": "心理学", "domain_name_en": "Psychology", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "psy-04", "title": "维克多·弗兰克尔与意义疗法", "title_en": "Viktor Frankl & Logotherapy", "motif": "极端境遇下的自由", "why_beautiful": "在奥斯维辛集中营失去父母、兄长与怀有身孕的妻子，精神科医生弗兰克尔却从绝望深渊里提炼出人类精神最耀眼的宣言：「人可以被剥夺一切，除了最后一项人类自由——在任何给定境遇下选择自己态度的自由。」在刺激与回应之间，永远存在着一小块属于人的自由空间。", "figures": ["维克多·弗兰克尔 (Viktor E. Frankl)"], "concepts": ["意义疗法 (Logotherapy)", "刺激与回应之间的空间", "最后一项人类自由", "通过创造、体验与态度发现意义"], "keywords": ["Viktor Frankl", "Man's Search for Meaning", "logotherapy", "freedom"], "entry_points": [{"type": "book", "title": "《活出生命的意义》(Man's Search for Meaning，弗兰克尔) 第一部分", "note": "薄薄一百多页，文字异常平静克制，却拥有陪伴人走过低谷的巨大力量"}, {"type": "quote", "title": "弗兰克尔的「哥白尼式反转」", "note": "别再问生命能给你什么，而是去听生命此刻正在向你提出什么问题——由你用行动去回答"}], "discussion_prompt": "弗兰克尔说人找到意义有三条路：创造一件作品或做一件事、体验某种美或爱一个人、以及面对无法改变的苦难时所采取的态度。现阶段哪一条路给你的能量最满？", "connections": ["phil-03", "lit-05", "craft-04"], "domain_id": "psychology", "domain_name": "心理学", "domain_name_en": "Psychology", "category_id": "life-mind", "category_name": "生命与心智"}, {"id": "psy-05", "title": "契克森米哈赖与「心流」体验", "title_en": "Csikszentmihalyi's Flow State", "motif": "忘我的巅峰专注", "why_beautiful": "研究了上千名画家、攀岩者、外科医生、棋手与普通工匠后，心理学家契克森米哈赖精准捕捉到了人类最饱满的幸福瞬间——并非躺在沙发上无所事事，而是当「眼前挑战」与「自身技能」恰好咬合在高位、目标清晰、反馈即时时，自我意识悄然隐退、时间仿佛消失的「心流 (Flow)」状态。", "figures": ["米哈里·契克森米哈赖 (Mihaly Csikszentmihalyi)"], "concepts": ["心流通道（挑战与技能匹配）", "自我意识消融", "即时反馈", "内在动机 (Autotelic)"], "keywords": ["Flow", "Csikszentmihalyi", "optimal experience", "focus"], "entry_points": [{"type": "video", "title": "契克森米哈赖 TED 演讲：《Flow, the Secret to Happiness》(18 分钟)", "note": "看那张经典二维坐标图：挑战太高是焦虑，挑战太低是无聊，中间斜向上的窄带就是心流"}, {"type": "book", "title": "《心流：最优体验心理学》第三、四章", "note": "了解为什么同样是工作和休闲，有些人能把日常过成心流，有些人却被碎片信息撕碎"}], "discussion_prompt": "回忆你最近一次「完全忘记看手机、一抬头居然过了两小时」的心流时刻，当时你在做什么？那件事具备哪些让你进入心流的条件？", "connections": ["phil-05", "bio-04", "life-01"], "domain_id": "psychology", "domain_name": "心理学", "domain_name_en": "Psychology", "category_id": "life-mind", "category_name": "生命与心智"}], "edges": [{"source": "math-01", "target": "phys-01"}, {"source": "math-01", "target": "mus-01"}, {"source": "comp-01", "target": "math-01"}, {"source": "math-02", "target": "phys-03"}, {"source": "math-02", "target": "mus-01"}, {"source": "arch-01", "target": "math-02"}, {"source": "comp-02", "target": "math-03"}, {"source": "lit-02", "target": "math-03"}, {"source": "math-03", "target": "phil-02"}, {"source": "comp-05", "target": "math-04"}, {"source": "arch-05", "target": "math-04"}, {"source": "life-01", "target": "math-04"}, {"source": "math-05", "target": "phil-04"}, {"source": "math-05", "target": "pol-04"}, {"source": "math-05", "target": "typo-01"}, {"source": "phys-01", "target": "phys-02"}, {"source": "eng-02", "target": "phys-01"}, {"source": "eng-02", "target": "phys-02"}, {"source": "film-04", "target": "phys-02"}, {"source": "econ-01", "target": "phys-03"}, {"source": "mus-01", "target": "phys-03"}, {"source": "comp-01", "target": "phys-04"}, {"source": "bio-03", "target": "phys-04"}, {"source": "craft-04", "target": "phys-04"}, {"source": "lit-02", "target": "phys-05"}, {"source": "phil-05", "target": "phys-05"}, {"source": "comp-01", "target": "phys-05"}, {"source": "bio-01", "target": "comp-01"}, {"source": "comp-01", "target": "ling-05"}, {"source": "comp-02", "target": "sys-01"}, {"source": "comp-02", "target": "eng-04"}, {"source": "comp-03", "target": "sys-01"}, {"source": "comp-03", "target": "ling-04"}, {"source": "comp-03", "target": "life-01"}, {"source": "comp-04", "target": "ling-01"}, {"source": "comp-04", "target": "econ-03"}, {"source": "comp-04", "target": "sys-03"}, {"source": "bio-02", "target": "comp-05"}, {"source": "comp-05", "target": "econ-04"}, {"source": "art-01", "target": "craft-01"}, {"source": "arch-02", "target": "art-01"}, {"source": "art-01", "target": "mus-04"}, {"source": "art-02", "target": "film-01"}, {"source": "arch-04", "target": "art-02"}, {"source": "art-02", "target": "life-05"}, {"source": "art-03", "target": "mus-03"}, {"source": "art-03", "target": "film-05"}, {"source": "art-03", "target": "des-03"}, {"source": "art-04", "target": "film-03"}, {"source": "art-04", "target": "mus-05"}, {"source": "art-04", "target": "phil-05"}, {"source": "arch-03", "target": "art-05"}, {"source": "art-05", "target": "des-04"}, {"source": "art-05", "target": "film-02"}, {"source": "arch-01", "target": "arch-04"}, {"source": "arch-01", "target": "eng-05"}, {"source": "arch-02", "target": "arch-03"}, {"source": "arch-02", "target": "film-01"}, {"source": "arch-03", "target": "phil-05"}, {"source": "arch-03", "target": "des-04"}, {"source": "arch-04", "target": "des-02"}, {"source": "arch-05", "target": "eng-03"}, {"source": "arch-05", "target": "eng-05"}, {"source": "eng-01", "target": "mus-01"}, {"source": "lit-05", "target": "mus-02"}, {"source": "mus-02", "target": "phil-03"}, {"source": "film-02", "target": "mus-02"}, {"source": "lit-01", "target": "mus-03"}, {"source": "mus-03", "target": "mus-04"}, {"source": "eng-01", "target": "mus-04"}, {"source": "mus-04", "target": "phil-01"}, {"source": "life-04", "target": "mus-05"}, {"source": "des-05", "target": "mus-05"}, {"source": "lit-01", "target": "typo-02"}, {"source": "life-05", "target": "lit-01"}, {"source": "lit-02", "target": "lit-03"}, {"source": "arch-02", "target": "lit-03"}, {"source": "des-04", "target": "lit-03"}, {"source": "film-01", "target": "lit-04"}, {"source": "hist-01", "target": "lit-04"}, {"source": "life-03", "target": "lit-04"}, {"source": "lit-05", "target": "psy-04"}, {"source": "lit-05", "target": "pol-05"}, {"source": "film-02", "target": "psy-02"}, {"source": "film-03", "target": "hist-02"}, {"source": "film-03", "target": "psy-01"}, {"source": "eng-01", "target": "film-04"}, {"source": "eng-04", "target": "film-04"}, {"source": "film-05", "target": "phil-01"}, {"source": "film-05", "target": "psy-02"}, {"source": "des-01", "target": "des-02"}, {"source": "des-01", "target": "typo-01"}, {"source": "arch-04", "target": "des-01"}, {"source": "des-02", "target": "sys-01"}, {"source": "craft-01", "target": "des-02"}, {"source": "craft-04", "target": "des-03"}, {"source": "des-03", "target": "des-04"}, {"source": "des-05", "target": "life-01"}, {"source": "des-05", "target": "eng-04"}, {"source": "typo-01", "target": "typo-05"}, {"source": "craft-04", "target": "typo-02"}, {"source": "ling-05", "target": "typo-02"}, {"source": "sys-02", "target": "typo-03"}, {"source": "typo-01", "target": "typo-03"}, {"source": "psy-01", "target": "typo-03"}, {"source": "typo-03", "target": "typo-04"}, {"source": "sys-02", "target": "typo-04"}, {"source": "craft-01", "target": "typo-04"}, {"source": "des-02", "target": "typo-05"}, {"source": "hist-03", "target": "typo-05"}, {"source": "craft-02", "target": "eng-03"}, {"source": "arch-02", "target": "craft-02"}, {"source": "craft-02", "target": "craft-03"}, {"source": "craft-03", "target": "eng-02"}, {"source": "craft-03", "target": "sys-02"}, {"source": "craft-04", "target": "psy-04"}, {"source": "comp-02", "target": "craft-05"}, {"source": "craft-05", "target": "life-02"}, {"source": "craft-05", "target": "ling-02"}, {"source": "eng-03", "target": "phil-01"}, {"source": "eng-04", "target": "sys-01"}, {"source": "des-01", "target": "eng-05"}, {"source": "sys-01", "target": "sys-03"}, {"source": "econ-04", "target": "sys-03"}, {"source": "econ-05", "target": "sys-03"}, {"source": "comp-04", "target": "sys-04"}, {"source": "econ-05", "target": "sys-04"}, {"source": "sys-04", "target": "sys-05"}, {"source": "math-05", "target": "sys-05"}, {"source": "econ-01", "target": "sys-05"}, {"source": "bio-01", "target": "ling-05"}, {"source": "bio-01", "target": "bio-02"}, {"source": "bio-02", "target": "econ-04"}, {"source": "bio-02", "target": "hist-04"}, {"source": "bio-03", "target": "craft-03"}, {"source": "bio-03", "target": "eng-02"}, {"source": "bio-04", "target": "psy-03"}, {"source": "bio-04", "target": "psy-05"}, {"source": "art-01", "target": "bio-04"}, {"source": "bio-05", "target": "econ-05"}, {"source": "bio-05", "target": "sys-03"}, {"source": "bio-02", "target": "bio-05"}, {"source": "phil-02", "target": "pol-01"}, {"source": "hist-02", "target": "phil-02"}, {"source": "phil-03", "target": "psy-04"}, {"source": "phil-03", "target": "pol-05"}, {"source": "phil-04", "target": "phys-02"}, {"source": "phil-04", "target": "psy-04"}, {"source": "phil-05", "target": "psy-05"}, {"source": "econ-01", "target": "hist-03"}, {"source": "econ-02", "target": "econ-03"}, {"source": "econ-02", "target": "pol-02"}, {"source": "bio-05", "target": "econ-02"}, {"source": "econ-03", "target": "pol-02"}, {"source": "bio-05", "target": "life-02"}, {"source": "life-02", "target": "life-03"}, {"source": "craft-01", "target": "life-03"}, {"source": "arch-04", "target": "life-04"}, {"source": "econ-05", "target": "life-04"}, {"source": "life-05", "target": "typo-02"}, {"source": "pol-01", "target": "pol-02"}, {"source": "pol-01", "target": "pol-03"}, {"source": "hist-01", "target": "pol-03"}, {"source": "pol-03", "target": "sys-01"}, {"source": "pol-02", "target": "pol-04"}, {"source": "hist-03", "target": "pol-04"}, {"source": "econ-03", "target": "pol-05"}, {"source": "hist-01", "target": "hist-02"}, {"source": "hist-03", "target": "hist-04"}, {"source": "hist-04", "target": "pol-04"}, {"source": "hist-05", "target": "ling-01"}, {"source": "hist-01", "target": "hist-05"}, {"source": "hist-05", "target": "lit-04"}, {"source": "ling-01", "target": "ling-02"}, {"source": "bio-01", "target": "ling-02"}, {"source": "life-01", "target": "ling-03"}, {"source": "ling-03", "target": "typo-01"}, {"source": "ling-03", "target": "psy-02"}, {"source": "ling-04", "target": "psy-03"}, {"source": "comp-01", "target": "ling-04"}, {"source": "econ-02", "target": "psy-01"}, {"source": "psy-03", "target": "psy-05"}, {"source": "life-01", "target": "psy-05"}]}</script>
+  <script>
+  (() => {
+    const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
+
+    // Validated dataviz 7-pillar palettes (both pass 5/5 checks with 0 warnings)
+    const PALETTES = {
+      light: {
+        surface: "#F7F4EE",
+        ink: "#1F1E1B",
+        inkMuted: "#6B655B",
+        edgeBase: "#6B6256",
+        labelBg: "rgba(255,253,249,0.92)",
+        labelBorder: "rgba(31,30,27,0.16)",
+        gold: "#D49B27",
+        cats: {
+          "math-physics-info": "#2A68B8",
+          "visual-spatial-sound": "#C95B2B",
+          "narrative-empathy": "#0E967E",
+          "design-craft": "#B87D0A",
+          "engineering-systems": "#D14B88",
+          "life-mind": "#1F7A33",
+          "civilization-order": "#6E52CC"
+        }
+      },
+      dark: {
+        surface: "#0E1015",
+        ink: "#ECE8DF",
+        inkMuted: "#9BA0AC",
+        edgeBase: "#C8D0E4",
+        labelBg: "rgba(21,25,36,0.94)",
+        labelBorder: "rgba(255,255,255,0.18)",
+        gold: "#E6B54C",
+        cats: {
+          "math-physics-info": "#4B8FE8",
+          "visual-spatial-sound": "#D97642",
+          "narrative-empathy": "#2FA98E",
+          "design-craft": "#C49030",
+          "engineering-systems": "#CE598A",
+          "life-mind": "#5CA84A",
+          "civilization-order": "#947BE8"
+        }
+      }
+    };
+
+    const catMap = Object.fromEntries(DATA.categories.map(c => [c.id, c]));
+    const domainMap = Object.fromEntries(DATA.domains.map(d => [d.id, d]));
+    const entryMap = Object.fromEntries(DATA.entries.map(e => [e.id, e]));
+
+    // Build bidirectional adjacency (true Obsidian backlinks!)
+    const adj = {};
+    DATA.entries.forEach(e => { adj[e.id] = new Set(); });
+    DATA.edges.forEach(ed => {
+      adj[ed.source].add(ed.target);
+      adj[ed.target].add(ed.source);
+    });
+
+    // App State (Scheme B Light by default!)
+    let theme = "light";
+    try {
+      const saved = localStorage.getItem("taste-atlas-theme");
+      if (saved === "dark" || saved === "light") theme = saved;
+    } catch {}
+    document.documentElement.dataset.theme = theme;
+
+    const state = {
+      view: "graph",
+      activeCategory: null,
+      selectedNode: null,   // { kind: "motif"|"domain", id }
+      hoveredNode: null,    // { kind: "motif"|"domain", id }
+      showBridges: true,
+      showDomainLabels: true,
+      showMotifLabels: false,
+      edgeAlpha: 0.16,
+      repelScale: 1.0,
+      progress: {},         // optional imported progress.json entries map
+      cam: { x: 0, y: 0, k: 1, tx: 0, ty: 0, tk: 1 },
+      draggingNode: null,
+      panning: false,
+      panStart: null,
+      mouseDownPos: null,
+      mouse: { x: 0, y: 0 },
+      alpha: 0.35
+    };
+
+    // Build simulation nodes in world space (centered at 0,0, ~1400x860 span)
+    const catOrder = [
+      "math-physics-info",
+      "engineering-systems",
+      "design-craft",
+      "visual-spatial-sound",
+      "narrative-empathy",
+      "life-mind",
+      "civilization-order"
+    ];
+    const catDomains = Object.fromEntries(catOrder.map(c => [c, []]));
+    DATA.domains.forEach(d => catDomains[d.category_id].push(d));
+
+    const nodes = [];
+    const nodeByKey = {};
+    const totalD = DATA.domains.length;
+    const rx = 510, ry = 315;
+    let curAng = -Math.PI * 0.85;
+
+    catOrder.forEach(cid => {
+      const dlist = catDomains[cid];
+      const span = 2 * Math.PI * (dlist.length / totalD);
+      dlist.forEach((d, i) => {
+        const ang = curAng + span * ((i + 0.5) / dlist.length);
+        let ring = (i % 2 === 0) ? 0.94 : 0.61;
+        if (cid === "civilization-order" && i === 2) ring = 0.40;
+        const dx = rx * ring * Math.cos(ang);
+        const dy = ry * ring * Math.sin(ang);
+        const dn = {
+          key: "d:" + d.id, kind: "domain", id: d.id,
+          category_id: d.category_id, label: d.name,
+          x: dx, y: dy, vx: 0, vy: 0, ax: dx, ay: dy, r: 10
+        };
+        nodes.push(dn);
+        nodeByKey[dn.key] = dn;
+
+        const nM = d.entry_ids.length;
+        d.entry_ids.forEach((eid, j) => {
+          const mAng = ang + (2 * Math.PI * j / nM) + 0.35;
+          const mr = 58 * (0.86 + 0.26 * ((j * 7 + i) % 3) / 2);
+          const mx = dx + mr * Math.cos(mAng);
+          const my = dy + mr * Math.sin(mAng);
+          const mn = {
+            key: "m:" + eid, kind: "motif", id: eid,
+            domain_id: d.id, category_id: d.category_id,
+            label: entryMap[eid].title,
+            x: mx, y: my, vx: 0, vy: 0, ax: mx, ay: my, r: 5
+          };
+          nodes.push(mn);
+          nodeByKey[mn.key] = mn;
+        });
+      });
+      curAng += span;
+    });
+
+    // Pre-settle initial layout cleanly before first paint (zero chaotic burst on load)
+    function stepPhysics(iterations = 1, damp = 0.82) {
+      const n = nodes.length;
+      const rep = state.repelScale;
+      for (let it = 0; it < iterations; it++) {
+        for (let i = 0; i < n; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < n; j++) {
+            const b = nodes[j];
+            let dx = a.x - b.x, dy = a.y - b.y;
+            let dist = Math.hypot(dx, dy) + 0.01;
+            const minD = (a.kind === "domain" && b.kind === "domain") ? 128 * rep
+              : (a.kind === "domain" || b.kind === "domain") ? 56 * rep : 36 * rep;
+            if (dist < minD) {
+              const push = (minD - dist) * 0.14;
+              const ux = dx / dist, uy = dy / dist;
+              a.vx += ux * push; a.vy += uy * push;
+              b.vx -= ux * push; b.vy -= uy * push;
+            }
+          }
+        }
+        // Soft springs: motif -> parent domain + gentle constellation anchor
+        for (let i = 0; i < n; i++) {
+          const nd = nodes[i];
+          if (state.draggingNode === nd) { nd.vx = 0; nd.vy = 0; continue; }
+          const pull = nd.kind === "domain" ? 0.025 : 0.008;
+          nd.vx += (nd.ax - nd.x) * pull;
+          nd.vy += (nd.ay - nd.y) * pull;
+          if (nd.kind === "motif") {
+            const p = nodeByKey["d:" + nd.domain_id];
+            const dx = p.x - nd.x, dy = p.y - nd.y;
+            const dist = Math.hypot(dx, dy) + 0.01;
+            const target = 56 * (0.88 + 0.12 * rep);
+            const sp = (dist - target) * 0.055;
+            nd.vx += (dx / dist) * sp;
+            nd.vy += (dy / dist) * sp;
+          }
+        }
+        // Gentle pull along cross-domain bridges when dragging a motif
+        if (state.draggingNode && state.draggingNode.kind === "motif") {
+          const src = state.draggingNode;
+          adj[src.id].forEach(tid => {
+            const tn = nodeByKey["m:" + tid];
+            if (tn) {
+              tn.vx += (src.x - tn.x) * 0.004;
+              tn.vy += (src.y - tn.y) * 0.004;
+            }
+          });
+        }
+        for (let i = 0; i < n; i++) {
+          const nd = nodes[i];
+          if (state.draggingNode === nd) continue;
+          nd.vx *= damp; nd.vy *= damp;
+          nd.x += nd.vx; nd.y += nd.vy;
+        }
+      }
+    }
+    stepPhysics(120, 0.72);
+    nodes.forEach(nd => { nd.vx = 0; nd.vy = 0; });
+
+    // Canvas setup
+    const canvas = document.getElementById("graph-canvas");
+    const ctx = canvas.getContext("2d");
+    let vw = window.innerWidth, vh = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      vw = window.innerWidth; vh = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(vw * dpr);
+      canvas.height = Math.round(vh * dpr);
+      canvas.style.width = vw + "px";
+      canvas.style.height = vh + "px";
+    }
+
+    function fitCamera(immediate = false) {
+      const rightReserve = document.body.classList.contains("drawer-open") && vw > 900 ? 440 : 0;
+      const availW = Math.max(320, vw - rightReserve - 100);
+      const availH = Math.max(280, vh - 170);
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      nodes.forEach(nd => {
+        if (nd.x < minX) minX = nd.x; if (nd.x > maxX) maxX = nd.x;
+        if (nd.y < minY) minY = nd.y; if (nd.y > maxY) maxY = nd.y;
+      });
+      const bw = maxX - minX + 120;
+      const bh = maxY - minY + 110;
+      const k = Math.min(1.22, Math.max(0.45, Math.min(availW / bw, availH / bh)));
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      const targetScreenX = (vw - rightReserve) / 2;
+      const targetScreenY = vh / 2 + 6;
+      state.cam.tk = k;
+      state.cam.tx = targetScreenX - cx * k;
+      state.cam.ty = targetScreenY - cy * k;
+      if (immediate) {
+        state.cam.k = state.cam.tk;
+        state.cam.x = state.cam.tx;
+        state.cam.y = state.cam.ty;
+      }
+    }
+
+    function focusCameraOn(nd, targetZoom = null) {
+      const rightReserve = (vw > 900) ? 458 : 0;
+      const availW = Math.max(320, vw - rightReserve - 160);
+      const availH = Math.max(280, vh - 210);
+
+      // Frame the selected motif together with all its cross-domain neighbors so the entire bridge constellation stays in view!
+      if (nd.kind === "motif" && !targetZoom) {
+        const group = [nd];
+        adj[nd.id].forEach(nid => {
+          const tn = nodeByKey["m:" + nid];
+          if (tn) group.push(tn);
+        });
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        group.forEach(g => {
+          if (g.x < minX) minX = g.x; if (g.x > maxX) maxX = g.x;
+          if (g.y < minY) minY = g.y; if (g.y > maxY) maxY = g.y;
+        });
+        const spanW = Math.max(240, maxX - minX + 160);
+        const spanH = Math.max(180, maxY - minY + 140);
+        const fitK = Math.min(1.16, Math.max(0.72, Math.min(availW / spanW, availH / spanH)));
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        state.cam.tk = fitK;
+        state.cam.tx = (vw - rightReserve) / 2 - cx * fitK;
+        state.cam.ty = vh / 2 + 8 - cy * fitK;
+        return;
+      }
+
+      const k = targetZoom || Math.max(state.cam.tk, 1.02);
+      state.cam.tk = Math.min(2.1, k);
+      state.cam.tx = (vw - rightReserve) / 2 - nd.x * state.cam.tk;
+      state.cam.ty = vh / 2 + 4 - nd.y * state.cam.tk;
+    }
+
+    function screenToWorld(sx, sy) {
+      return {
+        x: (sx - state.cam.x) / state.cam.k,
+        y: (sy - state.cam.y) / state.cam.k
+      };
+    }
+
+    function worldToScreen(wx, wy) {
+      return {
+        x: wx * state.cam.k + state.cam.x,
+        y: wy * state.cam.k + state.cam.y
+      };
+    }
+
+    function hexToRgba(hex, a) {
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    function curveControl(x1, y1, x2, y2, bend = 0.14) {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      return { cx: mx - (y2 - y1) * bend, cy: my + (x2 - x1) * bend };
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Determine highlighted set based on selection / hover / active category
+    function getHighlightState() {
+      const primary = state.selectedNode || state.hoveredNode;
+      const litMotifs = new Set();
+      const litDomains = new Set();
+      const litEdges = new Set();
+      let hasFocus = false;
+
+      if (primary) {
+        hasFocus = true;
+        if (primary.kind === "motif") {
+          const eid = primary.id;
+          litMotifs.add(eid);
+          litDomains.add(entryMap[eid].domain_id);
+          adj[eid].forEach(nid => {
+            litMotifs.add(nid);
+            litDomains.add(entryMap[nid].domain_id);
+            litEdges.add([eid, nid].sort().join("|"));
+          });
+        } else if (primary.kind === "domain") {
+          const did = primary.id;
+          litDomains.add(did);
+          domainMap[did].entry_ids.forEach(eid => {
+            litMotifs.add(eid);
+            adj[eid].forEach(nid => {
+              litMotifs.add(nid);
+              litDomains.add(entryMap[nid].domain_id);
+              litEdges.add([eid, nid].sort().join("|"));
+            });
+          });
+        }
+      } else if (state.activeCategory) {
+        hasFocus = true;
+        DATA.domains.forEach(d => {
+          if (d.category_id === state.activeCategory) {
+            litDomains.add(d.id);
+            d.entry_ids.forEach(eid => litMotifs.add(eid));
+          }
+        });
+        DATA.edges.forEach(ed => {
+          if (litMotifs.has(ed.source) || litMotifs.has(ed.target)) {
+            litEdges.add([ed.source, ed.target].sort().join("|"));
+          }
+        });
+      }
+      return { primary, hasFocus, litMotifs, litDomains, litEdges };
+    }
+
+    // Collision-free screen-space floating label layout for focused / hovered motifs
+    function layoutScreenLabels(targets, domainBoxes, maxX) {
+      const boxes = targets.map(t => {
+        const sp = worldToScreen(t.node.x, t.node.y);
+        const text = (!t.isMain && t.label.length > 13) ? t.label.slice(0, 12) + "…" : t.label;
+        ctx.font = `${t.isMain ? 700 : 500} ${t.isMain ? 12.5 : 11}px "Noto Sans CJK SC", sans-serif`;
+        const tw = ctx.measureText(text).width;
+        const w = tw + 26;
+        const h = t.isMain ? 25 : 22;
+        const parent = nodeByKey["d:" + t.node.domain_id];
+        const psp = worldToScreen(parent.x, parent.y);
+        const oy = (sp.y <= psp.y) ? -22 : 22;
+        return {
+          ...t, text, w, h, ax: sp.x, ay: sp.y,
+          x: Math.max(14, Math.min(maxX - w, sp.x - w / 2)),
+          y: Math.max(70, Math.min(vh - 76 - h, sp.y + oy - h / 2))
+        };
+      });
+      const pad = 7;
+      for (let it = 0; it < 60; it++) {
+        let moved = false;
+        for (let i = 0; i < boxes.length; i++) {
+          const a = boxes[i];
+          for (let j = i + 1; j < boxes.length; j++) {
+            const b = boxes[j];
+            const ox = Math.min(a.x + a.w + pad, b.x + b.w + pad) - Math.max(a.x, b.x);
+            const oy = Math.min(a.y + a.h + pad, b.y + b.h + pad) - Math.max(a.y, b.y);
+            if (ox > 0 && oy > 0) {
+              moved = true;
+              if (oy <= ox) {
+                const s = oy / 2 + 1.2;
+                if (a.y <= b.y) { a.y -= s; b.y += s; } else { a.y += s; b.y -= s; }
+              } else {
+                const s = ox / 2 + 1.2;
+                if (a.x <= b.x) { a.x -= s; b.x += s; } else { a.x += s; b.x -= s; }
+              }
+            }
+          }
+          for (const d of domainBoxes) {
+            const ox = Math.min(a.x + a.w + 4, d.x2) - Math.max(a.x - 4, d.x1);
+            const oy = Math.min(a.y + a.h + 4, d.y2) - Math.max(a.y - 4, d.y1);
+            if (ox > 0 && oy > 0) {
+              moved = true;
+              if (a.y + a.h / 2 <= (d.y1 + d.y2) / 2) a.y -= (oy + 1.5);
+              else a.y += (oy + 1.5);
+            }
+          }
+          a.x = Math.max(14, Math.min(maxX - a.w, a.x));
+          a.y = Math.max(70, Math.min(vh - 76 - a.h, a.y));
+        }
+        if (!moved) break;
+      }
+      return boxes;
+    }
+
+    // Main Render Loop (split drawFrame so frame 0 paints synchronously with zero flash)
+    let dashOffset = 0;
+    function drawFrame() {
+      // Ease camera smoothly
+      state.cam.x += (state.cam.tx - state.cam.x) * 0.16;
+      state.cam.y += (state.cam.ty - state.cam.y) * 0.16;
+      state.cam.k += (state.cam.tk - state.cam.k) * 0.16;
+
+      if (state.alpha > 0.004 || state.draggingNode) {
+        stepPhysics(1, 0.80);
+        if (!state.draggingNode) state.alpha *= 0.96;
+      }
+      dashOffset = (dashOffset + 0.18) % 14;
+
+      const pal = PALETTES[theme];
+      const { primary, hasFocus, litMotifs, litDomains, litEdges } = getHighlightState();
+      const dimMode = Boolean(state.selectedNode || state.activeCategory);
+      const isDark = theme === "dark";
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, vw, vh);
+
+      // World transform for edges & nodes
+      ctx.save();
+      ctx.translate(state.cam.x, state.cam.y);
+      ctx.scale(state.cam.k, state.cam.k);
+
+      // 1. Background cross-domain bridge curves
+      if (state.showBridges) {
+        ctx.lineWidth = 0.9 / Math.sqrt(state.cam.k);
+        const bgAlpha = dimMode ? Math.max(0.03, state.edgeAlpha * 0.32) : state.edgeAlpha;
+        ctx.strokeStyle = hexToRgba(pal.edgeBase, bgAlpha);
+        ctx.beginPath();
+        for (const ed of DATA.edges) {
+          const k = ed.source + "|" + ed.target;
+          if (litEdges.has(k)) continue;
+          const a = nodeByKey["m:" + ed.source];
+          const b = nodeByKey["m:" + ed.target];
+          const cp = curveControl(a.x, a.y, b.x, b.y, 0.13);
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(cp.cx, cp.cy, b.x, b.y);
+        }
+        ctx.stroke();
+      }
+
+      // 2. Domain -> Motif structural tethers
+      for (const e of DATA.entries) {
+        const dNode = nodeByKey["d:" + e.domain_id];
+        const mNode = nodeByKey["m:" + e.id];
+        const col = pal.cats[e.category_id];
+        const isLit = !dimMode || litMotifs.has(e.id);
+        const isPrimary = primary && primary.kind === "motif" && primary.id === e.id;
+        ctx.beginPath();
+        ctx.moveTo(dNode.x, dNode.y);
+        ctx.lineTo(mNode.x, mNode.y);
+        ctx.lineWidth = (isPrimary ? 1.8 : 1.0) / Math.sqrt(state.cam.k);
+        ctx.strokeStyle = hexToRgba(col, isPrimary ? 0.72 : (isLit ? 0.28 : 0.08));
+        ctx.stroke();
+      }
+
+      // 3. Highlighted cross-domain bridge trajectories
+      if (litEdges.size > 0) {
+        for (const ed of DATA.edges) {
+          const k = ed.source + "|" + ed.target;
+          if (!litEdges.has(k)) continue;
+          const a = nodeByKey["m:" + ed.source];
+          const b = nodeByKey["m:" + ed.target];
+          const other = (primary && primary.kind === "motif" && ed.source === primary.id) ? b : a;
+          const col = pal.cats[other.category_id];
+          const cp = curveControl(a.x, a.y, b.x, b.y, 0.15);
+
+          // Soft halo
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(cp.cx, cp.cy, b.x, b.y);
+          ctx.lineWidth = 4.2 / Math.sqrt(state.cam.k);
+          ctx.strokeStyle = hexToRgba(col, isDark ? 0.22 : 0.16);
+          ctx.stroke();
+
+          // Luminous dashed core
+          ctx.save();
+          ctx.setLineDash([4.5 / Math.sqrt(state.cam.k), 3.5 / Math.sqrt(state.cam.k)]);
+          ctx.lineDashOffset = -dashOffset / Math.sqrt(state.cam.k);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(cp.cx, cp.cy, b.x, b.y);
+          ctx.lineWidth = 1.65 / Math.sqrt(state.cam.k);
+          ctx.strokeStyle = hexToRgba(col, 0.92);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 4. Motif star nodes (with 2px surface rings + optional gold unlocked halo)
+      for (const e of DATA.entries) {
+        const nd = nodeByKey["m:" + e.id];
+        const col = pal.cats[e.category_id];
+        const isPrimary = primary && primary.kind === "motif" && primary.id === e.id;
+        const isNeighbor = hasFocus && litMotifs.has(e.id) && !isPrimary;
+        const isDim = dimMode && !litMotifs.has(e.id);
+        const isUnlocked = state.progress[e.id] && state.progress[e.id].status === "unlocked";
+
+        if (isPrimary) {
+          ctx.beginPath(); ctx.arc(nd.x, nd.y, 15.5, 0, Math.PI * 2);
+          ctx.fillStyle = hexToRgba(col, isDark ? 0.22 : 0.16); ctx.fill();
+          ctx.beginPath(); ctx.arc(nd.x, nd.y, 10.2, 0, Math.PI * 2);
+          ctx.strokeStyle = hexToRgba(col, 0.80); ctx.lineWidth = 1.4; ctx.stroke();
+        } else if (isNeighbor && primary) {
+          ctx.beginPath(); ctx.arc(nd.x, nd.y, 10.5, 0, Math.PI * 2);
+          ctx.fillStyle = hexToRgba(col, isDark ? 0.18 : 0.14); ctx.fill();
+        }
+
+        if (isUnlocked && !isDim) {
+          ctx.beginPath(); ctx.arc(nd.x, nd.y, isPrimary ? 12.5 : 8.2, 0, Math.PI * 2);
+          ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.7; ctx.stroke();
+        }
+
+        const r = isPrimary ? 6.6 : (isNeighbor && primary ? 5.4 : (isDim ? 3.4 : 4.2));
+        ctx.beginPath(); ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(col, isDim ? 0.22 : 0.92);
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = hexToRgba(pal.surface, isDim ? 0.35 : 1.0);
+        ctx.stroke();
+      }
+
+      // 5. Domain hub nodes
+      for (const d of DATA.domains) {
+        const nd = nodeByKey["d:" + d.id];
+        const col = pal.cats[d.category_id];
+        const isPrimary = primary && primary.kind === "domain" && primary.id === d.id;
+        const isDim = dimMode && !litDomains.has(d.id);
+
+        ctx.beginPath(); ctx.arc(nd.x, nd.y, isPrimary ? 14 : 11, 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(col, isDim ? 0.04 : 0.14);
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = hexToRgba(col, isDim ? 0.14 : 0.55);
+        ctx.stroke();
+
+        ctx.beginPath(); ctx.arc(nd.x, nd.y, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(col, isDim ? 0.24 : 0.96);
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = pal.surface;
+        ctx.stroke();
+      }
+
+      ctx.restore(); // end world transform
+
+      // 6. Crisp Screen-Space Domain Labels
+      const domainBoxes = [];
+      if (state.showDomainLabels) {
+        ctx.font = '600 11.5px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (const d of DATA.domains) {
+          const nd = nodeByKey["d:" + d.id];
+          const sp = worldToScreen(nd.x, nd.y);
+          const isDim = dimMode && !litDomains.has(d.id);
+          const tw = ctx.measureText(d.name).width;
+          const pw = tw + 12, ph = 19;
+          const bx = sp.x - pw / 2, by = sp.y + 13 * Math.min(1.2, Math.max(0.85, state.cam.k));
+          domainBoxes.push({ x1: bx, y1: by, x2: bx + pw, y2: by + ph });
+          roundRect(ctx, bx, by, pw, ph, 4);
+          ctx.fillStyle = hexToRgba(pal.surface, isDim ? 0.45 : 0.82);
+          ctx.fill();
+          ctx.fillStyle = hexToRgba(pal.ink, isDim ? 0.26 : 0.94);
+          ctx.fillText(d.name, sp.x, by + ph / 2 + 0.5);
+        }
+      }
+
+      // 7. Optional Always-On Motif Labels (when zoomed in or toggle enabled)
+      if (state.showMotifLabels || state.cam.k >= 1.55) {
+        ctx.font = '500 10.5px "Noto Sans CJK SC", "PingFang SC", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (const e of DATA.entries) {
+          if (primary && (primary.id === e.id || litMotifs.has(e.id))) continue;
+          const nd = nodeByKey["m:" + e.id];
+          const sp = worldToScreen(nd.x, nd.y);
+          const isDim = dimMode && !litMotifs.has(e.id);
+          if (isDim) continue;
+          const st = e.title.length > 10 ? e.title.slice(0, 9) + "…" : e.title;
+          ctx.fillStyle = hexToRgba(pal.inkMuted, 0.86);
+          ctx.fillText(st, sp.x, sp.y - 11);
+        }
+      }
+
+      // 8. Collision-Free Floating Labels for Active Motif & Cross-Domain Neighbors
+      if (primary && primary.kind === "motif") {
+        const targets = [{ node: nodeByKey["m:" + primary.id], label: entryMap[primary.id].title, isMain: true }];
+        adj[primary.id].forEach(nid => {
+          targets.push({ node: nodeByKey["m:" + nid], label: entryMap[nid].title, isMain: false });
+        });
+        const maxX = (document.body.classList.contains("drawer-open") && vw > 900) ? vw - 446 : vw - 18;
+        const boxes = layoutScreenLabels(targets, domainBoxes, maxX);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        for (const box of boxes) {
+          const col = pal.cats[box.node.category_id];
+          const cxB = box.x + box.w / 2, cyB = box.y + box.h / 2;
+          if (Math.hypot(cxB - box.ax, cyB - box.ay) > 30) {
+            ctx.beginPath(); ctx.moveTo(box.ax, box.ay); ctx.lineTo(cxB, cyB);
+            ctx.strokeStyle = hexToRgba(col, 0.45); ctx.lineWidth = 0.9; ctx.stroke();
+          }
+          roundRect(ctx, box.x, box.y, box.w, box.h, 6);
+          ctx.fillStyle = pal.labelBg;
+          ctx.fill();
+          ctx.lineWidth = box.isMain ? 1.45 : 1.0;
+          ctx.strokeStyle = box.isMain ? col : pal.labelBorder;
+          ctx.stroke();
+
+          ctx.beginPath(); ctx.arc(box.x + 10, box.y + box.h / 2, 3.3, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.fill();
+
+          ctx.font = `${box.isMain ? 700 : 500} ${box.isMain ? 12.5 : 11}px "Noto Sans CJK SC", "PingFang SC", sans-serif`;
+          ctx.fillStyle = pal.ink;
+          ctx.fillText(box.text, box.x + 19, box.y + box.h / 2 + 0.5);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function render() {
+      drawFrame();
+      requestAnimationFrame(render);
+    }
+
+    // Hit testing (generous hit targets per dataviz spec!)
+    function hitTest(sx, sy) {
+      const w = screenToWorld(sx, sy);
+      const hitR = 13 / Math.max(0.7, state.cam.k);
+      let best = null, bestDist = Infinity;
+      for (const nd of nodes) {
+        const d = Math.hypot(nd.x - w.x, nd.y - w.y);
+        const lim = nd.kind === "domain" ? hitR * 1.25 : hitR;
+        if (d < lim && d < bestDist) { best = nd; bestDist = d; }
+      }
+      return best;
+    }
+
+    // Floating Hover Preview Card
+    const hoverCard = document.getElementById("hover-card");
+    function updateHoverCard(nd) {
+      if (!nd || state.draggingNode || (state.selectedNode && state.selectedNode.id === nd.id && state.selectedNode.kind === nd.kind)) {
+        hoverCard.classList.remove("visible");
+        return;
+      }
+      const pal = PALETTES[theme];
+      const col = pal.cats[nd.category_id];
+      hoverCard.style.borderTopColor = col;
+      if (nd.kind === "motif") {
+        const e = entryMap[nd.id];
+        const st = state.progress[e.id]?.status;
+        const badge = st === "unlocked" ? " · ★ 已点亮" : (st ? ` · ${st}` : "");
+        const why = e.why_beautiful.length > 78 ? e.why_beautiful.slice(0, 78) + "…" : e.why_beautiful;
+        hoverCard.innerHTML = `
+          <div class="hc-meta"><span class="dot" style="background:${col}"></span><span>${esc(e.domain_name)} · ${esc(e.motif)}${badge}</span></div>
+          <div class="hc-title">${esc(e.title)}</div>
+          <div class="hc-why">${esc(why)}</div>
+          <div class="hc-foot"><span>已高亮 ${adj[e.id].size} 条跨界连线</span><span>点击展开精读 →</span></div>
+        `;
+      } else {
+        const d = domainMap[nd.id];
+        hoverCard.innerHTML = `
+          <div class="hc-meta"><span class="dot" style="background:${col}"></span><span>${esc(d.category_name)} · 领域枢纽</span></div>
+          <div class="hc-title">${esc(d.name)}</div>
+          <div class="hc-why">${esc(d.tagline)}</div>
+          <div class="hc-foot"><span>包含 ${d.entry_ids.length} 个经典母题</span><span>点击查看本领域 →</span></div>
+        `;
+      }
+      const sp = worldToScreen(nd.x, nd.y);
+      const rightBound = (document.body.classList.contains("drawer-open") && vw > 900) ? vw - 450 : vw - 22;
+      let cx = sp.x + 28;
+      let cy = sp.y + 22;
+      if (cx + 312 > rightBound) cx = sp.x - 336;
+      if (cx < 18) cx = 18;
+      if (cy + 215 > vh - 68) cy = sp.y - 210;
+      if (cy < 74) cy = 74;
+      hoverCard.style.left = cx + "px";
+      hoverCard.style.top = cy + "px";
+      hoverCard.classList.add("visible");
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // Editorial Reading Drawer
+    const drawerEyebrow = document.getElementById("drawer-eyebrow");
+    const drawerScroll = document.getElementById("drawer-scroll");
+
+    function openMotifDrawer(eid, flyTo = true) {
+      const e = entryMap[eid];
+      if (!e) return;
+      state.selectedNode = { kind: "motif", id: eid };
+      hoverCard.classList.remove("visible");
+      document.body.classList.add("drawer-open");
+
+      const pal = PALETTES[theme];
+      const col = pal.cats[e.category_id];
+      drawerEyebrow.innerHTML = `<span class="dot" style="background:${col}"></span><span>${esc(e.category_name)} · ${esc(e.domain_name)}</span>`;
+
+      const prog = state.progress[eid];
+      const statusHtml = prog ? `
+        <div class="status-banner">
+          <span><strong>${prog.status === "unlocked" ? "★ 已点亮成就" : "状态：" + esc(prog.status)}</strong>${prog.unlocked_at ? " · " + esc(prog.unlocked_at.slice(0,10)) : ""}</span>
+          ${prog.note ? `<span style="color:var(--text-secondary)">「${esc(prog.note)}」</span>` : ""}
+        </div>` : "";
+
+      const epHtml = e.entry_points.map(ep => `
+        <div class="ep-item">
+          <span class="ep-tag">${esc(ep.type.toUpperCase())}</span>
+          <div>
+            <div class="ep-title">${esc(ep.title)}</div>
+            <div class="ep-note">${esc(ep.note)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const neighbors = Array.from(adj[eid]);
+      const bridgeHtml = neighbors.map(nid => {
+        const ce = entryMap[nid];
+        const ccol = pal.cats[ce.category_id];
+        return `
+          <div class="bridge-item" data-jump="${esc(nid)}">
+            <span class="dot" style="background:${ccol}"></span>
+            <div class="bridge-body">
+              <div class="bridge-title">${esc(ce.title)}</div>
+              <div class="bridge-meta">${esc(ce.domain_name)} · ${esc(ce.motif)}</div>
+            </div>
+            <span class="bridge-arrow">→</span>
+          </div>`;
+      }).join("");
+
+      drawerScroll.innerHTML = `
+        <div class="d-title-row">
+          <div>
+            <div class="d-title">${esc(e.title)}</div>
+            <div class="d-title-en">${esc(e.title_en)}</div>
+          </div>
+          <span class="motif-badge">${esc(e.motif)}</span>
+        </div>
+        ${statusHtml}
+        <div class="why-box" style="border-left-color:${col}">${esc(e.why_beautiful)}</div>
+        <div>
+          <div class="sec-label">代表人物与核心概念</div>
+          <div class="figures">${esc(e.figures.join(" · "))}</div>
+          <div class="chips">${e.concepts.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+        </div>
+        <div>
+          <div class="sec-label">亲身体验入口</div>
+          <div class="ep-list">${epHtml}</div>
+        </div>
+        <div class="prompt-box"><strong>启发思考：</strong>${esc(e.discussion_prompt)}</div>
+        <div>
+          <div class="sec-label">跨界连线（点击飞跃跳转 · 共 ${neighbors.length} 条）</div>
+          <div class="bridges">${bridgeHtml}</div>
+        </div>
+      `;
+      drawerScroll.scrollTop = 0;
+
+      drawerScroll.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => {
+          const targetId = el.getAttribute("data-jump");
+          if (state.view === "table") switchView("graph");
+          openMotifDrawer(targetId, true);
+        });
+      });
+
+      if (flyTo && state.view === "graph") {
+        focusCameraOn(nodeByKey["m:" + eid]);
+      }
+    }
+
+    function openDomainDrawer(did) {
+      const d = domainMap[did];
+      if (!d) return;
+      state.selectedNode = { kind: "domain", id: did };
+      hoverCard.classList.remove("visible");
+      document.body.classList.add("drawer-open");
+
+      const pal = PALETTES[theme];
+      const col = pal.cats[d.category_id];
+      drawerEyebrow.innerHTML = `<span class="dot" style="background:${col}"></span><span>${esc(d.category_name)} · 第 ${String(d.order).padStart(2, "0")} 领域</span>`;
+
+      const listHtml = d.entry_ids.map(eid => {
+        const e = entryMap[eid];
+        const unlocked = state.progress[eid]?.status === "unlocked" ? " ★" : "";
+        return `
+          <div class="bridge-item" data-jump="${esc(eid)}">
+            <span class="dot" style="background:${col}"></span>
+            <div class="bridge-body">
+              <div class="bridge-title">${esc(e.title)}${unlocked}</div>
+              <div class="bridge-meta">${esc(e.motif)} · ${adj[eid].size} 条跨界连线</div>
+            </div>
+            <span class="bridge-arrow">→</span>
+          </div>`;
+      }).join("");
+
+      drawerScroll.innerHTML = `
+        <div>
+          <div class="d-title">${esc(d.name)}</div>
+          <div class="d-title-en">${esc(d.name_en)}</div>
+        </div>
+        <div class="why-box" style="border-left-color:${col}">${esc(d.tagline)}</div>
+        <div>
+          <div class="sec-label">本领域精选母题（${d.entry_ids.length} 项）</div>
+          <div class="bridges">${listHtml}</div>
+        </div>
+      `;
+      drawerScroll.scrollTop = 0;
+      drawerScroll.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => openMotifDrawer(el.getAttribute("data-jump"), true));
+      });
+      if (state.view === "graph") focusCameraOn(nodeByKey["d:" + did], 1.0);
+    }
+
+    function closeDrawer() {
+      state.selectedNode = null;
+      document.body.classList.remove("drawer-open");
+      if (state.view === "graph") fitCamera(false);
+    }
+
+    // Pointer Events on Canvas
+    canvas.addEventListener("mousedown", ev => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = ev.clientX - rect.left, sy = ev.clientY - rect.top;
+      state.mouseDownPos = { x: sx, y: sy };
+      const hit = hitTest(sx, sy);
+      if (hit) {
+        state.draggingNode = hit;
+        canvas.classList.add("dragging");
+        state.alpha = 0.4;
+      } else {
+        state.panning = true;
+        state.panStart = { x: sx - state.cam.x, y: sy - state.cam.y };
+        canvas.classList.add("dragging");
+      }
+    });
+
+    window.addEventListener("mousemove", ev => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = ev.clientX - rect.left, sy = ev.clientY - rect.top;
+      state.mouse = { x: sx, y: sy };
+
+      if (state.draggingNode) {
+        const w = screenToWorld(sx, sy);
+        state.draggingNode.x = w.x;
+        state.draggingNode.y = w.y;
+        state.draggingNode.ax = w.x;
+        state.draggingNode.ay = w.y;
+        hoverCard.classList.remove("visible");
+        return;
+      }
+      if (state.panning && state.panStart) {
+        state.cam.x = state.cam.tx = sx - state.panStart.x;
+        state.cam.y = state.cam.ty = sy - state.panStart.y;
+        hoverCard.classList.remove("visible");
+        return;
+      }
+      if (state.view === "graph" && ev.target === canvas) {
+        const hit = hitTest(sx, sy);
+        state.hoveredNode = hit ? { kind: hit.kind, id: hit.id } : null;
+        canvas.classList.toggle("pointer", Boolean(hit));
+        updateHoverCard(hit);
+      }
+    });
+
+    window.addEventListener("mouseup", ev => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = ev.clientX - rect.left, sy = ev.clientY - rect.top;
+      const moved = state.mouseDownPos ? Math.hypot(sx - state.mouseDownPos.x, sy - state.mouseDownPos.y) : 999;
+
+      if (state.draggingNode && moved < 5) {
+        const nd = state.draggingNode;
+        if (nd.kind === "motif") openMotifDrawer(nd.id, true);
+        else openDomainDrawer(nd.id);
+      } else if (state.panning && moved < 5 && ev.target === canvas) {
+        if (state.selectedNode) closeDrawer();
+      }
+      state.draggingNode = null;
+      state.panning = false;
+      state.panStart = null;
+      canvas.classList.remove("dragging");
+    });
+
+    canvas.addEventListener("wheel", ev => {
+      ev.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const sx = ev.clientX - rect.left, sy = ev.clientY - rect.top;
+      const factor = ev.deltaY < 0 ? 1.12 : 0.89;
+      const nextK = Math.min(2.8, Math.max(0.42, state.cam.tk * factor));
+      const wx = (sx - state.cam.tx) / state.cam.tk;
+      const wy = (sy - state.cam.ty) / state.cam.tk;
+      state.cam.tk = nextK;
+      state.cam.tx = sx - wx * nextK;
+      state.cam.ty = sy - wy * nextK;
+    }, { passive: false });
+
+    canvas.addEventListener("dblclick", () => fitCamera(false));
+
+    // Legend & Table Filters
+    function buildLegend() {
+      const pal = PALETTES[theme];
+      const bar = document.getElementById("legend-bar");
+      bar.innerHTML = DATA.categories.map(c => `
+        <div class="pill ${state.activeCategory === c.id ? "active" : (state.activeCategory ? "dim" : "")}" data-cat="${esc(c.id)}">
+          <span class="dot" style="background:${pal.cats[c.id]}"></span>
+          <span>${esc(c.name)}</span>
+        </div>
+      `).join("");
+      bar.querySelectorAll(".pill").forEach(el => {
+        el.addEventListener("click", () => {
+          const cid = el.getAttribute("data-cat");
+          state.activeCategory = (state.activeCategory === cid) ? null : cid;
+          buildLegend();
+          renderTable();
+        });
+      });
+    }
+
+    function renderTable() {
+      const pal = PALETTES[theme];
+      const tf = document.getElementById("table-filters");
+      tf.innerHTML = `<div class="pill ${!state.activeCategory ? "active" : ""}" data-cat="">全部 (${DATA.entries.length})</div>` +
+        DATA.categories.map(c => `
+          <div class="pill ${state.activeCategory === c.id ? "active" : ""}" data-cat="${esc(c.id)}">
+            <span class="dot" style="background:${pal.cats[c.id]}"></span><span>${esc(c.name)}</span>
+          </div>
+        `).join("");
+      tf.querySelectorAll(".pill").forEach(el => {
+        el.addEventListener("click", () => {
+          const cid = el.getAttribute("data-cat") || null;
+          state.activeCategory = cid;
+          buildLegend();
+          renderTable();
+        });
+      });
+
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const rows = DATA.entries.filter(e => {
+        if (state.activeCategory && e.category_id !== state.activeCategory) return false;
+        if (!q) return true;
+        const hay = [e.id, e.title, e.title_en, e.domain_name, e.motif, e.why_beautiful, ...e.figures, ...e.concepts, ...e.keywords].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      const tbody = document.getElementById("table-body");
+      tbody.innerHTML = rows.map(e => {
+        const col = pal.cats[e.category_id];
+        const unlocked = state.progress[e.id]?.status === "unlocked" ? " ★" : "";
+        return `
+          <tr data-eid="${esc(e.id)}">
+            <td><span class="dot" style="background:${col};margin-right:6px"></span>${esc(e.domain_name)}<div class="td-sub">${esc(e.category_name)}</div></td>
+            <td><strong>${esc(e.title)}${unlocked}</strong><div class="td-sub">${esc(e.motif)} · ${esc(e.title_en)}</div></td>
+            <td class="td-why">${esc(e.why_beautiful)}</td>
+            <td style="font-size:12px;color:var(--text-secondary)">${esc(e.figures.slice(0, 2).join("、"))}</td>
+            <td style="font-size:12px;color:var(--text-muted)">${adj[e.id].size} 条</td>
+          </tr>`;
+      }).join("");
+      tbody.querySelectorAll("tr").forEach(tr => {
+        tr.addEventListener("click", () => openMotifDrawer(tr.getAttribute("data-eid"), false));
+      });
+    }
+
+    // Search
+    const searchInput = document.getElementById("search-input");
+    const searchResults = document.getElementById("search-results");
+    function updateSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (state.view === "table") renderTable();
+      if (!q) { searchResults.classList.remove("open"); return; }
+      const pal = PALETTES[theme];
+      const hits = DATA.entries.filter(e => {
+        const hay = [e.id, e.title, e.title_en, e.domain_name, e.motif, ...e.figures, ...e.concepts, ...e.keywords].join(" ").toLowerCase();
+        return hay.includes(q);
+      }).slice(0, 12);
+
+      if (!hits.length) {
+        searchResults.innerHTML = `<div class="sr-empty">未找到匹配条目</div>`;
+      } else {
+        searchResults.innerHTML = hits.map(e => `
+          <div class="sr-item" data-eid="${esc(e.id)}">
+            <span class="dot" style="background:${pal.cats[e.category_id]}"></span>
+            <div>
+              <div class="sr-title">${esc(e.title)}</div>
+              <div class="sr-meta">${esc(e.domain_name)} · ${esc(e.motif)}</div>
+            </div>
+          </div>
+        `).join("");
+        searchResults.querySelectorAll(".sr-item").forEach(el => {
+          el.addEventListener("click", () => {
+            searchResults.classList.remove("open");
+            openMotifDrawer(el.getAttribute("data-eid"), true);
+          });
+        });
+      }
+      searchResults.classList.add("open");
+    }
+    searchInput.addEventListener("input", updateSearch);
+    searchInput.addEventListener("focus", updateSearch);
+    document.addEventListener("click", ev => {
+      if (!ev.target.closest(".search-wrap")) searchResults.classList.remove("open");
+      if (!ev.target.closest("#gear-popover") && !ev.target.closest("#btn-gear")) {
+        document.getElementById("gear-popover").classList.remove("open");
+        document.getElementById("btn-gear").classList.remove("active");
+      }
+    });
+
+    // View & Theme Switches
+    function switchView(v) {
+      state.view = v;
+      document.body.classList.toggle("mode-table", v === "table");
+      document.getElementById("btn-view-graph").classList.toggle("active", v === "graph");
+      document.getElementById("btn-view-table").classList.toggle("active", v === "table");
+      if (v === "table") renderTable();
+      else fitCamera(false);
+    }
+    document.getElementById("btn-view-graph").addEventListener("click", () => switchView("graph"));
+    document.getElementById("btn-view-table").addEventListener("click", () => switchView("table"));
+
+    const btnTheme = document.getElementById("btn-theme");
+    function applyTheme(next) {
+      theme = next;
+      document.documentElement.dataset.theme = theme;
+      btnTheme.textContent = theme === "light" ? "☾ 暗色" : "☀ 浅色";
+      try { localStorage.setItem("taste-atlas-theme", theme); } catch {}
+      buildLegend();
+      if (state.view === "table") renderTable();
+      if (state.selectedNode) {
+        if (state.selectedNode.kind === "motif") openMotifDrawer(state.selectedNode.id, false);
+        else openDomainDrawer(state.selectedNode.id);
+      }
+    }
+    btnTheme.addEventListener("click", () => applyTheme(theme === "light" ? "dark" : "light"));
+
+    // Zoom & Gear Controls
+    document.getElementById("btn-zoom-in").addEventListener("click", () => {
+      const cx = vw / 2, cy = vh / 2;
+      const nk = Math.min(2.8, state.cam.tk * 1.24);
+      const wx = (cx - state.cam.tx) / state.cam.tk, wy = (cy - state.cam.ty) / state.cam.tk;
+      state.cam.tk = nk; state.cam.tx = cx - wx * nk; state.cam.ty = cy - wy * nk;
+    });
+    document.getElementById("btn-zoom-out").addEventListener("click", () => {
+      const cx = vw / 2, cy = vh / 2;
+      const nk = Math.max(0.42, state.cam.tk * 0.80);
+      const wx = (cx - state.cam.tx) / state.cam.tk, wy = (cy - state.cam.ty) / state.cam.tk;
+      state.cam.tk = nk; state.cam.tx = cx - wx * nk; state.cam.ty = cy - wy * nk;
+    });
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+      state.activeCategory = null;
+      buildLegend();
+      closeDrawer();
+      fitCamera(false);
+    });
+    document.getElementById("btn-gear").addEventListener("click", () => {
+      const pop = document.getElementById("gear-popover");
+      const open = pop.classList.toggle("open");
+      document.getElementById("btn-gear").classList.toggle("active", open);
+    });
+    document.getElementById("opt-bridges").addEventListener("change", e => { state.showBridges = e.target.checked; });
+    document.getElementById("opt-domain-labels").addEventListener("change", e => { state.showDomainLabels = e.target.checked; });
+    document.getElementById("opt-motif-labels").addEventListener("change", e => { state.showMotifLabels = e.target.checked; });
+    document.getElementById("opt-edge-alpha").addEventListener("input", e => {
+      state.edgeAlpha = Number(e.target.value) / 100;
+      document.getElementById("val-edge-alpha").textContent = e.target.value + "%";
+    });
+    document.getElementById("opt-repel").addEventListener("input", e => {
+      state.repelScale = Number(e.target.value) / 100;
+      state.alpha = 0.6;
+      const v = Number(e.target.value);
+      document.getElementById("val-repel").textContent = v < 85 ? "紧凑" : (v > 125 ? "舒展" : "中");
+    });
+    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+
+    // Optional Progress Import (File Picker or Drag & Drop)
+    function loadProgressJson(text) {
+      try {
+        const parsed = JSON.parse(text);
+        const map = parsed.entries || parsed;
+        if (typeof map !== "object") return;
+        state.progress = map;
+        const unlocked = Object.values(map).filter(v => v && v.status === "unlocked").length;
+        document.getElementById("progress-count").textContent = `${unlocked}/${DATA.entries.length}`;
+        document.getElementById("progress-pill").classList.add("visible");
+        if (state.view === "table") renderTable();
+        if (state.selectedNode && state.selectedNode.kind === "motif") openMotifDrawer(state.selectedNode.id, false);
+      } catch (err) {
+        alert("无法解析 progress.json：" + err.message);
+      }
+    }
+    const fileInput = document.getElementById("file-progress");
+    document.getElementById("btn-import-progress").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => loadProgressJson(r.result);
+      r.readAsText(f);
+    });
+    const dropOverlay = document.getElementById("drop-overlay");
+    window.addEventListener("dragover", e => { e.preventDefault(); dropOverlay.classList.add("active"); });
+    window.addEventListener("dragleave", e => { if (e.relatedTarget === null) dropOverlay.classList.remove("active"); });
+    window.addEventListener("drop", e => {
+      e.preventDefault();
+      dropOverlay.classList.remove("active");
+      const f = e.dataTransfer?.files?.[0];
+      if (f && f.name.endsWith(".json")) {
+        const r = new FileReader();
+        r.onload = () => loadProgressJson(r.result);
+        r.readAsText(f);
+      }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault(); searchInput.focus(); searchInput.select();
+      } else if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault(); searchInput.focus();
+      } else if (e.key === "Escape") {
+        searchResults.classList.remove("open");
+        if (state.selectedNode) closeDrawer();
+      }
+    });
+
+    // URL query support for deep-linking / automated inspection (?theme=dark&node=pol-02&view=table)
+    const params = new URLSearchParams(location.search);
+    if (params.get("theme") === "dark" || params.get("theme") === "light") {
+      theme = params.get("theme");
+    }
+
+    // Boot
+    if (params.has("static")) document.body.classList.add("no-anim");
+    resize();
+    window.addEventListener("resize", () => { resize(); fitCamera(false); });
+    applyTheme(theme);
+    fitCamera(true);
+    if (params.get("view") === "table") switchView("table");
+    if (params.get("node") && entryMap[params.get("node")]) {
+      openMotifDrawer(params.get("node"), true);
+      state.cam.x = state.cam.tx; state.cam.y = state.cam.ty; state.cam.k = state.cam.tk;
+    }
+    drawFrame();
+    if (!params.has("static")) requestAnimationFrame(render);
+  })();
+  </script>
+</body>
+</html>

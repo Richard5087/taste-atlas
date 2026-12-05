@@ -59,7 +59,7 @@ See [`atlas/index.json`](atlas/index.json) for the full map and [`atlas/`](atlas
 
 ## How to Use
 
-You can browse `atlas/` directly as a cross-disciplinary aesthetic reference—or pair it with your own AI Agent to turn the map into a gentle, long-term personal subscription.
+Open [`index.html`](index.html) directly in any browser to explore all **21 domains, 105 motifs, and 183 cross-domain bridges** as an interactive constellation graph and searchable index (with light/dark themes, reading drawer, and optional local `progress.json` drop-in)—or pair the repository with your own AI Agent to turn the map into a gentle, long-term personal subscription.
 
 ### Hand It to Your Agent
 
@@ -92,9 +92,10 @@ python3 scripts/atlas_cli.py stats
 
 ```text
 taste-atlas/
+├── index.html      # Self-contained interactive constellation graph & searchable index
 ├── atlas/          # Curated atlas (index.json + 21 domain files, 105 classic motifs)
 ├── skills/         # 4 reusable Agent workflows (onboard / daily / checkin / review)
-├── scripts/        # Optional CLI helper (validate, pick, progress tracking, stats)
+├── scripts/        # Optional CLI helper & graph HTML builder (scripts/build_graph.py)
 ├── templates/      # Templates for personal plan, progress, and reflection notes
 ├── docs/           # Learning methodology, deployment patterns, contributing guide
 ├── AGENTS.md       # Agent operating guide

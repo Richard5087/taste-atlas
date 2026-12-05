@@ -57,7 +57,7 @@ Taste 并不是玄学，也不是附庸风雅的标签。本质上，它是**分
 
 ## 如何使用
 
-你可以直接浏览 `atlas/` 里的内容，把它当成一份随时翻看的跨学科审美索引；如果想把它变成长期的日常认知订阅，也可以直接交给你的 AI Agent 来陪你慢慢走完这张地图。
+你可以直接双击打开仓库根目录的 [`index.html`](index.html)，在浏览器里以交互星图与索引表的方式漫游全部 **21 个领域、105 个母题与 183 条跨界连线**（支持拖拽缩放、搜索、点击查看精读抽屉、深浅色切换，也可拖入本地 `progress.json` 点亮已学星辰）；如果想把它变成长期的日常认知订阅，也可以交给你的 AI Agent 来陪你慢慢走完这张地图。
 
 ### 交给你的 Agent
 
@@ -90,9 +90,10 @@ python3 scripts/atlas_cli.py stats
 
 ```text
 taste-atlas/
+├── index.html      # 单文件交互星图与索引（双击即可本地浏览，支持深浅色切换）
 ├── atlas/          # 图谱本体（index.json + 21 个领域 JSON，共 105 个经典母题）
 ├── skills/         # 4 个可复用 Agent 流程（onboard / daily / checkin / review）
-├── scripts/        # 轻量命令行工具（校验、抽题、状态记录与进度统计）
+├── scripts/        # 轻量命令行工具（校验、抽题、状态记录与一键生成 index.html）
 ├── templates/      # 个人学习计划、进度与笔记模板
 ├── docs/           # 学习方法、通用接入思路与贡献指南
 ├── AGENTS.md       # Agent 使用说明
