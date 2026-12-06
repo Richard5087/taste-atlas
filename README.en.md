@@ -2,37 +2,31 @@
 
 English | [简体中文](README.md) | **[Explore the Interactive Atlas →](https://richard5087.github.io/taste-atlas/)**
 
-> A living seed atlas of human beauty, craft, and timeless ideas across **7 pillars, 21 domains, and 81 curated motifs**.  
-> Built to move beyond passive reading lists—cultivating real judgment through **side-by-side contrasts, reasoned cross-domain bridges, and firsthand practice**.
+> An atlas of human beauty, craft, and timeless ideas across **7 pillars, 21 domains, and 81 curated motifs**.  
+> Cultivate aesthetic judgment and cross-disciplinary perspective over the long term through **side-by-side contrasts, reasoned bridges, and firsthand experience**.
 
 ---
 
 ## Why Taste Matters More Than Ever
 
-As AI collapses the cost of generating code, images, prose, and proposals toward zero, what increasingly separates enduring work from forgettable noise is **Taste**—not pretension or trivia, but the **cultivated intuition to distinguish what truly holds up from what merely passes**.
+As AI drives the cost of generating code, images, prose, and proposals toward zero, what separates enduring work from forgettable output is **Taste**—the cultivated intuition to recognize what truly holds up.
 
-Steve Jobs famously said that developing taste comes down to *exposing yourself to the best things that humans have done* and bringing them into your own work. Yet reading 90-word summaries rarely builds taste; **taste grows through contrast and practice**—listening to Glenn Gould's 1955 vs. 1981 *Goldberg Variations* back to back, placing Song Dynasty monochrome restraint beside Dunhuang's Tang maximalist murals, or comparing Luis Barragán's saturated Mexican walls with Peter Zumthor's Alpine stone baths.
-
----
-
-## An Honest Note: A Living Seed Atlas
-
-Every initial entry in this repository is explicitly marked `curation_stage: "seed"`. This repo does not pretend its author has already mastered all 81 motifs overnight. Instead, it serves as an honest **cold-start map** co-drafted with AI to surface peaks across civilizations—meant to be walked slowly, critiqued firsthand, pruned, and gradually upgraded into `curated` personal judgment over months and years.
+Steve Jobs remarked that developing taste comes down to *exposing yourself to the best things that humans have done*, and bringing those sensibilities into your own craft. Even more directly, **taste sharpens through side-by-side comparison and firsthand experience**: listening to Glenn Gould's 1955 and 1981 recordings of the *Goldberg Variations* back to back, viewing Song Dynasty ink landscapes beside Dunhuang's Tang murals, or placing Luis Barragán's saturated walls alongside Peter Zumthor's Alpine stone baths.
 
 ---
 
 ## Curation Principles
 
-1. **Deliberate Weighting, Never Mechanical Uniformity**  
-   Domains are weighted by breadth rather than padded to an artificial quota (from 6 entries in Mathematics, Visual Arts, Architecture, and Music down to 2 in Weiqi & Terroir). Entry points and links vary naturally with substance.
-2. **Beyond Minimalism & Single-Culture Bias**  
-   Alongside Song restraint, Ozu, and Bauhaus, Taste Atlas intentionally embraces **ornate geometry, Baroque drama, rhythmic vitality, and global traditions**: Islamic Girih quasicrystal tilings & the Alhambra, Indian Raga/Tala & the invention of Zero, West African polyrhythm & Benin Bronzes, Bernini & Caravaggio, Dunhuang Tang murals, Luis Barragán's color architecture, and Latin American magical realism.
-3. **Every Cross-Domain Bridge Carries a Concrete Reason**  
-   No bare ID arrays. Every link includes an explicit `bridge` explanation—visible both in the CLI and directly inside the interactive constellation graph—stating *why* two distant motifs structurally or historically rhyme.
+1. **Weighted by Depth**  
+   Each domain carries as many motifs as its breadth calls for (from 6 in Mathematics, Visual Arts, Architecture, and Music to 2 in Weiqi & Terroir), with entry points and bridges scaled naturally to each subject.
+2. **Spanning Aesthetic Poles & Global Traditions**  
+   Hold restraint and splendor, silence and exuberance, rigor and intuition in the same frame—bringing together Song ceramics, Bauhaus, and Ozu alongside Islamic Girih quasicrystal geometry and the Alhambra, Indian Raga/Tala and the invention of Zero, West African polyrhythm and Benin Bronzes, Bernini and Caravaggio, Dunhuang Tang murals, Luis Barragán's color architecture, and Latin American magical realism.
+3. **Reasoned Cross-Domain Bridges**  
+   Every cross-domain connection includes an explicit `bridge` note explaining how two distant works rhyme structurally, historically, or aesthetically—visible directly in both the CLI and the interactive graph.
 4. **Built-In A/B Contrast Exercises**  
-   No gamified stamp-collecting or badges. Every entry includes a **`contrast`** exercise pairing concrete works or paradigms side by side to train real visual, musical, structural, and intellectual discrimination.
+   Each entry pairs concrete works or paradigms in a `contrast` prompt alongside low-friction primary entry points, training real visual, musical, structural, and intellectual discrimination.
 5. **Pluralism & Attribution**  
-   On philosophy, history, politics, and law, perspectives are explicitly attributed to their thinkers and traditions, highlighting both brilliance and real-world tensions.
+   Across philosophy, history, politics, and law, ideas are attributed to their thinkers and traditions, presenting both their brilliance and their real-world tensions.
 
 ---
 
@@ -52,7 +46,7 @@ Every initial entry in this repository is explicitly marked `curation_stage: "se
 
 ## How to Use
 
-Open the **[Interactive Taste Atlas](https://richard5087.github.io/taste-atlas/)** in your browser (or open `index.html` locally) to explore all 21 domains, 81 motifs, A/B contrast exercises, and reasoned bridges—with light/dark themes and optional local `progress.json` import.
+Open the **[Interactive Taste Atlas](https://richard5087.github.io/taste-atlas/)** in your browser (or open `index.html` locally) to explore all 21 domains, 81 motifs, contrast exercises, and reasoned bridges—with light/dark themes and optional local `progress.json` import.
 
 ### Run as a Long-Term Cognitive Subscription With Your Agent
 
@@ -64,7 +58,7 @@ taste-atlas-onboard to set up my personal cultivation plan (focus domains,
 bridge/serendipity ratio, and cadence) and start periodic contrast-driven drops.
 ```
 
-### Zero-Dependency CLI (Python 3 Standard Library)
+### Command-Line Tools (Python 3 Standard Library)
 
 ```bash
 python3 scripts/atlas_cli.py validate

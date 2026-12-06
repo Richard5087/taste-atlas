@@ -1331,8 +1331,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       const pal = PALETTES[theme];
       const col = pal.cats[e.category_id];
       const stageBadge = e.curation_stage === "curated"
-        ? '<span class="stage-tag curated">已亲验策展</span>'
-        : '<span class="stage-tag">起点坐标 · seed</span>';
+        ? '<span class="stage-tag curated">精选亲验</span>'
+        : '';
       drawerEyebrow.innerHTML = `<span class="dot" style="background:${col}"></span><span>${esc(e.category_name)} · ${esc(e.domain_name)}</span>${stageBadge}`;
 
       const prog = state.progress[eid];
