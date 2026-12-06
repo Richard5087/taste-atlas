@@ -13,10 +13,22 @@
       "title_en": "Kahneman's Dual-Process Theory & Peak-End Rule",
       "motif": "照见人类直觉的巧妙捷径与错觉",
       "why_beautiful": "丹尼尔·卡尼曼与阿莫斯·特沃斯基用一系列极其机智的实验，把心智拆成自动疾驰、爱编流畅故事的「系统 1」与缓慢耗能、常替直觉事后找补的「系统 2」。他们揭示的损失厌恶、锚定效应以及「体验自我 vs 记忆自我」的分裂（人对一段经历的回忆几乎只由峰值和结尾决定，几乎忽略时长），不仅改写了经济学，更像一面擦得锃亮的镜子照出我们每天怎么悄悄骗过自己。",
-      "contrast": "对比「按分钟平均打分做优化的机械体验设计」与运用峰终定律「把平庸中间段做稳、全力雕琢一个难忘高光峰值与体面收尾」的产品与服务设计——一眼看出为什么前者常让人毫无印象。",
-      "figures": ["丹尼尔·卡尼曼 (Daniel Kahneman)", "阿莫斯·特沃斯基 (Amos Tversky)"],
-      "concepts": ["系统 1 与系统 2", "前景理论与损失厌恶", "峰终定律 (Peak-End Rule)", "体验自我 vs 记忆自我"],
-      "keywords": ["Kahneman", "Tversky", "cognitive bias", "Peak-End Rule"],
+      "figures": [
+        "丹尼尔·卡尼曼 (Daniel Kahneman)",
+        "阿莫斯·特沃斯基 (Amos Tversky)"
+      ],
+      "concepts": [
+        "系统 1 与系统 2",
+        "前景理论与损失厌恶",
+        "峰终定律 (Peak-End Rule)",
+        "体验自我 vs 记忆自我"
+      ],
+      "keywords": [
+        "Kahneman",
+        "Tversky",
+        "cognitive bias",
+        "Peak-End Rule"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -26,8 +38,14 @@
       ],
       "discussion_prompt": "既然「记忆自我」只记住峰值和结尾，而「体验自我」真实活在每一分钟里——做人生重要决定时，你更常取悦哪一个自己？",
       "connections": [
-        { "target": "typo-03", "bridge": "卡尼曼揭示人类决策的启发式错觉，正如字体设计师顺应人眼的光学错觉——顶级创造者都先诚实面对人性的真实机制。" },
-        { "target": "econ-02", "bridge": "行为经济学把卡尼曼的认知偏误装回古典博弈模型，让制度设计不再只对虚构的「完全理性经济人」有效。" }
+        {
+          "target": "typo-03",
+          "bridge": "卡尼曼揭示人类决策的启发式错觉，正如字体设计师顺应人眼的光学错觉——顶级创造者都先诚实面对人性的真实机制。"
+        },
+        {
+          "target": "econ-02",
+          "bridge": "行为经济学把卡尼曼的认知偏误装回古典博弈模型，让制度设计不再只对虚构的「完全理性经济人」有效。"
+        }
       ]
     },
     {
@@ -37,10 +55,24 @@
       "title_en": "Jung's Archetypes & Frankl's Logotherapy",
       "motif": "心灵的阴影暗房与极端境遇下的自由",
       "why_beautiful": "两位直面人类灵魂深渊的临床思想家：荣格打开了「阴影 (Shadow)」「人格面具 (Persona)」与跨文化神话共有的「集体原型」暗房，提醒我们被压抑的自我往往借由对他人的莫名反感投射出来；而奥斯维辛幸存者弗兰克尔则在失去全部至亲后提炼出更清澈的力量——「在刺激与回应之间存在一段空间，在那个空间里，藏着我们选择回应的最后自由与成长。」",
-      "contrast": "对比「贴标签式星座性格测试（把人缩进扁平格子）」与荣格的「个体化整合（敢于直视并接纳自己内心阴影）」、以及弗兰克尔「别问生命能给你什么，去听生命此刻向你提出什么问题」的哥白尼式反转。",
-      "figures": ["卡尔·荣格 (Carl Jung)", "维克多·弗兰克尔 (Viktor E. Frankl)", "约瑟夫·坎贝尔 (Joseph Campbell)"],
-      "concepts": ["阴影与人格面具", "集体原型与神话母题", "刺激与回应之间的空间", "意义疗法 (Logotherapy)"],
-      "keywords": ["Carl Jung", "shadow", "archetypes", "Viktor Frankl", "logotherapy"],
+      "figures": [
+        "卡尔·荣格 (Carl Jung)",
+        "维克多·弗兰克尔 (Viktor E. Frankl)",
+        "约瑟夫·坎贝尔 (Joseph Campbell)"
+      ],
+      "concepts": [
+        "阴影与人格面具",
+        "集体原型与神话母题",
+        "刺激与回应之间的空间",
+        "意义疗法 (Logotherapy)"
+      ],
+      "keywords": [
+        "Carl Jung",
+        "shadow",
+        "archetypes",
+        "Viktor Frankl",
+        "logotherapy"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -50,8 +82,14 @@
       ],
       "discussion_prompt": "荣格说「凡是你极度厌恶并在他人身上瞬间激怒你的特质，往往是你自己阴影的投影」——用这面镜子反照一次最近让你特别烦躁的瞬间，你看到了什么？",
       "connections": [
-        { "target": "phil-02", "bridge": "弗兰克尔在集中营里守住「选择态度的最后自由」，与斯多葛学派两千年前在军营中筑起「内在城堡」遥相呼应。" },
-        { "target": "film-02", "bridge": "荣格拆解梦境、镜子与原型的象征语法，正是塔可夫斯基等诗意电影导演调动观众潜意识的秘密钥匙。" }
+        {
+          "target": "phil-02",
+          "bridge": "弗兰克尔在集中营里守住「选择态度的最后自由」，与斯多葛学派两千年前在军营中筑起「内在城堡」遥相呼应。"
+        },
+        {
+          "target": "film-02",
+          "bridge": "荣格拆解梦境、镜子与原型的象征语法，正是塔可夫斯基等诗意电影导演调动观众潜意识的秘密钥匙。"
+        }
       ]
     },
     {
@@ -61,10 +99,24 @@
       "title_en": "Piaget's Cognitive Development & Flow State",
       "motif": "框架跃迁与忘我专注的巅峰体验",
       "why_beautiful": "在皮亚杰之前，人们以为孩子只是「缩小的无知大人」；他耐心蹲下来观察倒水杯与藏玩具实验，发现人类心智是通过不断「同化（塞进旧框架）」与「顺应（痛并快乐地打碎旧框架、长出新图式）」一级级跃迁的。而契克森米哈赖追踪上千位攀岩者、棋手、外科医生与工匠，捕捉到了成长最迷人的副产品——当挑战略高于当前技能、反馈清晰即时，自我意识悄然隐退的「心流 (Flow)」时刻。",
-      "contrast": "对比「刷短视频带来的被动多巴胺麻木（事后空虚）」与「亲手调试代码、临摹一幅画、下一盘势均力敌的棋时进入的心流（技能与挑战精准咬合、事后饱满充实）」——品味真正的乐趣从来来自主动建构，而非被动投喂。",
-      "figures": ["让·皮亚杰 (Jean Piaget)", "列夫·维果茨基 (Lev Vygotsky)", "米哈里·契克森米哈赖 (Mihaly Csikszentmihalyi)"],
-      "concepts": ["同化与顺应 (Schema)", "守恒实验", "最近发展区", "心流通道 (Flow)"],
-      "keywords": ["Piaget", "Vygotsky", "Flow", "Csikszentmihalyi", "learning"],
+      "figures": [
+        "让·皮亚杰 (Jean Piaget)",
+        "列夫·维果茨基 (Lev Vygotsky)",
+        "米哈里·契克森米哈赖 (Mihaly Csikszentmihalyi)"
+      ],
+      "concepts": [
+        "同化与顺应 (Schema)",
+        "守恒实验",
+        "最近发展区",
+        "心流通道 (Flow)"
+      ],
+      "keywords": [
+        "Piaget",
+        "Vygotsky",
+        "Flow",
+        "Csikszentmihalyi",
+        "learning"
+      ],
       "entry_points": [
         {
           "type": "video",
@@ -74,8 +126,14 @@
       ],
       "discussion_prompt": "看 15 分钟总结永远不会触发「顺应（打碎旧框架）」，只有亲手去比、去改、去做一件略微超出当前水平的事才会——你最近在哪件事上体验过这种「恰到好处的拉伸感」？",
       "connections": [
-        { "target": "bio-03", "bridge": "皮亚杰的「认知图式顺应」与大脑神经可塑性是一体两面：每一次跳出舒适区的对比练习都在物理上重塑突触连接。" },
-        { "target": "life-01", "bridge": "围棋对弈中旗鼓相当的即时手谈反馈，被契克森米哈赖视为最经典的心流发生器之一。" }
+        {
+          "target": "bio-03",
+          "bridge": "皮亚杰的「认知图式顺应」与大脑神经可塑性是一体两面：每一次跳出舒适区的对比练习都在物理上重塑突触连接。"
+        },
+        {
+          "target": "life-01",
+          "bridge": "围棋对弈中旗鼓相当的即时手谈反馈，被契克森米哈赖视为最经典的心流发生器之一。"
+        }
       ]
     }
   ]

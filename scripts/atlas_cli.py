@@ -25,7 +25,7 @@ VALID_STATUSES = ("unseen", "glimpsed", "experienced", "internalized")
 STATUS_LABELS = {
     "unseen": "未触碰",
     "glimpsed": "已初见",
-    "experienced": "已亲验对照",
+    "experienced": "已亲身体验",
     "internalized": "已内化评判",
 }
 VALID_CURATION_STAGES = ("seed", "curated")
@@ -36,7 +36,6 @@ REQUIRED_ENTRY_FIELDS = (
     "title_en",
     "motif",
     "why_beautiful",
-    "contrast",
     "figures",
     "concepts",
     "keywords",
@@ -404,7 +403,6 @@ def cmd_pick(args: argparse.Namespace) -> int:
             print(f"跨界来源: {atlas['entries'][bridge_from]['title']} ({bridge_from})")
             print(f"连线理由: {bridge_reason}")
         print(f"\n为什么美:\n  {e['why_beautiful']}")
-        print(f"\n对照练习（辨别高下）:\n  {e['contrast']}")
         print(f"\n代表人物: {', '.join(e['figures'])}")
         print(f"核心概念: {', '.join(e['concepts'])}")
         print("\n亲身体验入口:")
@@ -455,7 +453,6 @@ def cmd_show(args: argparse.Namespace) -> int:
         print(f"[{e['id']}] {e['title']} ({e['title_en']})  [状态: {STATUS_LABELS.get(st, st)} · {e['curation_stage']}]")
         print(f"板块: {e['category_name']} ｜ 领域: {e['domain_name']} ｜ 母题: {e['motif']}")
         print(f"\n为什么美:\n  {e['why_beautiful']}")
-        print(f"\n对照练习（辨别高下）:\n  {e['contrast']}")
         print(f"\n代表人物: {', '.join(e['figures'])}")
         print(f"核心概念: {', '.join(e['concepts'])}")
         print(f"关键词: {', '.join(e['keywords'])}")
@@ -490,8 +487,7 @@ def write_note(ws: Path, atlas: dict[str, Any], entry: dict[str, Any], rec: dict
         .replace("{{experienced_at}}", rec.get("experienced_at") or "-")
         .replace("{{internalized_at}}", rec.get("internalized_at") or "-")
         .replace("{{why_beautiful}}", entry["why_beautiful"])
-        .replace("{{contrast}}", entry["contrast"])
-        .replace("{{user_note}}", rec.get("note") or "（待亲身体验对照后写下自己的评判）")
+        .replace("{{user_note}}", rec.get("note") or "（待亲身体验后写下自己的评判）")
         .replace("{{connections}}", "\n".join(conn_lines))
     )
     note_path = ws / "notes" / f"{entry['id']}.md"
@@ -635,7 +631,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
         f"**{st['deep_total']}/{st['total']}** ({st['deep_pct']}%)"
     )
     print(
-        f"已内化评判: {c['internalized']} ｜ 已亲验对照: {c['experienced']} ｜ "
+        f"已内化评判: {c['internalized']} ｜ 已亲身体验: {c['experienced']} ｜ "
         f"已初见: {c['glimpsed']} ｜ 未触碰: {c['unseen']}"
     )
     print(
@@ -684,7 +680,6 @@ def cmd_search(args: argparse.Namespace) -> int:
                 e["domain_name_en"],
                 e["motif"],
                 e["why_beautiful"],
-                e["contrast"],
                 bridge_text,
                 *e["figures"],
                 *e["concepts"],
@@ -709,7 +704,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--workspace", help="Override workspace directory (or set TASTE_ATLAS_WORKSPACE)")
     sub = p.add_subparsers(dest="command", required=True)
 
-    sp = sub.add_parser("validate", help="Validate all atlas JSON files, contrasts, and reasoned bridges")
+    sp = sub.add_parser("validate", help="Validate all atlas JSON files and reasoned bridges")
     sp.set_defaults(func=cmd_validate)
 
     sp = sub.add_parser("init", help="Initialize personal workspace from templates")
@@ -732,7 +727,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--json", action="store_true", help="Output raw JSON")
     sp.set_defaults(func=cmd_pick)
 
-    sp = sub.add_parser("show", help="Show full details, contrast exercise, and reasoned bridges of an entry")
+    sp = sub.add_parser("show", help="Show full details and reasoned bridges of an entry")
     sp.add_argument("entry_id", help="Entry ID (e.g., pol-01)")
     sp.add_argument("--json", action="store_true", help="Output raw JSON")
     sp.set_defaults(func=cmd_show)
@@ -740,7 +735,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("status", help="Update entry cultivation status and personal critique note")
     sp.add_argument("entry_id", help="Entry ID")
     sp.add_argument("--set", required=True, choices=VALID_STATUSES, help="New status")
-    sp.add_argument("--note", help="Your own firsthand critique, contrast takeaway, or practice note")
+    sp.add_argument("--note", help="Your own firsthand critique or reflection note")
     sp.set_defaults(func=cmd_status)
 
     sp = sub.add_parser("stats", help="Show personal cultivation progress across domains")

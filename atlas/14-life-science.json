@@ -13,10 +13,24 @@
       "title_en": "DNA Double Helix & Darwin's Natural Selection",
       "motif": "四字母编码与无设计师的演化奇迹",
       "why_beautiful": "从深海热泉古菌到写交响乐的人类，地球上三十八亿年的万千生命读着同一套 A/T/C/G 四字母双链密码——两条链互补缠绕，一拆为二便自带复制模板（结构本身即复制机制）。配上达尔文发现的极简演化引擎「微小可遗传变异 + 有限环境选择 + 亿万年时间」，无需任何预设图纸，生命就自发雕琢出了鹰眼、蜂鸟翅膀与人类心智。",
-      "contrast": "对比「自上而下先画完整蓝图再施工的传统工程思维」与「演化通过无数微小试错、保留偶发优势、旧零件挪作新用（比如鱼鳔变肺、羽毛先保暖再飞翔）的拼凑智慧」——看懂复杂系统另一种深沉的诞生方式。",
-      "figures": ["查尔斯·达尔文 (Charles Darwin)", "罗莎琳德·富兰克林 (Rosalind Franklin)", "沃森与克里克 (Watson & Crick)"],
-      "concepts": ["碱基互补与复制模板", "51 号 X 射线衍射照", "自然选择与共同祖先", "旧物新用 (Exaptation)"],
-      "keywords": ["DNA", "Darwin", "natural selection", "Rosalind Franklin", "evolution"],
+      "figures": [
+        "查尔斯·达尔文 (Charles Darwin)",
+        "罗莎琳德·富兰克林 (Rosalind Franklin)",
+        "沃森与克里克 (Watson & Crick)"
+      ],
+      "concepts": [
+        "碱基互补与复制模板",
+        "51 号 X 射线衍射照",
+        "自然选择与共同祖先",
+        "旧物新用 (Exaptation)"
+      ],
+      "keywords": [
+        "DNA",
+        "Darwin",
+        "natural selection",
+        "Rosalind Franklin",
+        "evolution"
+      ],
       "entry_points": [
         {
           "type": "article",
@@ -26,9 +40,18 @@
       ],
       "discussion_prompt": "自然选择没有「远期规划」，只看当下哪一点微小变异活了下来，却长出了比人类任何设计都精妙的器官——这如何提醒我们平衡「长远蓝图」与「现实反馈迭代」？",
       "connections": [
-        { "target": "comp-01", "bridge": "DNA 密码子表用 64 种三联体组合编码 20 种氨基酸，自带容错冗余，与香农抗噪编码原理高度暗合。" },
-        { "target": "hist-02", "bridge": "戴蒙德的大历史观把演化与生态视角拉进人类文明史，解释物种驯化如何深刻塑形各大陆的命运。" },
-        { "target": "econ-03", "bridge": "生物自然选择与经济社会里的自发秩序一样，展示着无中央总控下涌现复杂结构的惊人力量。" }
+        {
+          "target": "comp-01",
+          "bridge": "DNA 密码子表用 64 种三联体组合编码 20 种氨基酸，自带容错冗余，与香农抗噪编码原理高度暗合。"
+        },
+        {
+          "target": "hist-02",
+          "bridge": "戴蒙德的大历史观把演化与生态视角拉进人类文明史，解释物种驯化如何深刻塑形各大陆的命运。"
+        },
+        {
+          "target": "econ-03",
+          "bridge": "生物自然选择与经济社会里的自发秩序一样，展示着无中央总控下涌现复杂结构的惊人力量。"
+        }
       ]
     },
     {
@@ -38,10 +61,22 @@
       "title_en": "Molecular Machines: Kinesin & ATP Synthase",
       "motif": "微观风暴里的精密机械城市",
       "why_beautiful": "你身体里几十万亿个细胞，每一个都不是静止的水袋，而是熙熙攘攘的纳米级机械大都会：驱动蛋白 (Kinesin) 真的像长着两条小腿的搬运工，每消耗一分子 ATP 就迈出 8 纳米一步，扛着比自己大百倍的囊泡沿微管大步前行；而线粒体膜上的 ATP 合酶则是一台真实的纳米级旋转涡轮电机，在质子流推动下每分钟旋转数千圈，为你的每一次心跳与思考制造能量。",
-      "contrast": "对比中学课本里静态平面的「鸡蛋黄式细胞示意图」，与哈佛分子动画里在热运动剧烈撞击（布朗风暴）中精准行走的驱动蛋白与高速旋转的 ATP 合酶——瞬间刷新对「活物」的视觉震撼。",
-      "figures": ["保罗·博耶与约翰·沃克 (Paul Boyer & John Walker)", "德鲁·贝里 (Drew Berry，分子动画先驱)"],
-      "concepts": ["驱动蛋白 (Kinesin)", "ATP 合酶旋转马达", "热运动风暴中的有序做功", "分子自组装"],
-      "keywords": ["kinesin", "ATP synthase", "molecular machines", "Drew Berry"],
+      "figures": [
+        "保罗·博耶与约翰·沃克 (Paul Boyer & John Walker)",
+        "德鲁·贝里 (Drew Berry，分子动画先驱)"
+      ],
+      "concepts": [
+        "驱动蛋白 (Kinesin)",
+        "ATP 合酶旋转马达",
+        "热运动风暴中的有序做功",
+        "分子自组装"
+      ],
+      "keywords": [
+        "kinesin",
+        "ATP synthase",
+        "molecular machines",
+        "Drew Berry"
+      ],
       "entry_points": [
         {
           "type": "video",
@@ -51,8 +86,14 @@
       ],
       "discussion_prompt": "就在你读完这句话的三秒里，你体内的纳米旋转马达已经转了上百圈——为什么宏观上看起来如此松弛安静的一个人，微观底座里却是狂风暴雨般的精密运转？",
       "connections": [
-        { "target": "phys-04", "bridge": "分子机器在剧烈热涨落的布朗风暴里借化学能棘轮单向做功，是生命局部逆转熵增的物理实体。" },
-        { "target": "craft-02", "bridge": "ATP 合酶带转子、定子与驱动轴的精密构造，让人类引以为傲的瑞士机械表显得像粗糙的巨型玩具。" }
+        {
+          "target": "phys-04",
+          "bridge": "分子机器在剧烈热涨落的布朗风暴里借化学能棘轮单向做功，是生命局部逆转熵增的物理实体。"
+        },
+        {
+          "target": "craft-02",
+          "bridge": "ATP 合酶带转子、定子与驱动轴的精密构造，让人类引以为傲的瑞士机械表显得像粗糙的巨型玩具。"
+        }
       ]
     },
     {
@@ -62,10 +103,24 @@
       "title_en": "Mycorrhizal Networks & the Brain Connectome",
       "motif": "隐秘的协作星网与自我重塑",
       "why_beautiful": "自然界最动人的两张活体连接网：在森林泥土之下，菌根真菌把看似孤立竞争的树木连成「树联网 (Wood Wide Web)」，老树把多余碳水输给树荫下的幼苗、遇虫害时传递预警信号；而在你颅骨之内，八百多亿个神经元并非出厂定型的死电路，而是随每一次专注、练琴、体验与爱意实时生长改道的活体星河——「共同激发的神经元会连接在一起」，你的习惯与审美正在物理上雕刻你的大脑。",
-      "contrast": "对比卡哈尔 19 世纪在显微镜下亲手绘制的神经元水墨素描（宛如冬日枝桠分明的树木）与森林地下真菌菌丝网络照片——微观大脑与宏观森林在分叉连接拓扑上呈现出令人屏息的同构之美。",
-      "figures": ["圣地亚哥·拉蒙-卡哈尔 (Santiago Ramón y Cajal)", "苏珊·西马德 (Suzanne Simard)", "唐纳德·赫布 (Donald Hebb)"],
-      "concepts": ["神经可塑性与赫布定律", "卡哈尔神经元素描", "菌根共生网络", "活体分布式网络"],
-      "keywords": ["Cajal", "neuroplasticity", "mycorrhizal network", "Wood Wide Web", "connectome"],
+      "figures": [
+        "圣地亚哥·拉蒙-卡哈尔 (Santiago Ramón y Cajal)",
+        "苏珊·西马德 (Suzanne Simard)",
+        "唐纳德·赫布 (Donald Hebb)"
+      ],
+      "concepts": [
+        "神经可塑性与赫布定律",
+        "卡哈尔神经元素描",
+        "菌根共生网络",
+        "活体分布式网络"
+      ],
+      "keywords": [
+        "Cajal",
+        "neuroplasticity",
+        "mycorrhizal network",
+        "Wood Wide Web",
+        "connectome"
+      ],
       "entry_points": [
         {
           "type": "artwork",
@@ -75,8 +130,14 @@
       ],
       "discussion_prompt": "如果「每天反复凝视、分辨、实践什么，就在物理上把突触森林修剪成什么模样」，品味其实并不是玄学天赋，而是可以亲手种出来的神经回路。",
       "connections": [
-        { "target": "psy-03", "bridge": "皮亚杰观察的儿童认知图式顺应与神经可塑性是一体两面：每一次打碎旧框架，都是大脑连接组的一次物理改道。" },
-        { "target": "econ-03", "bridge": "森林真菌网络的互惠养分交换，与人类开源社区的分布式互助一样，打破了「一切生态只有零和弱肉强食」的狭隘想象。" }
+        {
+          "target": "psy-03",
+          "bridge": "皮亚杰观察的儿童认知图式顺应与神经可塑性是一体两面：每一次打碎旧框架，都是大脑连接组的一次物理改道。"
+        },
+        {
+          "target": "econ-03",
+          "bridge": "森林真菌网络的互惠养分交换，与人类开源社区的分布式互助一样，打破了「一切生态只有零和弱肉强食」的狭隘想象。"
+        }
       ]
     }
   ]

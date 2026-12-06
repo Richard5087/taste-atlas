@@ -13,10 +13,23 @@
       "title_en": "Zhuangzi & Socrates: Unbinding & Questioning",
       "motif": "东西方拆解成见的双峰",
       "why_beautiful": "公元前四五世纪轴心时代的两位奇人，用截然相反却同样锋利的方式拆解人类僵化的成见：苏格拉底赤脚走在雅典集市上，温和地一层层追问「你口中的正义/勇敢究竟是什么」，直到对方和自己一起撞见「我知道自己一无所知」的理性谦卑；庄子则讲起盘曲臃肿反而不被砍伐的大树、依着骨骼缝隙游刃有余的庖丁与「子非鱼」的濠梁之辩，用幽默与想象把人从紧绷的功利框架里轻轻放飞。",
-      "contrast": "把苏格拉底在《申辩篇》里步步紧逼定义边界的逻辑诘问，与庄子在《秋水》濠梁之辩里跳出惠施逻辑陷阱的审美跃迁对照着读——体会「往深里凿」和「往外跳出来」两种解惑功夫。",
-      "figures": ["庄周 (Zhuangzi)", "苏格拉底 (Socrates)", "柏拉图 (Plato)"],
-      "concepts": ["产婆术诘问", "未经省察的人生", "无用之用", "庖丁解牛（依乎天理）"],
-      "keywords": ["Zhuangzi", "Socrates", "Socratic method", "Daoism"],
+      "figures": [
+        "庄周 (Zhuangzi)",
+        "苏格拉底 (Socrates)",
+        "柏拉图 (Plato)"
+      ],
+      "concepts": [
+        "产婆术诘问",
+        "未经省察的人生",
+        "无用之用",
+        "庖丁解牛（依乎天理）"
+      ],
+      "keywords": [
+        "Zhuangzi",
+        "Socrates",
+        "Socratic method",
+        "Daoism"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -26,8 +39,14 @@
       ],
       "discussion_prompt": "碰到死结时，苏格拉底追问「你这个词的前提是什么」，庄子反问「谁规定必须这么比高低」——这两种思维拆弹术，你更常用哪一把？",
       "connections": [
-        { "target": "eng-03", "bridge": "都江堰「顺着江水弯道肌理导流而不硬砍硬堵」，宛如庖丁解牛在宏大水利工程里的实体化身。" },
-        { "target": "hist-01", "bridge": "苏格拉底在雅典集市追求剥离成见的理性对话，与同时代修昔底德剥离神话写历史共享同一种希腊清醒精神。" }
+        {
+          "target": "eng-03",
+          "bridge": "都江堰「顺着江水弯道肌理导流而不硬砍硬堵」，宛如庖丁解牛在宏大水利工程里的实体化身。"
+        },
+        {
+          "target": "hist-01",
+          "bridge": "苏格拉底在雅典集市追求剥离成见的理性对话，与同时代修昔底德剥离神话写历史共享同一种希腊清醒精神。"
+        }
       ]
     },
     {
@@ -37,10 +56,23 @@
       "title_en": "Stoicism & Spinoza's Geometric Ethics",
       "motif": "内在城堡与冷静深情",
       "why_beautiful": "两部在极端境遇下写就的理性尊严丰碑：罗马皇帝马可·奥勒留在冰冷北方军营油灯下写下从不打算出版的自省日记《沉思录》，靠「控制二分法」在喧嚣权欲里守住外敌攻不破的「内在城堡」；十五个世纪后，靠磨望远镜镜片谋生、拒绝高官厚禄的斯宾诺莎，竟用《几何原本》的公理证明体写下《伦理学》，提出「对待人类行为，既不嘲笑、也不痛哭、也不憎恨，而只是去理解」——把极致的冷静走成了最深沉的宽容。",
-      "contrast": "对比「靠压抑情绪硬扛的伪坚强」与斯多葛/斯宾诺莎「看清哪些不在掌控内、像观察风雨轨迹一样理解他人的愤怒与脆弱」的澄明——后者不是冷血，而是从情绪奴役里获得自由。",
-      "figures": ["马可·奥勒留 (Marcus Aurelius)", "爱比克泰德 (Epictetus)", "巴鲁赫·斯宾诺莎 (Baruch Spinoza)"],
-      "concepts": ["控制二分法", "内在城堡", "几何学秩序写伦理", "神即自然 (Deus sive Natura)"],
-      "keywords": ["Stoicism", "Meditations", "Spinoza", "Ethics"],
+      "figures": [
+        "马可·奥勒留 (Marcus Aurelius)",
+        "爱比克泰德 (Epictetus)",
+        "巴鲁赫·斯宾诺莎 (Baruch Spinoza)"
+      ],
+      "concepts": [
+        "控制二分法",
+        "内在城堡",
+        "几何学秩序写伦理",
+        "神即自然 (Deus sive Natura)"
+      ],
+      "keywords": [
+        "Stoicism",
+        "Meditations",
+        "Spinoza",
+        "Ethics"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -50,8 +82,14 @@
       ],
       "discussion_prompt": "斯宾诺莎说「理解痛苦的因果本身，就会化解我们对它的盲目奴役」。当你把一件极烦心的事当成「自然力学现象」冷静拆解时，情绪会立刻变化吗？",
       "connections": [
-        { "target": "math-05", "bridge": "斯宾诺莎直接借用《几何原本》的定义、公理与命题体系构造伦理学，是跨学科形式移植最大胆的杰作之一。" },
-        { "target": "psy-02", "bridge": "斯多葛学派「在刺激与主观判断之间留出空间」的核心洞见，两千年后成为弗兰克尔意义疗法与现代认知行为疗法 (CBT) 的哲学源头。" }
+        {
+          "target": "math-05",
+          "bridge": "斯宾诺莎直接借用《几何原本》的定义、公理与命题体系构造伦理学，是跨学科形式移植最大胆的杰作之一。"
+        },
+        {
+          "target": "psy-02",
+          "bridge": "斯多葛学派「在刺激与主观判断之间留出空间」的核心洞见，两千年后成为弗兰克尔意义疗法与现代认知行为疗法 (CBT) 的哲学源头。"
+        }
       ]
     },
     {
@@ -61,10 +99,24 @@
       "title_en": "Upanishads, Dependent Origination & Zen",
       "motif": "万物互依与截断念头的当下",
       "why_beautiful": "从古印度《奥义书》追问「梵我一如 (Tat Tvam Asi，你即彼)」的宏阔合一，到佛陀与龙树提出极具分析穿透力的「缘起性空 (Pratītyasamutpāda)」——世间万物没有孤立永恒的自性，一切都在因缘网中彼此映照而生（就像华严宗「因陀罗网」上每一颗宝珠都映出其余所有宝珠）；这套深邃哲学东传中国后，又被禅宗压缩成一记温柔清冽的棒喝（「吃茶去」「初心」），瞬间截断概念空转，把人拉回手里温热的茶与眼前的风。",
-      "contrast": "对比「执着寻找孤立不变的实体本质」与「把世界看成一张彼此映照的因缘关系网（因陀罗网）」，再对比「满纸术语的经院哲学」与六祖慧能一语直指人心的犀利直觉。",
-      "figures": ["龙树 (Nāgārjuna)", "慧能（六祖）", "铃木俊隆 (Shunryu Suzuki)"],
-      "concepts": ["缘起性空 (Dependent Origination)", "因陀罗网 (Indra's Net)", "初心 (Beginner's Mind)", "直指人心"],
-      "keywords": ["Upanishads", "Dependent Origination", "Nagarjuna", "Zen", "Indra's Net"],
+      "figures": [
+        "龙树 (Nāgārjuna)",
+        "慧能（六祖）",
+        "铃木俊隆 (Shunryu Suzuki)"
+      ],
+      "concepts": [
+        "缘起性空 (Dependent Origination)",
+        "因陀罗网 (Indra's Net)",
+        "初心 (Beginner's Mind)",
+        "直指人心"
+      ],
+      "keywords": [
+        "Upanishads",
+        "Dependent Origination",
+        "Nagarjuna",
+        "Zen",
+        "Indra's Net"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -74,9 +126,18 @@
       ],
       "discussion_prompt": "华严宗用「因陀罗网」形容宇宙：网上每个节点都是一颗明珠，彼此互映无穷——其实我们手头这张跨领域品味星图，不正是知识世界里的一张小小因陀罗网吗？",
       "connections": [
-        { "target": "math-06", "bridge": "印度思想把「空 (Śūnya)」从否定变成蕴含万有的哲学与数学基石，直接孕育了数字 `0` 的诞生。" },
-        { "target": "phys-05", "bridge": "佛教缘起论强调不存在脱离关系而独立存在的孤立实体，与量子力学里观察与纠缠的深层图景遥相呼应。" },
-        { "target": "ling-03", "bridge": "索绪尔指出语言符号本身没有孤立意义、意义只诞生于与其余全部符号的差异网中，几乎是「缘起性空」在现代语言学里的翻版。" }
+        {
+          "target": "math-06",
+          "bridge": "印度思想把「空 (Śūnya)」从否定变成蕴含万有的哲学与数学基石，直接孕育了数字 `0` 的诞生。"
+        },
+        {
+          "target": "phys-05",
+          "bridge": "佛教缘起论强调不存在脱离关系而独立存在的孤立实体，与量子力学里观察与纠缠的深层图景遥相呼应。"
+        },
+        {
+          "target": "ling-03",
+          "bridge": "索绪尔指出语言符号本身没有孤立意义、意义只诞生于与其余全部符号的差异网中，几乎是「缘起性空」在现代语言学里的翻版。"
+        }
       ]
     }
   ]

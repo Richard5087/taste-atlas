@@ -13,10 +13,24 @@
       "title_en": "The Unix Philosophy & TCP/IP Hourglass Architecture",
       "motif": "把中间层收束到极简，把自由还给两端",
       "why_beautiful": "软件世界两座影响半个世纪的极简丰碑：Unix 用「一切皆文件、每个程序只做一件事并做好、用管道符 `|` 串联纯文本流」让几十个小工具组合出无穷能力；互联网则靠一个优雅的「沙漏窄腰架构」——把中间层收束到极简、尽力而为的 IP 分组协议，把智能与可靠性推向两端（端到端原则），让底层任意切换光纤/卫星、上层任意生长出网页、视频与 AI，五十年无需推倒重来。",
-      "contrast": "对比 1986 年《编程珠玑》名场面——高德纳精心写就的 10 页手工优化 Pascal 词频统计程序，与道格·麦基尔罗伊随手拼出的 6 行 Unix 管道（`tr | sort | uniq -c | sort -rn | head`）：直观感受「组合式通用原语」对「封闭大单体」的降维优雅。",
-      "figures": ["肯·汤普森 (Ken Thompson)", "丹尼斯·里奇 (Dennis Ritchie)", "文顿·瑟夫 (Vint Cerf)", "罗伯特·卡恩 (Bob Kahn)"],
-      "concepts": ["管道正交组合", "沙漏窄腰模型 (Narrow Waist)", "端到端原则", "分层解耦"],
-      "keywords": ["Unix philosophy", "pipes", "TCP/IP", "hourglass architecture"],
+      "figures": [
+        "肯·汤普森 (Ken Thompson)",
+        "丹尼斯·里奇 (Dennis Ritchie)",
+        "文顿·瑟夫 (Vint Cerf)",
+        "罗伯特·卡恩 (Bob Kahn)"
+      ],
+      "concepts": [
+        "管道正交组合",
+        "沙漏窄腰模型 (Narrow Waist)",
+        "端到端原则",
+        "分层解耦"
+      ],
+      "keywords": [
+        "Unix philosophy",
+        "pipes",
+        "TCP/IP",
+        "hourglass architecture"
+      ],
       "entry_points": [
         {
           "type": "article",
@@ -26,9 +40,18 @@
       ],
       "discussion_prompt": "互联网靠「中间协议极度克制」活了五十年，而很多商业平台却总忍不住往中间层塞越来越多控制逻辑——你觉得平台架构该在什么时候坚持「窄腰」？",
       "connections": [
-        { "target": "comp-02", "bridge": "Unix 管道与纯文本流把通用计算拆解成可自由组合的乐高积木，是图灵与邱奇组合抽象思想在日常工具里的落地。" },
-        { "target": "des-01", "bridge": "正如拉姆斯的「少，但更好」，Unix 与 IP 协议的伟大在于明确知道自己「绝对不做什么」。" },
-        { "target": "econ-03", "bridge": "TCP/IP 端到端原则把创新权下放给网络边缘的亿万节点，与哈耶克描述的分布式自发秩序同构。" }
+        {
+          "target": "comp-02",
+          "bridge": "Unix 管道与纯文本流把通用计算拆解成可自由组合的乐高积木，是图灵与邱奇组合抽象思想在日常工具里的落地。"
+        },
+        {
+          "target": "des-01",
+          "bridge": "正如拉姆斯的「少，但更好」，Unix 与 IP 协议的伟大在于明确知道自己「绝对不做什么」。"
+        },
+        {
+          "target": "econ-03",
+          "bridge": "TCP/IP 端到端原则把创新权下放给网络边缘的亿万节点，与哈耶克描述的分布式自发秩序同构。"
+        }
       ]
     },
     {
@@ -38,10 +61,23 @@
       "title_en": "Donald Knuth & the TeX Typesetting System",
       "motif": "为了书页更美而停笔十年的代码工匠",
       "why_beautiful": "1977 年图灵奖得主高德纳因为受不了出版社新版《计算机程序设计艺术》的机械照相排版太丑，干脆停下写书，花了整整十年从零造出排版引擎 TeX 与字形语言 Metafont。他没用贪心逐行塞字，而是发明了像水流求势能最小一样的 Knuth-Plass 动态规划全局断行算法，把版本号做成不断逼近 π（3.141592653…）并宣布「软件已完成」，每找到一个 bug 亲笔签发 2.56 美元十六进制支票。",
-      "contrast": "把同一段包含长词的英文段落，分别用普通文字处理器的「贪心逐行塞字（经常出现难看的稀疏大白河）」与 TeX 的「整段全局动态规划断行（灰度均匀如织物）」并排对比——立刻看见算法审美怎么直接落在纸面上。",
-      "figures": ["高德纳 (Donald Knuth)", "迈克尔·普拉斯 (Michael Plass)"],
-      "concepts": ["盒子与胶水 (Boxes and Glue)", "全局最优动态规划断行", "文学编程", "可复现的经典软件"],
-      "keywords": ["Donald Knuth", "TeX", "Knuth-Plass", "typesetting", "craftsmanship"],
+      "figures": [
+        "高德纳 (Donald Knuth)",
+        "迈克尔·普拉斯 (Michael Plass)"
+      ],
+      "concepts": [
+        "盒子与胶水 (Boxes and Glue)",
+        "全局最优动态规划断行",
+        "文学编程",
+        "可复现的经典软件"
+      ],
+      "keywords": [
+        "Donald Knuth",
+        "TeX",
+        "Knuth-Plass",
+        "typesetting",
+        "craftsmanship"
+      ],
       "entry_points": [
         {
           "type": "article",
@@ -51,8 +87,14 @@
       ],
       "discussion_prompt": "今天几乎所有软件都在不断发新版、改界面，高德纳却追求让 TeX「五十年后排同一份文件结果分毫不差」。哪些工具值得追求「完成并冻结」，而不是永远迭代？",
       "connections": [
-        { "target": "typo-03", "bridge": "TeX 把五百年欧洲金属活字排版的「纸面灰度均匀感」翻译成了精确的数学代价函数。" },
-        { "target": "craft-02", "bridge": "高德纳十年只为排好一本好书的执拗，与瑞士独立制表师手工打磨不可见夹板的尊严如出一辙。" }
+        {
+          "target": "typo-03",
+          "bridge": "TeX 把五百年欧洲金属活字排版的「纸面灰度均匀感」翻译成了精确的数学代价函数。"
+        },
+        {
+          "target": "craft-02",
+          "bridge": "高德纳十年只为排好一本好书的执拗，与瑞士独立制表师手工打磨不可见夹板的尊严如出一辙。"
+        }
       ]
     },
     {
@@ -62,10 +104,23 @@
       "title_en": "Git's Content-Addressable DAG & Codd's Relational Model",
       "motif": "选对数据结构与声明式抽象，复杂性自动消融",
       "why_beautiful": "两项把软件从泥潭里捞出来的抽象神作：林纳斯在 2005 年抛弃旧版本控制繁琐的「逐行补丁链」，把 Git 还原成极其干净的内容寻址不可变快照与有向无环图（DAG），于是分支轻量如便签、历史不可篡改；而早在 1970 年，埃德加·科德用集合论提出关系模型，让开发者只用 SQL 声明「我要什么结果 (What)」，把「怎么走索引和连接 (How)」彻底交给查询优化器自动求解。",
-      "contrast": "对比「在代码里手写三层嵌套循环遍历指针找数据」与「一行声明式 SQL 表达意图」，再对比旧式 SVN 开分支拷贝整棵目录的笨重与 Git 把分支缩成一个 40 字节哈希指针的轻盈——体会林纳斯所说「优秀程序员关心数据结构及其关系」。",
-      "figures": ["林纳斯·托瓦兹 (Linus Torvalds)", "埃德加·科德 (Edgar F. Codd)"],
-      "concepts": ["内容寻址与不可变 DAG", "关系代数", "逻辑与物理独立性", "声明式抽象 (What vs How)"],
-      "keywords": ["Git", "DAG", "SQL", "Edgar Codd", "data structures"],
+      "figures": [
+        "林纳斯·托瓦兹 (Linus Torvalds)",
+        "埃德加·科德 (Edgar F. Codd)"
+      ],
+      "concepts": [
+        "内容寻址与不可变 DAG",
+        "关系代数",
+        "逻辑与物理独立性",
+        "声明式抽象 (What vs How)"
+      ],
+      "keywords": [
+        "Git",
+        "DAG",
+        "SQL",
+        "Edgar Codd",
+        "data structures"
+      ],
       "entry_points": [
         {
           "type": "article",
@@ -75,8 +130,14 @@
       ],
       "discussion_prompt": "当你把底层数据模型换对（Git 的 DAG、关系模型的二维表），一半原本极其棘手的功能竟然自动变简单了。你在自己做过的项目里，有过这种「换模型即破局」的时刻吗？",
       "connections": [
-        { "target": "econ-01", "bridge": "Git 的不可变追加账本（哈希链）与复式记账法一样，都是靠数据结构本身的自校验杜绝悄无声息的篡改。" },
-        { "target": "econ-03", "bridge": "Git 的去中心化快照合并机制，直接把全球百万陌生开发者参与的开源协作推入了全新量级。" }
+        {
+          "target": "econ-01",
+          "bridge": "Git 的不可变追加账本（哈希链）与复式记账法一样，都是靠数据结构本身的自校验杜绝悄无声息的篡改。"
+        },
+        {
+          "target": "econ-03",
+          "bridge": "Git 的去中心化快照合并机制，直接把全球百万陌生开发者参与的开源协作推入了全新量级。"
+        }
       ]
     }
   ]

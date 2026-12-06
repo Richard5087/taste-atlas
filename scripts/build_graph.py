@@ -396,15 +396,6 @@ HTML_TEMPLATE = r"""<!doctype html>
     background: var(--surface-subtle); border-left: 3px solid var(--c-math-physics-info);
     font-size: 13px; line-height: 1.72; color: var(--text-primary);
   }
-  .contrast-box {
-    padding: 12px 14px; border-radius: 10px;
-    background: var(--surface-subtle); border: 1px solid var(--border);
-    font-size: 12.5px; line-height: 1.66; color: var(--text-primary);
-  }
-  .contrast-head {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
-    color: var(--text-muted); margin-bottom: 5px;
-  }
   .stage-tag {
     font-size: 10.5px; padding: 2px 7px; border-radius: 999px;
     background: var(--surface-subtle); color: var(--text-muted);
@@ -1336,7 +1327,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       drawerEyebrow.innerHTML = `<span class="dot" style="background:${col}"></span><span>${esc(e.category_name)} · ${esc(e.domain_name)}</span>${stageBadge}`;
 
       const prog = state.progress[eid];
-      const stLabels = { glimpsed: "已初见", experienced: "已亲验对照", internalized: "已内化评判", unlocked: "已修习" };
+      const stLabels = { glimpsed: "已初见", experienced: "已亲身体验", internalized: "已内化评判", unlocked: "已修习" };
       const statusHtml = (prog && prog.status && prog.status !== "unseen") ? `
         <div class="status-banner">
           <span><strong>${esc(stLabels[prog.status] || prog.status)}</strong>${prog.updated_at ? " · " + esc(prog.updated_at.slice(0,10)) : ""}</span>
@@ -1380,7 +1371,6 @@ HTML_TEMPLATE = r"""<!doctype html>
         </div>
         ${statusHtml}
         <div class="why-box" style="border-left-color:${col}">${esc(e.why_beautiful)}</div>
-        ${e.contrast ? `<div class="contrast-box"><div class="contrast-head">对照练习 · 辨别高下</div>${esc(e.contrast)}</div>` : ""}
         <div>
           <div class="sec-label">代表人物与核心概念</div>
           <div class="figures">${esc(e.figures.join(" · "))}</div>

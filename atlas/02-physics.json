@@ -13,10 +13,22 @@
       "title_en": "Maxwell's Equations",
       "motif": "场与统一",
       "why_beautiful": "法拉第在实验台前凭图像直觉「看见」了充满空间的电磁力线，麦克斯韦只添了一项为维持对称而补上的「位移电流」，四个偏微分方程瞬间闭合，并凭空算出了一个波速——恰好等于光速。闪电、指南针与眼前的阳光，原来是同一根琴弦的不同振动。",
-      "contrast": "对比「把电、磁、光学当成三门互不相干的经验学科」与「麦克斯韦四个方程一举统一三者，并直接预言肉眼看不见的无线电波与 X 射线」：真正的抽象不是把事情变复杂，而是让现象突然坍缩成同一个本质。",
-      "figures": ["詹姆斯·克拉克·麦克斯韦 (James Clerk Maxwell)", "迈克尔·法拉第 (Michael Faraday)"],
-      "concepts": ["电磁场实在性", "位移电流", "光即电磁波", "对称性预言"],
-      "keywords": ["Maxwell equations", "Faraday", "electromagnetism", "light"],
+      "figures": [
+        "詹姆斯·克拉克·麦克斯韦 (James Clerk Maxwell)",
+        "迈克尔·法拉第 (Michael Faraday)"
+      ],
+      "concepts": [
+        "电磁场实在性",
+        "位移电流",
+        "光即电磁波",
+        "对称性预言"
+      ],
+      "keywords": [
+        "Maxwell equations",
+        "Faraday",
+        "electromagnetism",
+        "light"
+      ],
       "entry_points": [
         {
           "type": "video",
@@ -31,8 +43,14 @@
       ],
       "discussion_prompt": "法拉第没有高等数学训练却画出了最准确的物理图像，麦克斯韦靠数学对称补上了最后一块拼图——你觉得跨界搭档里，最稀缺的是同频还是互补？",
       "connections": [
-        { "target": "math-01", "bridge": "与欧拉恒等式一样，麦克斯韦方程组展示了「追求形式对称反而撞见宇宙真相」的极致美感。" },
-        { "target": "eng-02", "bridge": "韦伯望远镜在深空捕捉的正是跨越 130 亿年被宇宙膨胀拉长的红外电磁波，是麦克斯韦预言的直接延展。" }
+        {
+          "target": "math-01",
+          "bridge": "与欧拉恒等式一样，麦克斯韦方程组展示了「追求形式对称反而撞见宇宙真相」的极致美感。"
+        },
+        {
+          "target": "eng-02",
+          "bridge": "韦伯望远镜在深空捕捉的正是跨越 130 亿年被宇宙膨胀拉长的红外电磁波，是麦克斯韦预言的直接延展。"
+        }
       ]
     },
     {
@@ -42,10 +60,22 @@
       "title_en": "General Relativity & Spacetime Geometry",
       "motif": "几何即力学",
       "why_beautiful": "牛顿曾为「太阳怎么隔着真空拉住地球」困惑终生。爱因斯坦换了一个让人屏息的视角：根本没有神秘的超距拉力，质量和能量会压弯周围的时空画布，行星与星光只是沿着弯曲几何里最直的测地线自由滑行——「物质告诉时空如何弯曲，时空告诉物质如何运动」。",
-      "contrast": "对比「牛顿万有引力：空间是僵硬静止的舞台，力在舞台里拉扯物体」与「广义相对论：舞台本身就是活的弹性几何，引力不过是几何的曲率」——感受范式转换的震撼。",
-      "figures": ["阿尔伯特·爱因斯坦 (Albert Einstein)", "伯恩哈德·黎曼 (Bernhard Riemann)"],
-      "concepts": ["等效原理", "黎曼几何与时空曲率", "测地线", "引力透镜与黑洞"],
-      "keywords": ["general relativity", "Einstein", "spacetime", "curvature"],
+      "figures": [
+        "阿尔伯特·爱因斯坦 (Albert Einstein)",
+        "伯恩哈德·黎曼 (Bernhard Riemann)"
+      ],
+      "concepts": [
+        "等效原理",
+        "黎曼几何与时空曲率",
+        "测地线",
+        "引力透镜与黑洞"
+      ],
+      "keywords": [
+        "general relativity",
+        "Einstein",
+        "spacetime",
+        "curvature"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -60,8 +90,14 @@
       ],
       "discussion_prompt": "很多难题死磕表面「拉力」解不开，换个坐标系把「舞台本身」变成变量反而迎刃而解——你经历过哪次这样的视角反转？",
       "connections": [
-        { "target": "math-05", "bridge": "若非两千年后数学家大胆松动欧几里得第五公设发展出黎曼非欧几何，爱因斯坦根本没有描述弯曲时空的语言。" },
-        { "target": "film-03", "bridge": "库布里克在《2001太空漫游》里用冷峻宏大的时空尺度呈现宇宙，与广义相对论一样让人直观感到人类之渺小与庄严。" }
+        {
+          "target": "math-05",
+          "bridge": "若非两千年后数学家大胆松动欧几里得第五公设发展出黎曼非欧几何，爱因斯坦根本没有描述弯曲时空的语言。"
+        },
+        {
+          "target": "film-03",
+          "bridge": "库布里克在《2001太空漫游》里用冷峻宏大的时空尺度呈现宇宙，与广义相对论一样让人直观感到人类之渺小与庄严。"
+        }
       ]
     },
     {
@@ -71,10 +107,20 @@
       "title_en": "Noether's Theorem",
       "motif": "对称与守恒",
       "why_beautiful": "在性别壁垒森严的 1918 年哥廷根，埃米·诺特证明了现代物理最深沉的一条诗学对应：自然法则每有一种连续对称性，就必然有一条守恒定律。物理规律今天和明天一样（时间平移对称）直接等价于能量守恒；朝东和朝西一样（空间旋转对称）直接等价于角动量守恒。",
-      "contrast": "对比「中学物理里把能量守恒、动量守恒、角动量守恒当三条孤立实验规律背下来」与「诺特定理把它们全部还原为时空的均匀与各向同性」——瞬间从死记结论跃升到看见底层因果。",
-      "figures": ["埃米·诺特 (Emmy Noether)"],
-      "concepts": ["连续对称性", "守恒定律", "最小作用量原理"],
-      "keywords": ["Noether's theorem", "symmetry", "conservation", "physics"],
+      "figures": [
+        "埃米·诺特 (Emmy Noether)"
+      ],
+      "concepts": [
+        "连续对称性",
+        "守恒定律",
+        "最小作用量原理"
+      ],
+      "keywords": [
+        "Noether's theorem",
+        "symmetry",
+        "conservation",
+        "physics"
+      ],
       "entry_points": [
         {
           "type": "video",
@@ -84,8 +130,14 @@
       ],
       "discussion_prompt": "「规则越不偏心（对称），系统里就越有某种东西守恒不变」——这个直觉放到制度或商业系统里是否依然成立？",
       "connections": [
-        { "target": "math-02", "bridge": "诺特定理是伽罗瓦群论对称思想在连续物理世界里的最辉煌结晶。" },
-        { "target": "econ-01", "bridge": "复式记账法的借贷恒等式是商业世界的人造守恒律：正如能量不凭空产生，每一笔资产流入也必有对应来源。" }
+        {
+          "target": "math-02",
+          "bridge": "诺特定理是伽罗瓦群论对称思想在连续物理世界里的最辉煌结晶。"
+        },
+        {
+          "target": "econ-01",
+          "bridge": "复式记账法的借贷恒等式是商业世界的人造守恒律：正如能量不凭空产生，每一笔资产流入也必有对应来源。"
+        }
       ]
     },
     {
@@ -95,10 +147,21 @@
       "title_en": "Second Law of Thermodynamics & Entropy",
       "motif": "时间之箭",
       "why_beautiful": "牛顿力学、电磁学甚至量子方程倒着放都成立，唯有热力学第二定律给宇宙刻下了不可逆的「时间之箭」：孤立系统终将走向无序，但恰恰是在高能低熵的恒星能量向冰冷宇宙散失的漫长滑坡上，局部才涌现出漩涡、细胞、爱情与记忆——秩序因终将消逝而格外动人。",
-      "contrast": "对比「把熵增误解成消极宿命论」与「薛定谔《生命是什么》里说的『生命以负熵为食』」：看懂秩序不是静态摆件，而是靠持续能量流动维持的动态舞蹈。",
-      "figures": ["路德维希·玻尔兹曼 (Ludwig Boltzmann)", "萨迪·卡诺 (Sadi Carnot)"],
-      "concepts": ["熵增与时间不可逆", "统计力学 S = k log W", "耗散结构"],
-      "keywords": ["entropy", "thermodynamics", "arrow of time", "Boltzmann"],
+      "figures": [
+        "路德维希·玻尔兹曼 (Ludwig Boltzmann)",
+        "萨迪·卡诺 (Sadi Carnot)"
+      ],
+      "concepts": [
+        "熵增与时间不可逆",
+        "统计力学 S = k log W",
+        "耗散结构"
+      ],
+      "keywords": [
+        "entropy",
+        "thermodynamics",
+        "arrow of time",
+        "Boltzmann"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -108,8 +171,14 @@
       ],
       "discussion_prompt": "任何美好的事物——代码库、一座园林、一段关系——如果不持续投入心力，默认趋势都是走向熵增与散乱。意识到这一点会让你更焦虑，还是更踏实？",
       "connections": [
-        { "target": "comp-01", "bridge": "香农在定义信息不确定性时，发现公式与玻尔兹曼热力学熵形式几乎一模一样，冯·诺依曼因此建议他直接命名为「信息熵」。" },
-        { "target": "bio-02", "bridge": "细胞内的 ATP 合酶与驱动蛋白，正是生命在微观布朗风暴里逆着局部熵增、把化学能转为有序机械运动的奇迹。" }
+        {
+          "target": "comp-01",
+          "bridge": "香农在定义信息不确定性时，发现公式与玻尔兹曼热力学熵形式几乎一模一样，冯·诺依曼因此建议他直接命名为「信息熵」。"
+        },
+        {
+          "target": "bio-02",
+          "bridge": "细胞内的 ATP 合酶与驱动蛋白，正是生命在微观布朗风暴里逆着局部熵增、把化学能转为有序机械运动的奇迹。"
+        }
       ]
     },
     {
@@ -119,10 +188,22 @@
       "title_en": "Quantum Superposition & the Double-Slit Experiment",
       "motif": "微观诗意",
       "why_beautiful": "把电子一颗一颗发射向两条细缝，它们本该在屏幕上打出两道杠，却诡异地累积出波浪干涉条纹——仿佛单个电子同时穿过了两条缝与自己干涉；而只要你在缝旁装一个探测器偷看它走了哪条，条纹立刻消失变回两道杠。费曼说，这一个实验就装下了量子力学全部的奥秘。",
-      "contrast": "对比「经典台球世界里非此即彼的确定轨迹」与「量子世界里未观测时的概率幅叠加干涉」：亲眼理解为什么直觉在极端尺度上会失灵，从而学会对日常常识保持谦卑。",
-      "figures": ["理查德·费曼 (Richard Feynman)", "尼尔斯·玻尔 (Niels Bohr)", "托马斯·杨 (Thomas Young)"],
-      "concepts": ["波粒二象性", "概率幅干涉", "观测与退相干"],
-      "keywords": ["double-slit", "quantum mechanics", "Feynman", "superposition"],
+      "figures": [
+        "理查德·费曼 (Richard Feynman)",
+        "尼尔斯·玻尔 (Niels Bohr)",
+        "托马斯·杨 (Thomas Young)"
+      ],
+      "concepts": [
+        "波粒二象性",
+        "概率幅干涉",
+        "观测与退相干"
+      ],
+      "keywords": [
+        "double-slit",
+        "quantum mechanics",
+        "Feynman",
+        "superposition"
+      ],
       "entry_points": [
         {
           "type": "book",
@@ -132,7 +213,10 @@
       ],
       "discussion_prompt": "光其实尝试了所有可能的弯曲路径，只是绝大多数彼此抵消，最后只剩下看似笔直的那一条——这种「所有可能性同时参与，彼此干涉才显出结果」的世界图景给你什么启发？",
       "connections": [
-        { "target": "phil-03", "bridge": "量子力学里「观察者与被观察对象无法彻底剥离」，与印度哲学及佛教缘起论中「万物互依而无孤立自性」形成跨越千年的哲学回响。" }
+        {
+          "target": "phil-03",
+          "bridge": "量子力学里「观察者与被观察对象无法彻底剥离」，与印度哲学及佛教缘起论中「万物互依而无孤立自性」形成跨越千年的哲学回响。"
+        }
       ]
     }
   ]
